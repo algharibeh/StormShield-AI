@@ -37,6 +37,8 @@ import time
 
 import numpy as np
 
+os.environ["MPLBACKEND"] = "Agg"   # no display here; Colab's inline backend is unknown to this environment
+
 NAMES = ["car", "truck", "bus", "trailer", "construction_vehicle", "pedestrian",
          "motorcycle", "bicycle", "traffic_cone", "barrier"]
 CIDX = {n: i for i, n in enumerate(NAMES)}

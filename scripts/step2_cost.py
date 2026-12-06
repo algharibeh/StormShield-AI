@@ -30,6 +30,8 @@ import time
 
 import numpy as np
 
+os.environ["MPLBACKEND"] = "Agg"   # no display here; Colab's inline backend is unknown to this environment
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
