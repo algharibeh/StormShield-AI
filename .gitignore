@@ -15,3 +15,6 @@ __pycache__/
 
 # never commit petition or other Word documents kept beside the code
 *.docx
+
+# recorded runs: manifests, logs and summary tables are tracked; raw outputs stay on Drive and on the local disk
+results/runs/*/raw/
