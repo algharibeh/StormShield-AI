@@ -3,8 +3,8 @@
 The browser tab that shows the Colab notebook runs on this computer, so a script in a
 notebook cell can reach a server bound to 127.0.0.1 here. This server hands out the files
 of one folder (inputs for a run) and accepts files into another (the outputs of a run).
-It listens on the loopback address only, answers only pages served from Colab, and every
-request must carry the token printed at start-up.
+It listens on the loopback address only, and every request must carry the token printed at
+start-up.
 
 Usage:
   python scripts/local_link_server.py --serve colab/private/step1_inputs --inbox results/runs/_incoming
@@ -22,7 +22,6 @@ import re
 import secrets
 from urllib.parse import parse_qs, urlparse
 
-ALLOWED_ORIGIN = re.compile(r"^https://([a-z0-9-]+\.)*(colab\.research\.google\.com|googleusercontent\.com|colab\.dev)$")
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+_-]{0,150}$")
 
 
@@ -36,16 +35,21 @@ def sha256(path):
 
 def make_handler(serve_dir, inbox, token):
     listing = {}
+    seen = set()
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, fmt, *a):
             pass
 
         def _cors(self):
+            # Colab runs cell output in a sandboxed frame whose origin varies (it can be "null"), so the
+            # origin is echoed and the token, not the origin, is what admits a request
             origin = self.headers.get("Origin", "")
-            if ALLOWED_ORIGIN.match(origin):
-                self.send_header("Access-Control-Allow-Origin", origin)
-                self.send_header("Vary", "Origin")
+            if origin not in seen:
+                seen.add(origin)
+                print("request origin:", origin or "(none)", flush=True)
+            self.send_header("Access-Control-Allow-Origin", origin or "*")
+            self.send_header("Vary", "Origin")
             self.send_header("Access-Control-Allow-Private-Network", "true")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "content-type")
@@ -127,7 +131,9 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.inbox, exist_ok=True)
     token = secrets.token_urlsafe(18)
-    if args.token_file:
+    if args.token_file and os.path.exists(args.token_file) and open(args.token_file).read().strip():
+        token = open(args.token_file).read().strip()        # keep the token across restarts
+    elif args.token_file:
         with open(args.token_file, "w") as fh:
             fh.write(token)
     print(f"serving {args.serve} on http://127.0.0.1:{args.port}  inbox {args.inbox}", flush=True)
