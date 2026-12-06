@@ -16,11 +16,14 @@ window.linkRelay = (() => {
   const st = {running: false, passes: 0, up: {}, down: {}, current: "", errors: [], lastPass: null};
   let cfg = null;
   const CH = 3 * 1024 * 1024;
+  const TMP = ".part" + Math.random().toString(36).slice(2, 6);     // this relay's own temporary suffix
+  // every network step has a time limit; a pass that times out is retried on the next pass
+  const T = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms || 120000))]);
   const kernel = () => colab.global.notebook.kernel;
-  const vm = (path, init) => kernel().fetch(new URL("http://localhost:8080" + path), init || {});
+  const vm = (path, init) => T(kernel().fetch(new URL("http://localhost:8080" + path), init || {}));
   const vmJson = (path, method, obj) => vm(path, {method, body: JSON.stringify(obj),
     headers: new Headers({"content-type": "application/json"})});
-  const local = (path, init) => fetch(cfg.local + path + (path.includes("?") ? "&" : "?") + "token=" + cfg.token, init || {});
+  const local = (path, init) => T(fetch(cfg.local + path + (path.includes("?") ? "&" : "?") + "token=" + cfg.token, init || {}));
   const enc = encodeURIComponent;
   const b64 = (buf) => {
     const b = new Uint8Array(buf);
@@ -31,11 +34,11 @@ window.linkRelay = (() => {
   async function vmList(dir) {
     const r = await vm("/api/contents/" + dir + "?content=1");
     if (r.status === 404) return null;
-    const j = await r.json();
+    const j = await T(r.json());
     return (j.content || []).filter((e) => e.type === "file").map((e) => ({name: e.name, bytes: e.size}));
   }
   async function up() {
-    const files = await (await local("/list")).json();
+    const files = await T((await local("/list")).json());
     let have = await vmList(cfg.vmInputs);
     if (have === null) {
       await vmJson("/api/contents/" + cfg.vmInputs, "PUT", {type: "directory"});
@@ -50,17 +53,17 @@ window.linkRelay = (() => {
         st.current = `up ${f.name} ${off}/${f.bytes}`;
         const r = await local(`/get?name=${enc(f.name)}&offset=${off}&length=${CH}`);
         if (!r.ok) throw new Error(`local get ${f.name} ${r.status}`);
-        const buf = await r.arrayBuffer();
+        const buf = await T(r.arrayBuffer());
         const last = off + buf.byteLength >= f.bytes;
         const body = {type: "file", format: "base64", content: b64(buf)};
         if (!(last && chunk === 1)) body.chunk = last ? -1 : chunk;
-        const pr = await vmJson(dst + ".part", "PUT", body);
+        const pr = await vmJson(dst + TMP, "PUT", body);
         if (pr.status >= 300) throw new Error(`runtime put ${f.name} ${pr.status}`);
         off += buf.byteLength; chunk += 1;
         if (last) break;
       }
       if (f.name in size) await vm(dst, {method: "DELETE"});      // a changed file replaces the earlier copy
-      const mv = await vmJson(dst + ".part", "PATCH", {path: cfg.vmInputs + "/" + f.name});
+      const mv = await vmJson(dst + TMP, "PATCH", {path: cfg.vmInputs + "/" + f.name});
       if (mv.status >= 300) throw new Error(`runtime rename ${f.name} ${mv.status}`);
       st.up[f.name] = f.bytes;
     }
@@ -71,20 +74,20 @@ window.linkRelay = (() => {
   async function down() {
     const files = await vmList(cfg.vmOutbox);
     if (!files) return;
-    const have = Object.fromEntries((await (await local("/inbox")).json()).map((f) => [f.name, f.bytes]));
+    const have = Object.fromEntries((await T((await local("/inbox")).json())).map((f) => [f.name, f.bytes]));
     const names = new Set(files.map((f) => f.name));
     for (const f of files) {
       if (f.name.endsWith(".sha256") || !names.has(f.name + ".sha256")) continue;
       if (have[f.name] === f.bytes) { st.down[f.name] = f.bytes; continue; }
       const src = "/files/" + cfg.vmOutbox + "/" + enc(f.name);
-      const sha = (await (await vm(src + ".sha256")).text()).trim();
+      const sha = (await T((await vm(src + ".sha256")).text())).trim();
       let off = 0;
       while (true) {
         st.current = `down ${f.name} ${off}/${f.bytes}`;
         const end = Math.min(off + CH, f.bytes) - 1;
         const r = await vm(src, {headers: new Headers({Range: `bytes=${off}-${end}`})});
         if (r.status !== 206 && r.status !== 200) throw new Error(`runtime get ${f.name} ${r.status}`);
-        const buf = await r.arrayBuffer();
+        const buf = await T(r.arrayBuffer());
         const last = off + buf.byteLength >= f.bytes;
         const pr = await local(`/put?name=${enc(f.name)}&offset=${off}` + (last ? `&last=1&sha256=${sha}` : ""),
           {method: "POST", body: buf, headers: {"content-type": "application/octet-stream"}});
