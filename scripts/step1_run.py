@@ -96,7 +96,7 @@ def main():
 
         match_dir = os.path.join(run.raw, "matches")
         ram = run.manifest["environment"].get("ram_gb") or 12
-        match_workers = max(1, min(args.workers, int(ram // 6)))    # each matching worker can grow to several GB
+        match_workers = max(1, min(args.workers, int(ram // 8)))    # the loaded dataset takes about 7 GB and each extra worker copies part of it
         cmd = [sys.executable, os.path.join(HERE, "bootstrap_ci.py"), "match", "--dataroot", dataroot,
                "--results-root", results, "--out", match_dir, "--workers", str(match_workers)]
         if args.only_folders:
