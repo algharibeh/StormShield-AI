@@ -8,10 +8,9 @@ start-up.
 
 Usage:
   python scripts/local_link_server.py --serve colab/private/step1_inputs --inbox results/runs/_incoming
-Then, in the notebook (see scripts/colab_local_link.py):
-  import colab_local_link as link
-  link.pull("<token>", "/content/inputs")           # this computer -> Colab
-  link.push("<token>", ["/content/run_core.zip"])   # Colab -> this computer
+Then paste colab/local_link_relay.js into the browser console of the notebook page and run
+  linkRelay.start({token: "<token>"})
+The notebook side is scripts/colab_local_link.py.
 """
 import argparse
 import hashlib
@@ -84,6 +83,10 @@ def make_handler(serve_dir, inbox, token):
                         if key not in listing:
                             listing[key] = sha256(p)
                         out.append(dict(name=name, bytes=key[1], sha256=listing[key]))
+                return self._send(200, json.dumps(out).encode(), "application/json")
+            if path == "/inbox":
+                out = [dict(name=n, bytes=os.path.getsize(os.path.join(inbox, n))) for n in sorted(os.listdir(inbox))
+                       if os.path.isfile(os.path.join(inbox, n)) and not n.endswith(".part")]
                 return self._send(200, json.dumps(out).encode(), "application/json")
             if path == "/get":
                 name = q.get("name", "")

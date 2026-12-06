@@ -36,13 +36,13 @@ REPO_URL = "https://github.com/algharibeh/StormShield-AI.git"  #@param {type:"st
 REPO_REF = "main"  #@param {type:"string"}
 USE_DRIVE = True  #@param {type:"boolean"}
 DRIVE_DIR = "/content/drive/MyDrive/StormShield-AI"  #@param {type:"string"}
-LOCAL_TOKEN = ""  #@param {type:"string"}
+LOCAL_LINK = False  #@param {type:"boolean"}
 RUN_ID = ""  #@param {type:"string"}
 DOWNLOAD = False  #@param {type:"boolean"}
 # REPO_REF: branch, tag or commit of the scripts; the manifest records the commit actually used.
 # USE_DRIVE: write the run folder to Google Drive as the run proceeds (recommended).
-# LOCAL_TOKEN: token printed by scripts/local_link_server.py on the computer that shows this page;
-#   with it, inputs are copied from that computer and the archives of the run are sent back to it.
+# LOCAL_LINK: inputs come from, and the run folder is copied to, the computer that shows this page,
+#   relayed by colab/local_link_relay.js running in the page (see scripts/local_link_server.py).
 # RUN_ID: leave empty for a new run; paste a run identifier to resume that run.
 # DOWNLOAD: also offer the archives as browser downloads.
 '''
@@ -71,8 +71,9 @@ else:
     RUNS = "/content/runs"
 os.makedirs(RUNS, exist_ok=True)
 import colab_local_link as link
-if LOCAL_TOKEN:
-    link.pull(LOCAL_TOKEN, INPUTS)
+OUTBOX = "/content/outbox" if LOCAL_LINK else None
+if LOCAL_LINK:
+    link.wait_for_inputs(INPUTS)
     if USE_DRIVE:
         for n in sorted(os.listdir(INPUTS)):
             if not n.endswith(".part") and not os.path.exists(os.path.join(INPUTS_DRIVE, n)):
@@ -82,7 +83,7 @@ if LOCAL_TOKEN:
 _lp = os.path.join(INPUTS, "nuscenes_links.json")
 LINKS = json.load(open(_lp)) if os.path.exists(_lp) else {}
 for n in sorted(os.listdir(INPUTS)):
-    if n != "nuscenes_links.json":
+    if n != "nuscenes_links.json" and not n.startswith("_"):
         print(f"{os.path.getsize(os.path.join(INPUTS, n)) / 1e6:9.1f} MB  {n}")
 print("links available for:", sorted(LINKS), "| run folders in", RUNS)
 '''
@@ -97,8 +98,8 @@ if USE_DRIVE:
     for a in ARCHIVES:
         shutil.copyfile(a, os.path.join(DRIVE_DIR, "archives", os.path.basename(a)))
     print("archives and run folder are on Drive")
-if LOCAL_TOKEN:
-    link.push(LOCAL_TOKEN, ARCHIVES)
+if LOCAL_LINK:
+    link.publish(ARCHIVES, OUTBOX)
 if DOWNLOAD:
     from google.colab import files
     for a in ARCHIVES:
@@ -110,11 +111,11 @@ INPUT_NOTE = """
 the nuScenes download links (nuScenes data is obtained from nuscenes.org under its terms of
 use and is not distributed with this repository). They are read from
 `StormShield-AI/inputs/step1/` on Google Drive, or copied from the computer that shows this
-page when `LOCAL_TOKEN` is set (`scripts/local_link_server.py`), and then kept on Drive.
+page when `LOCAL_LINK` is on (`scripts/local_link_server.py`, `colab/local_link_relay.js`).
 
 **Outputs.** A run folder `<run id>/` with the manifest, the log, the raw outputs and the
-summary tables, written to `StormShield-AI/runs/` on Drive as the run proceeds, and two
-archives of it. An interrupted run is resumed by pasting its identifier into `RUN_ID`.
+summary tables, written to `StormShield-AI/runs/` on Drive as the run proceeds (and, with
+`LOCAL_LINK`, copied to the local computer every ten minutes), and two archives of it. An interrupted run is resumed by pasting its identifier into `RUN_ID`.
 """
 
 
@@ -154,10 +155,10 @@ print(f"metadata archive: {os.path.getsize(_meta) / 1e6:.1f} MB")
 '''),
         code('''
 #@title Run: match once, then bootstrap over scenes (the log is also written to the run folder)
-# With LOCAL_TOKEN set, new files of the run folder are also copied to the local computer every ten minutes.
+# With LOCAL_LINK on, new files of the run folder also leave for the local computer every ten minutes.
 cmd = [PY, "/content/StormShield-AI/scripts/step1_run.py", "--run-root", RUNS, "--inputs", INPUTS, "--work", "/content/work",
        "--B", str(B), "--seed", str(SEED), "--workers", str(os.cpu_count())] + (["--run-id", RUN_ID] if RUN_ID else [])
-assert link.run_and_mirror(cmd, RUNS, LOCAL_TOKEN or None) == 0, "the run failed; see the log above"
+assert link.run_and_bundle(cmd, RUNS, OUTBOX) == 0, "the run failed; see the log above"
 '''),
         code('''
 #@title The primary hypotheses and the check against the devkit summaries
@@ -305,7 +306,7 @@ cmd = [PY, "/content/StormShield-AI/scripts/step2_cost.py", "--run-root", RUNS, 
        "--lidar-cfg", f"configs/centerpoint/{LIDAR_CFG}.py", "--lidar-ckpt", LIDAR_CKPT,
        "--cam-cfg", f"configs/fcos3d/{CAM_CFG}.py", "--cam-ckpt", CAM_CKPT, "--checkpoint-addresses", addr,
        "--fused", FUSED_DIR, "--blob", str(BLOB), "--frames", str(FRAMES), "--passes", str(PASSES)] + (["--run-id", RUN_ID] if RUN_ID else [])
-assert link.run_and_mirror(cmd, RUNS, LOCAL_TOKEN or None) == 0, "the run failed; see the log above"
+assert link.run_and_bundle(cmd, RUNS, OUTBOX) == 0, "the run failed; see the log above"
 '''),
         code('''
 #@title The tables
