@@ -70,8 +70,8 @@ if USE_DRIVE:
 else:
     RUNS = "/content/runs"
 os.makedirs(RUNS, exist_ok=True)
+import colab_local_link as link
 if LOCAL_TOKEN:
-    import colab_local_link as link
     link.pull(LOCAL_TOKEN, INPUTS)
     if USE_DRIVE:
         for n in sorted(os.listdir(INPUTS)):
@@ -96,7 +96,6 @@ if USE_DRIVE:
     os.makedirs(os.path.join(DRIVE_DIR, "archives"), exist_ok=True)
     for a in ARCHIVES:
         shutil.copyfile(a, os.path.join(DRIVE_DIR, "archives", os.path.basename(a)))
-    drive.flush_and_unmount()
     print("archives and run folder are on Drive")
 if LOCAL_TOKEN:
     link.push(LOCAL_TOKEN, ARCHIVES)
@@ -142,7 +141,7 @@ SEED = 20261206  #@param {type:"integer"}
 !uv venv --python 3.11 /content/venv -q
 PY = "/content/venv/bin/python"
 !uv pip install --python $PY -q "numpy<2" nuscenes-devkit
-''' + CLONE + '''!$PY -c "import nuscenes, numpy; print('numpy', numpy.__version__)"
+''' + CLONE + '''!MPLBACKEND=Agg $PY -c "import nuscenes, numpy; print('numpy', numpy.__version__)"
 !nproc; free -g | head -2
 '''),
         code(STORAGE + '''
@@ -155,8 +154,10 @@ print(f"metadata archive: {os.path.getsize(_meta) / 1e6:.1f} MB")
 '''),
         code('''
 #@title Run: match once, then bootstrap over scenes (the log is also written to the run folder)
-resume = f'--run-id "{RUN_ID}"' if RUN_ID else ""
-!$PY /content/StormShield-AI/scripts/step1_run.py --run-root "$RUNS" --inputs "$INPUTS" --work /content/work --B $B --seed $SEED --workers $(nproc) {resume}
+# With LOCAL_TOKEN set, new files of the run folder are also copied to the local computer every ten minutes.
+cmd = [PY, "/content/StormShield-AI/scripts/step1_run.py", "--run-root", RUNS, "--inputs", INPUTS, "--work", "/content/work",
+       "--B", str(B), "--seed", str(SEED), "--workers", str(os.cpu_count())] + (["--run-id", RUN_ID] if RUN_ID else [])
+assert link.run_and_mirror(cmd, RUNS, LOCAL_TOKEN or None) == 0, "the run failed; see the log above"
 '''),
         code('''
 #@title The primary hypotheses and the check against the devkit summaries
@@ -299,8 +300,12 @@ if not os.path.isdir(FUSED_DIR):
         tf.extractall(FUSED)
 os.environ["PYTHONPATH"] = "/content/mmdetection3d:/content/StormShield-AI/scripts"
 addr = open("/content/ckpt_addresses.json").read()
-resume = f'--run-id "{RUN_ID}"' if RUN_ID else ""
-!cd /content/mmdetection3d && $PY /content/StormShield-AI/scripts/step2_cost.py --run-root "$RUNS" --dataroot $DATA_ROOT --lidar-cfg configs/centerpoint/{LIDAR_CFG}.py --lidar-ckpt {LIDAR_CKPT} --cam-cfg configs/fcos3d/{CAM_CFG}.py --cam-ckpt {CAM_CKPT} --checkpoint-addresses '{addr}' --fused {FUSED_DIR} --blob $BLOB --frames $FRAMES --passes $PASSES {resume}
+os.chdir("/content/mmdetection3d")
+cmd = [PY, "/content/StormShield-AI/scripts/step2_cost.py", "--run-root", RUNS, "--dataroot", DATA_ROOT,
+       "--lidar-cfg", f"configs/centerpoint/{LIDAR_CFG}.py", "--lidar-ckpt", LIDAR_CKPT,
+       "--cam-cfg", f"configs/fcos3d/{CAM_CFG}.py", "--cam-ckpt", CAM_CKPT, "--checkpoint-addresses", addr,
+       "--fused", FUSED_DIR, "--blob", str(BLOB), "--frames", str(FRAMES), "--passes", str(PASSES)] + (["--run-id", RUN_ID] if RUN_ID else [])
+assert link.run_and_mirror(cmd, RUNS, LOCAL_TOKEN or None) == 0, "the run failed; see the log above"
 '''),
         code('''
 #@title The tables

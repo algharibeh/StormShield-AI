@@ -86,3 +86,61 @@ def push(token, paths, port=8765):
                 if last:
                     break
         print(f"sent      {name}  {size / 1e6:.1f} MB  sha256 checked by the receiver", flush=True)
+
+
+def run_and_mirror(cmd, watch_dir, token=None, port=8765, every=600):
+    """Run a command, print its output, and meanwhile copy every new or changed file under
+    watch_dir to the local computer as numbered zip bundles (relative paths kept), every
+    `every` seconds and once more at the end. With no token the command is only run."""
+    import subprocess
+    import threading
+    import time
+    import zipfile
+
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+
+    def reader():
+        for line in proc.stdout:
+            line = line.rstrip()
+            if line and "%|" not in line:
+                print(line, flush=True)
+
+    th = threading.Thread(target=reader, daemon=True)
+    th.start()
+    sent, count = {}, [0]
+
+    def sweep():
+        new = []
+        for base, _, names in os.walk(watch_dir):
+            for n in names:
+                if ".part" in n:
+                    continue
+                p = os.path.join(base, n)
+                key = (os.path.getsize(p), os.path.getmtime(p))
+                if sent.get(p) != key:
+                    new.append((p, key))
+        if not new:
+            return
+        bundle = f"/content/mirror_{int(time.time())}_{count[0]:03d}.zip"
+        with zipfile.ZipFile(bundle, "w", zipfile.ZIP_STORED) as z:
+            for p, _ in new:
+                z.write(p, os.path.relpath(p, watch_dir))
+        try:
+            push(token, [bundle], port)
+            for p, key in new:
+                sent[p] = key
+            count[0] += 1
+        except Exception as exc:          # the local computer may be asleep; the run goes on
+            print(f"mirror: not sent ({exc}); will retry", flush=True)
+        os.remove(bundle)
+
+    last = time.time()
+    while proc.poll() is None:
+        time.sleep(5)
+        if token and time.time() - last >= every:
+            sweep()
+            last = time.time()
+    th.join(timeout=30)
+    if token:
+        sweep()
+    return proc.returncode
