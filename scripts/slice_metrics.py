@@ -27,7 +27,7 @@ NAMES = ["car", "truck", "bus", "trailer", "construction_vehicle", "pedestrian",
 VEL_CLASSES = [n for n in NAMES if n not in ("traffic_cone", "barrier")]
 
 
-def gt_counts(dataroot, scene_keyword, min_range):
+def gt_counts(dataroot, scene_keyword, min_range, frames=None):
     from nuscenes.utils.splits import create_splits_scenes
     from nuscenes.eval.detection.utils import category_to_detection_name
     meta = os.path.join(dataroot, "v1.0-trainval")
@@ -39,8 +39,11 @@ def gt_counts(dataroot, scene_keyword, min_range):
         sc = scenes[s["scene_token"]]
         if sc["name"] not in val:
             continue
-        if scene_keyword and scene_keyword.lower() not in sc["description"].lower():
-            continue
+        if scene_keyword:
+            kw, desc = scene_keyword.lower(), sc["description"].lower()
+            hit = (kw[4:] not in desc) if kw.startswith("not-") else (kw in desc)
+            if not hit:
+                continue
         keep[s["token"]] = s
     cat = {c["token"]: c["name"] for c in load("category")}
     inst = {i["token"]: i["category_token"] for i in load("instance")}
@@ -54,6 +57,9 @@ def gt_counts(dataroot, scene_keyword, min_range):
             if os.path.exists(os.path.join(dataroot, d["filename"])):
                 ego_tok[d["sample_token"]] = d["ego_pose_token"]
     keep = {t: s for t, s in keep.items() if t in ego_tok}
+    if frames is not None:
+        # several blobs can be on disk; count only the frames the summary was evaluated on
+        keep = {t: s for t, s in keep.items() if t in frames}
     print("frames on disk in this slice:", len(keep))
     ego = None
     if min_range > 0:
@@ -83,10 +89,14 @@ def main():
     ap.add_argument("--scene-keyword", default=None)
     ap.add_argument("--min-range", type=float, default=0.0)
     ap.add_argument("--min-gt", type=int, default=20)
+    ap.add_argument("--frames", default=None,
+                    help="results or detections JSON whose sample tokens are the evaluated frames; "
+                         "needed when more blobs are on disk than the summary covers")
     ap.add_argument("--out", default=None, help="JSON to write (default: next to the summary)")
     args = ap.parse_args()
 
-    counts = gt_counts(args.dataroot, args.scene_keyword, args.min_range)
+    frames = set(json.load(open(args.frames))["results"]) if args.frames else None
+    counts = gt_counts(args.dataroot, args.scene_keyword, args.min_range, frames)
     present = [n for n in NAMES if counts.get(n, 0) >= args.min_gt]
     present_vel = [n for n in present if n in VEL_CLASSES]
     print("ground truth per class:", dict(counts))

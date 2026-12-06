@@ -1,0 +1,260 @@
+{
+  "gt_counts": {
+    "car": 5206,
+    "trailer": 179,
+    "bus": 344,
+    "traffic_cone": 287,
+    "pedestrian": 1726,
+    "truck": 1069,
+    "construction_vehicle": 366,
+    "bicycle": 80,
+    "barrier": 1893,
+    "motorcycle": 5
+  },
+  "min_gt": 20,
+  "rows": {
+    "C+R": {
+      "mAP_present": 0.08785489508606538,
+      "mAVE_present": 1.120900465633218,
+      "mATE_present": 0.9774009327315701,
+      "car_AP": 0.22405036055651076,
+      "car_AVE": 1.007899867743816,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "C+Rv": {
+      "mAP_present": 0.08759041157886999,
+      "mAVE_present": 1.1242296916006378,
+      "mATE_present": 0.9866074451240342,
+      "car_AP": 0.21474103495275132,
+      "car_AVE": 0.999815458085358,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "C": {
+      "mAP_present": 0.08759041157886999,
+      "mAVE_present": 1.454066892446696,
+      "mATE_present": 0.9866074451240342,
+      "car_AP": 0.21474103495275132,
+      "car_AVE": 1.4906897750501003,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "L+C+R": {
+      "mAP_present": 0.20050408292566757,
+      "mAVE_present": 0.4470175697891201,
+      "mATE_present": 0.6319311521043751,
+      "car_AP": 0.5138789139169442,
+      "car_AVE": 0.44419077437629007,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "L+C+Rv": {
+      "mAP_present": 0.20970149038224717,
+      "mAVE_present": 0.432394765844485,
+      "mATE_present": 0.6227954205587838,
+      "car_AP": 0.5582881367125602,
+      "car_AVE": 0.4172044174320347,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "L+C": {
+      "mAP_present": 0.20970149038224717,
+      "mAVE_present": 0.47727943074578194,
+      "mATE_present": 0.6227954205587838,
+      "car_AP": 0.5582881367125602,
+      "car_AVE": 0.4285925184510906,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "L+R": {
+      "mAP_present": 0.19898595710184358,
+      "mAVE_present": 0.4313258310574728,
+      "mATE_present": 0.6110799767808983,
+      "car_AP": 0.5581754852110326,
+      "car_AVE": 0.43114637760949165,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "L+Rv": {
+      "mAP_present": 0.20389676889680347,
+      "mAVE_present": 0.4177903493919507,
+      "mATE_present": 0.6115103519656535,
+      "car_AP": 0.5595370391710218,
+      "car_AVE": 0.4094424692971018,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    },
+    "L": {
+      "mAP_present": 0.20389676889680347,
+      "mAVE_present": 0.4287343425124173,
+      "mATE_present": 0.6115103519656535,
+      "car_AP": 0.5595370391710218,
+      "car_AVE": 0.4181134876649519,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    }
+  }
+}

@@ -2,7 +2,8 @@
 
 Evaluates every JSON in a folder (or one file) and prints a table of
 NDS, mAP, mATE, mAVE, mAOE. Optional slices: --min-range (far objects only),
---max-range (near only), --scene-keyword rain|night (scene description).
+--max-range (near only), --scene-keyword rain|night|not-rain (scene description; a
+"not-" prefix selects the scenes without the word).
 
 Usage:
   python scripts/evaluate.py --dataroot data/nuscenes --results results/fused
@@ -22,7 +23,7 @@ from nuscenes.eval.detection.data_classes import DetectionBox
 from nuscenes.eval.detection.evaluate import DetectionEval
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import load_nusc, scene_description
+from common import load_nusc, scene_description, scene_matches
 
 
 class SubsetEval(DetectionEval):
@@ -44,7 +45,7 @@ class SubsetEval(DetectionEval):
         gt_tokens = set(gt_all.sample_tokens)
         tokens = [t for t in pred.sample_tokens if t in gt_tokens]
         if scene_keyword:
-            tokens = [t for t in tokens if scene_keyword.lower() in scene_description(nusc, t)]
+            tokens = [t for t in tokens if scene_matches(scene_description(nusc, t), scene_keyword)]
         self.sample_tokens = tokens
         gt = EvalBoxes()
         pr = EvalBoxes()

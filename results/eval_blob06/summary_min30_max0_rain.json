@@ -1,0 +1,830 @@
+{
+  "C+R": {
+    "samples": 483,
+    "NDS": 0.14972085509075564,
+    "mAP": 0.06917928608502825,
+    "mATE": 1.015408039569145,
+    "mAVE": 0.9366182718393741,
+    "mAOE": 1.008134409366279,
+    "per_class_ap": {
+      "car": 0.2911989378399578,
+      "truck": 0.1288611513480313,
+      "bus": 0.14102205164685938,
+      "trailer": 0.04013759534913376,
+      "construction_vehicle": 5.110630110630125e-06,
+      "pedestrian": 0.06851863132014038,
+      "motorcycle": 0.0,
+      "bicycle": 0.02204938271604938,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.9233199383358408,
+        "scale_err": 0.16383009568459134,
+        "orient_err": 0.2745804358250127,
+        "vel_err": 0.4426926283028329,
+        "attr_err": 0.08542868023242711
+      },
+      "truck": {
+        "trans_err": 1.1389687140836422,
+        "scale_err": 0.219886116118803,
+        "orient_err": 0.1772706329199,
+        "vel_err": 0.38314716866136556,
+        "attr_err": 0.04527023109033087
+      },
+      "bus": {
+        "trans_err": 1.0219276709534342,
+        "scale_err": 0.16504941735068382,
+        "orient_err": 0.5454847092567894,
+        "vel_err": 3.179712591891683,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 1.2489979467296926,
+        "scale_err": 0.19012815202795402,
+        "orient_err": 1.6156678568398615,
+        "vel_err": 0.18034115774167778,
+        "attr_err": 0.007462668329701072
+      },
+      "construction_vehicle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "pedestrian": {
+        "trans_err": 1.1701363694616633,
+        "scale_err": 0.28320438346857846,
+        "orient_err": 1.520826452565,
+        "vel_err": 0.9103596564263797,
+        "attr_err": 0.19669742584101568
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.6507297561271757,
+        "scale_err": 0.7324322165070524,
+        "orient_err": 1.9393795968899485,
+        "vel_err": 0.39669297169105344,
+        "attr_err": 0.35807355100608196
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "C+Rv": {
+    "samples": 483,
+    "NDS": 0.14956514488939493,
+    "mAP": 0.0673585883002104,
+    "mATE": 1.0203668166800846,
+    "mAVE": 0.930951819928473,
+    "mAOE": 0.9946861356518583,
+    "per_class_ap": {
+      "car": 0.2851445997107853,
+      "truck": 0.11962938857939398,
+      "bus": 0.14403343365052024,
+      "trailer": 0.04304794824540554,
+      "construction_vehicle": 1.0791677458343933e-06,
+      "pedestrian": 0.0664172643360837,
+      "motorcycle": 0.0,
+      "bicycle": 0.015312169312169312,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.9324849700204301,
+        "scale_err": 0.16497146796910417,
+        "orient_err": 0.2770578506283468,
+        "vel_err": 0.44259947857298787,
+        "attr_err": 0.0824006111958233
+      },
+      "truck": {
+        "trans_err": 1.139400346839679,
+        "scale_err": 0.21800358935928985,
+        "orient_err": 0.19371512632819163,
+        "vel_err": 0.3870113040230258,
+        "attr_err": 0.052077350733473374
+      },
+      "bus": {
+        "trans_err": 1.0272085313255324,
+        "scale_err": 0.16142294753879632,
+        "orient_err": 0.43637230697399043,
+        "vel_err": 3.1269592305461504,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 1.2526923332858089,
+        "scale_err": 0.18651168297013543,
+        "orient_err": 1.5752779087537114,
+        "vel_err": 0.1835989070830001,
+        "attr_err": 0.009350110860714874
+      },
+      "construction_vehicle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "pedestrian": {
+        "trans_err": 1.19942229951216,
+        "scale_err": 0.28132726367777755,
+        "orient_err": 1.5269786250361053,
+        "vel_err": 0.9095151594661052,
+        "attr_err": 0.20053532434808874
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.6524596858172359,
+        "scale_err": 0.7339765252300474,
+        "orient_err": 1.9427734031463784,
+        "vel_err": 0.39793047973651435,
+        "attr_err": 0.3826941176799488
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "C": {
+    "samples": 483,
+    "NDS": 0.14266032688224223,
+    "mAP": 0.0673585883002104,
+    "mATE": 1.0203668166800846,
+    "mAVE": 1.099265210380885,
+    "mAOE": 0.9946861356518583,
+    "per_class_ap": {
+      "car": 0.2851445997107853,
+      "truck": 0.11962938857939398,
+      "bus": 0.14403343365052024,
+      "trailer": 0.04304794824540554,
+      "construction_vehicle": 1.0791677458343933e-06,
+      "pedestrian": 0.0664172643360837,
+      "motorcycle": 0.0,
+      "bicycle": 0.015312169312169312,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.9324849700204301,
+        "scale_err": 0.16497146796910417,
+        "orient_err": 0.2770578506283468,
+        "vel_err": 0.5838008822176026,
+        "attr_err": 0.0824006111958233
+      },
+      "truck": {
+        "trans_err": 1.139400346839679,
+        "scale_err": 0.21800358935928985,
+        "orient_err": 0.19371512632819163,
+        "vel_err": 0.6117778118761981,
+        "attr_err": 0.052077350733473374
+      },
+      "bus": {
+        "trans_err": 1.0272085313255324,
+        "scale_err": 0.16142294753879632,
+        "orient_err": 0.43637230697399043,
+        "vel_err": 3.6920154473909994,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 1.2526923332858089,
+        "scale_err": 0.18651168297013543,
+        "orient_err": 1.5752779087537114,
+        "vel_err": 0.33789652181390906,
+        "attr_err": 0.009350110860714874
+      },
+      "construction_vehicle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "pedestrian": {
+        "trans_err": 1.19942229951216,
+        "scale_err": 0.28132726367777755,
+        "orient_err": 1.5269786250361053,
+        "vel_err": 0.9801316867013188,
+        "attr_err": 0.20053532434808874
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.6524596858172359,
+        "scale_err": 0.7339765252300474,
+        "orient_err": 1.9427734031463784,
+        "vel_err": 0.5884993330470532,
+        "attr_err": 0.3826941176799488
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "L+C+R": {
+    "samples": 483,
+    "NDS": 0.29438531959738384,
+    "mAP": 0.14529353754726843,
+    "mATE": 0.6431672519569104,
+    "mAVE": 0.5557416691989414,
+    "mAOE": 0.7951117823642151,
+    "per_class_ap": {
+      "car": 0.6152860201638262,
+      "truck": 0.2767625611271264,
+      "bus": 0.0665232829725575,
+      "trailer": 0.22632093570199113,
+      "construction_vehicle": 7.502702395175507e-05,
+      "pedestrian": 0.26796754848323134,
+      "motorcycle": 0.0,
+      "bicycle": 0.0,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.3249109343253686,
+        "scale_err": 0.18989879136926174,
+        "orient_err": 0.7421023878227604,
+        "vel_err": 0.2091854476822972,
+        "attr_err": 0.05798792349869977
+      },
+      "truck": {
+        "trans_err": 0.48847526950505027,
+        "scale_err": 0.221612885822261,
+        "orient_err": 0.17325901553189144,
+        "vel_err": 0.23304239435335822,
+        "attr_err": 0.03886247564248076
+      },
+      "bus": {
+        "trans_err": 0.5062615829773962,
+        "scale_err": 0.2598625792867955,
+        "orient_err": 0.3339345374393271,
+        "vel_err": 1.7119546692617695,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 0.8213230762807516,
+        "scale_err": 0.22807972712521557,
+        "orient_err": 1.0980669803022418,
+        "vel_err": 0.1578989970012992,
+        "attr_err": 0.1356034564064778
+      },
+      "construction_vehicle": {
+        "trans_err": 0.6851325712745726,
+        "scale_err": 0.4472796982213154,
+        "orient_err": 0.7547810269123537,
+        "vel_err": 0.024655780254107376,
+        "attr_err": 0.23447578573703373
+      },
+      "pedestrian": {
+        "trans_err": 0.25975125074553107,
+        "scale_err": 0.3011765642196805,
+        "orient_err": 0.5966382196445681,
+        "vel_err": 0.28958399971029425,
+        "attr_err": 0.10208226373797168
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.3458178344604329,
+        "scale_err": 0.6554142669056712,
+        "orient_err": 1.4572238736247938,
+        "vel_err": 0.8196120653284061,
+        "attr_err": 0.4970787905566703
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "L+C+Rv": {
+    "samples": 483,
+    "NDS": 0.3059982323264523,
+    "mAP": 0.16122816659487887,
+    "mATE": 0.629426536269363,
+    "mAVE": 0.5759779081183574,
+    "mAOE": 0.7745371350099064,
+    "per_class_ap": {
+      "car": 0.6607110096035018,
+      "truck": 0.31680591983398454,
+      "bus": 0.07156890969779796,
+      "trailer": 0.28642461754675763,
+      "construction_vehicle": 0.0002133709965312073,
+      "pedestrian": 0.27655783827021574,
+      "motorcycle": 0.0,
+      "bicycle": 0.0,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.32405789009352376,
+        "scale_err": 0.19056705502504812,
+        "orient_err": 0.772208413567041,
+        "vel_err": 0.19513086435712002,
+        "attr_err": 0.05625141835410234
+      },
+      "truck": {
+        "trans_err": 0.46622779702417416,
+        "scale_err": 0.220661126746665,
+        "orient_err": 0.17774877849810344,
+        "vel_err": 0.2229803862383568,
+        "attr_err": 0.04170187354680275
+      },
+      "bus": {
+        "trans_err": 0.5057540524247234,
+        "scale_err": 0.2582218315251314,
+        "orient_err": 0.3209075616794168,
+        "vel_err": 1.6820060295304047,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 0.8234144429836641,
+        "scale_err": 0.22866900383377683,
+        "orient_err": 1.0982158965705853,
+        "vel_err": 0.1518211757980205,
+        "attr_err": 0.13334290367911322
+      },
+      "construction_vehicle": {
+        "trans_err": 0.6476140268922385,
+        "scale_err": 0.4397627472569164,
+        "orient_err": 0.7300438169762072,
+        "vel_err": 0.019570854942618895,
+        "attr_err": 0.24556485995539937
+      },
+      "pedestrian": {
+        "trans_err": 0.25449450882104024,
+        "scale_err": 0.30579849628053096,
+        "orient_err": 0.5941590336760184,
+        "vel_err": 0.28837726376490674,
+        "attr_err": 0.09118016155471646
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.27270264445426584,
+        "scale_err": 0.6131614212712237,
+        "orient_err": 1.2775507141217848,
+        "vel_err": 1.0479366903154317,
+        "attr_err": 0.3562208798563914
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "L+C": {
+    "samples": 483,
+    "NDS": 0.3051939645217069,
+    "mAP": 0.16122816659487887,
+    "mATE": 0.629426536269363,
+    "mAVE": 0.5840205861658113,
+    "mAOE": 0.7745371350099064,
+    "per_class_ap": {
+      "car": 0.6607110096035018,
+      "truck": 0.31680591983398454,
+      "bus": 0.07156890969779796,
+      "trailer": 0.28642461754675763,
+      "construction_vehicle": 0.0002133709965312073,
+      "pedestrian": 0.27655783827021574,
+      "motorcycle": 0.0,
+      "bicycle": 0.0,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.32405789009352376,
+        "scale_err": 0.19056705502504812,
+        "orient_err": 0.772208413567041,
+        "vel_err": 0.20034935981070662,
+        "attr_err": 0.05625141835410234
+      },
+      "truck": {
+        "trans_err": 0.46622779702417416,
+        "scale_err": 0.220661126746665,
+        "orient_err": 0.17774877849810344,
+        "vel_err": 0.24302086849064372,
+        "attr_err": 0.04170187354680275
+      },
+      "bus": {
+        "trans_err": 0.5057540524247234,
+        "scale_err": 0.2582218315251314,
+        "orient_err": 0.3209075616794168,
+        "vel_err": 1.6912956062278421,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 0.8234144429836641,
+        "scale_err": 0.22866900383377683,
+        "orient_err": 1.0982158965705853,
+        "vel_err": 0.15781432055545092,
+        "attr_err": 0.13334290367911322
+      },
+      "construction_vehicle": {
+        "trans_err": 0.6476140268922385,
+        "scale_err": 0.4397627472569164,
+        "orient_err": 0.7300438169762072,
+        "vel_err": 0.016673809591833042,
+        "attr_err": 0.24556485995539937
+      },
+      "pedestrian": {
+        "trans_err": 0.25449450882104024,
+        "scale_err": 0.30579849628053096,
+        "orient_err": 0.5941590336760184,
+        "vel_err": 0.2852659359889636,
+        "attr_err": 0.09118016155471646
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.27270264445426584,
+        "scale_err": 0.6131614212712237,
+        "orient_err": 1.2775507141217848,
+        "vel_err": 1.0777447886610507,
+        "attr_err": 0.3562208798563914
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "L+R": {
+    "samples": 483,
+    "NDS": 0.3046059649151883,
+    "mAP": 0.1557171034300922,
+    "mATE": 0.6224773120304362,
+    "mAVE": 0.5955371336145858,
+    "mAOE": 0.7584191650302438,
+    "per_class_ap": {
+      "car": 0.6612400260090752,
+      "truck": 0.3158661268119058,
+      "bus": 0.04207948279115271,
+      "trailer": 0.2671265197201916,
+      "construction_vehicle": 0.0,
+      "pedestrian": 0.27085887896859684,
+      "motorcycle": 0.0,
+      "bicycle": 0.0,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.3203315897050074,
+        "scale_err": 0.19042384699044188,
+        "orient_err": 0.7567414065374757,
+        "vel_err": 0.20982584005113356,
+        "attr_err": 0.05646040224386854
+      },
+      "truck": {
+        "trans_err": 0.44526983871436887,
+        "scale_err": 0.21863351650052984,
+        "orient_err": 0.15873738194311968,
+        "vel_err": 0.23145232543534805,
+        "attr_err": 0.04135808613245579
+      },
+      "bus": {
+        "trans_err": 0.5050102259763921,
+        "scale_err": 0.25977442529705475,
+        "orient_err": 0.3341347198595593,
+        "vel_err": 1.709855035208859,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 0.8213425908355906,
+        "scale_err": 0.2272794115790561,
+        "orient_err": 1.1024510813685817,
+        "vel_err": 0.15870716901782184,
+        "attr_err": 0.12634206955879632
+      },
+      "construction_vehicle": {
+        "trans_err": 0.6762987950761268,
+        "scale_err": 0.44666233978742953,
+        "orient_err": 0.6824828056971399,
+        "vel_err": 0.022655629764501625,
+        "attr_err": 0.22337900413153056
+      },
+      "pedestrian": {
+        "trans_err": 0.24140502989746457,
+        "scale_err": 0.3003144304338501,
+        "orient_err": 0.5708935456872559,
+        "vel_err": 0.2926073642445822,
+        "attr_err": 0.08481620136475214
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.21511505009941168,
+        "scale_err": 0.5777972593270553,
+        "orient_err": 1.2203315441790619,
+        "vel_err": 1.1391937051944399,
+        "attr_err": 0.3396741112227585
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "L+Rv": {
+    "samples": 483,
+    "NDS": 0.3083072542222397,
+    "mAP": 0.16210436469867076,
+    "mATE": 0.6215286781880406,
+    "mAVE": 0.5872322870104989,
+    "mAOE": 0.7549769391305173,
+    "per_class_ap": {
+      "car": 0.6632124286017719,
+      "truck": 0.3163419232662099,
+      "bus": 0.07156890969779796,
+      "trailer": 0.2926277782817612,
+      "construction_vehicle": 0.0002133709965312073,
+      "pedestrian": 0.27707923614263547,
+      "motorcycle": 0.0,
+      "bicycle": 0.0,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.3211951616077628,
+        "scale_err": 0.19051891964252107,
+        "orient_err": 0.7703179662787822,
+        "vel_err": 0.19468591244375344,
+        "attr_err": 0.05618513008991315
+      },
+      "truck": {
+        "trans_err": 0.4454322258211238,
+        "scale_err": 0.21849522407252717,
+        "orient_err": 0.16305120017856203,
+        "vel_err": 0.2184364768077449,
+        "attr_err": 0.04129109824947135
+      },
+      "bus": {
+        "trans_err": 0.5057540524247234,
+        "scale_err": 0.2582218315251314,
+        "orient_err": 0.3209075616794168,
+        "vel_err": 1.6820060295304047,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 0.8195299788481325,
+        "scale_err": 0.2283532571068492,
+        "orient_err": 1.0814472685948402,
+        "vel_err": 0.15192702044263234,
+        "attr_err": 0.13424926916956603
+      },
+      "construction_vehicle": {
+        "trans_err": 0.6405848189512766,
+        "scale_err": 0.4398601093698145,
+        "orient_err": 0.716535052678756,
+        "vel_err": 0.019069958136187275,
+        "attr_err": 0.2480287513471585
+      },
+      "pedestrian": {
+        "trans_err": 0.24038108930824356,
+        "scale_err": 0.30213197954734444,
+        "orient_err": 0.5711865648589037,
+        "vel_err": 0.2917639945689727,
+        "attr_err": 0.08402440078695435
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.24240945491914342,
+        "scale_err": 0.6206321649172685,
+        "orient_err": 1.1713468379053953,
+        "vel_err": 1.1399689041542964,
+        "attr_err": 0.3393415769469681
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  },
+  "L": {
+    "samples": 483,
+    "NDS": 0.3079362090769141,
+    "mAP": 0.16210436469867076,
+    "mATE": 0.6215286781880406,
+    "mAVE": 0.5909427384637553,
+    "mAOE": 0.7549769391305173,
+    "per_class_ap": {
+      "car": 0.6632124286017719,
+      "truck": 0.3163419232662099,
+      "bus": 0.07156890969779796,
+      "trailer": 0.2926277782817612,
+      "construction_vehicle": 0.0002133709965312073,
+      "pedestrian": 0.27707923614263547,
+      "motorcycle": 0.0,
+      "bicycle": 0.0,
+      "traffic_cone": 0.0,
+      "barrier": 0.0
+    },
+    "per_class_tp": {
+      "car": {
+        "trans_err": 0.3211951616077628,
+        "scale_err": 0.19051891964252107,
+        "orient_err": 0.7703179662787822,
+        "vel_err": 0.19982838288860408,
+        "attr_err": 0.05618513008991315
+      },
+      "truck": {
+        "trans_err": 0.4454322258211238,
+        "scale_err": 0.21849522407252717,
+        "orient_err": 0.16305120017856203,
+        "vel_err": 0.23318763126745834,
+        "attr_err": 0.04129109824947135
+      },
+      "bus": {
+        "trans_err": 0.5057540524247234,
+        "scale_err": 0.2582218315251314,
+        "orient_err": 0.3209075616794168,
+        "vel_err": 1.6912956062278421,
+        "attr_err": 0.0
+      },
+      "trailer": {
+        "trans_err": 0.8195299788481325,
+        "scale_err": 0.2283532571068492,
+        "orient_err": 1.0814472685948402,
+        "vel_err": 0.157957196735251,
+        "attr_err": 0.13424926916956603
+      },
+      "construction_vehicle": {
+        "trans_err": 0.6405848189512766,
+        "scale_err": 0.4398601093698145,
+        "orient_err": 0.716535052678756,
+        "vel_err": 0.016221760590084715,
+        "attr_err": 0.2480287513471585
+      },
+      "pedestrian": {
+        "trans_err": 0.24038108930824356,
+        "scale_err": 0.30213197954734444,
+        "orient_err": 0.5711865648589037,
+        "vel_err": 0.2885007583588938,
+        "attr_err": 0.08402440078695435
+      },
+      "motorcycle": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": 1.0,
+        "attr_err": 1.0
+      },
+      "bicycle": {
+        "trans_err": 0.24240945491914342,
+        "scale_err": 0.6206321649172685,
+        "orient_err": 1.1713468379053953,
+        "vel_err": 1.1405505716419087,
+        "attr_err": 0.3393415769469681
+      },
+      "traffic_cone": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": NaN,
+        "vel_err": NaN,
+        "attr_err": NaN
+      },
+      "barrier": {
+        "trans_err": 1.0,
+        "scale_err": 1.0,
+        "orient_err": 1.0,
+        "vel_err": NaN,
+        "attr_err": NaN
+      }
+    }
+  }
+}

@@ -56,6 +56,14 @@ def available_samples(nusc, split):
     return out
 
 
+def scene_matches(description, keyword):
+    """True when a scene description fits a slice keyword; "not-rain" selects scenes without "rain"."""
+    kw = keyword.lower()
+    if kw.startswith("not-"):
+        return kw[4:] not in description.lower()
+    return kw in description.lower()
+
+
 def scene_description(nusc, sample_token):
     s = nusc.get("sample", sample_token)
     return nusc.get("scene", s["scene_token"])["description"].lower()

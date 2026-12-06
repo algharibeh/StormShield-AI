@@ -1,0 +1,203 @@
+{
+  "n_frames": 483,
+  "n_true_positives": 8120,
+  "frac_tp_with_radar": 0.6024630541871921,
+  "overall": {
+    "name": "all true positives",
+    "n": 8120,
+    "err_base": 0.1680033093502476,
+    "err_radar": 0.1637401461261469,
+    "change_pct": -2.537547171295893,
+    "frac_with_radar": 0.6024630541871921
+  },
+  "by_distance": [
+    {
+      "name": "0 to 10 m",
+      "n": 770,
+      "err_base": 0.1639258792896436,
+      "err_radar": 0.1648646801310994,
+      "change_pct": 0.5726983716811421,
+      "frac_with_radar": 0.43896103896103894
+    },
+    {
+      "name": "10 to 20 m",
+      "n": 2153,
+      "err_base": 0.1311176279557188,
+      "err_radar": 0.13037984111948978,
+      "change_pct": -0.5626908049909102,
+      "frac_with_radar": 0.6079888527635857
+    },
+    {
+      "name": "20 to 30 m",
+      "n": 2460,
+      "err_base": 0.1538399133392944,
+      "err_radar": 0.14815372746994096,
+      "change_pct": -3.6961707439424596,
+      "frac_with_radar": 0.6426829268292683
+    },
+    {
+      "name": "30 to 40 m",
+      "n": 1812,
+      "err_base": 0.2033515591315815,
+      "err_radar": 0.19816004077574398,
+      "change_pct": -2.55297691249974,
+      "frac_with_radar": 0.6230684326710817
+    },
+    {
+      "name": "40 to 50 m",
+      "n": 904,
+      "err_base": 0.2199975966477982,
+      "err_radar": 0.21116591352888897,
+      "change_pct": -4.0144452728036715,
+      "frac_with_radar": 0.577433628318584
+    }
+  ],
+  "by_speed": [
+    {
+      "name": "parked, under 0.5 m/s",
+      "n": 7220,
+      "err_base": 0.0698989113755391,
+      "err_radar": 0.07091852723579203,
+      "change_pct": 1.4587006295061573,
+      "frac_with_radar": 0.589612188365651
+    },
+    {
+      "name": "slow, 0.5 to 3 m/s",
+      "n": 362,
+      "err_base": 0.6116496940285739,
+      "err_radar": 0.5969113749753612,
+      "change_pct": -2.409601312172691,
+      "frac_with_radar": 0.5138121546961326
+    },
+    {
+      "name": "moving, over 3 m/s",
+      "n": 538,
+      "err_base": 1.186058629283038,
+      "err_radar": 1.1179485170275343,
+      "change_pct": -5.742558636976963,
+      "frac_with_radar": 0.8345724907063197
+    }
+  ],
+  "by_origin": [
+    {
+      "name": "lidar-origin boxes",
+      "n": 8053,
+      "err_base": 0.16686325331798485,
+      "err_radar": 0.16281127731715295,
+      "change_pct": -2.428321347127404,
+      "frac_with_radar": 0.6033776232459953
+    },
+    {
+      "name": "camera-origin boxes",
+      "n": 67,
+      "err_base": 0.30503123812355687,
+      "err_radar": 0.2753846314817935,
+      "change_pct": -9.71920345737004,
+      "frac_with_radar": 0.4925373134328358
+    }
+  ],
+  "by_class": [
+    {
+      "name": "car",
+      "n": 4448,
+      "err_base": 0.1860941308340677,
+      "err_radar": 0.18194839140923902,
+      "change_pct": -2.227764737258298,
+      "frac_with_radar": 0.6202787769784173
+    },
+    {
+      "name": "truck",
+      "n": 1101,
+      "err_base": 0.23027301998335062,
+      "err_radar": 0.21396265951811938,
+      "change_pct": -7.083053180268589,
+      "frac_with_radar": 0.7756584922797457
+    },
+    {
+      "name": "bus",
+      "n": 19,
+      "err_base": 1.8610157489688723,
+      "err_radar": 1.762805698182078,
+      "change_pct": -5.277228354526779,
+      "frac_with_radar": 1.0
+    },
+    {
+      "name": "trailer",
+      "n": 493,
+      "err_base": 0.13732558935793104,
+      "err_radar": 0.1343031207448741,
+      "change_pct": -2.200950767579852,
+      "frac_with_radar": 0.795131845841785
+    },
+    {
+      "name": "construction_vehicle",
+      "n": 47,
+      "err_base": 0.07262987385796144,
+      "err_radar": 0.07374423860320513,
+      "change_pct": 1.534306320596122,
+      "frac_with_radar": 0.7872340425531915
+    },
+    {
+      "name": "pedestrian",
+      "n": 304,
+      "err_base": 0.2667102708674851,
+      "err_radar": 0.2708628394706151,
+      "change_pct": 1.5569586389094163,
+      "frac_with_radar": 0.34868421052631576
+    },
+    {
+      "name": "motorcycle",
+      "n": 0
+    },
+    {
+      "name": "bicycle",
+      "n": 10,
+      "err_base": 0.11245851112685139,
+      "err_radar": 0.11165066825659284,
+      "change_pct": -0.7183474706928275,
+      "frac_with_radar": 0.3
+    }
+  ],
+  "by_speed_far": [
+    {
+      "name": "parked, under 0.5 m/s, beyond 30 m",
+      "n": 2356,
+      "err_base": 0.06935785308360076,
+      "err_radar": 0.07049809753898609,
+      "change_pct": 1.6440019474232097,
+      "frac_with_radar": 0.5793718166383701
+    },
+    {
+      "name": "slow, 0.5 to 3 m/s, beyond 30 m",
+      "n": 141,
+      "err_base": 0.8373027197699558,
+      "err_radar": 0.8119705208147524,
+      "change_pct": -3.0254528448400744,
+      "frac_with_radar": 0.6312056737588653
+    },
+    {
+      "name": "moving, over 3 m/s, beyond 30 m",
+      "n": 240,
+      "err_base": 1.2323113321463783,
+      "err_radar": 1.1536535587513275,
+      "change_pct": -6.382946528459548,
+      "frac_with_radar": 0.875
+    }
+  ],
+  "moving_far": {
+    "name": "moving, beyond 30 m",
+    "n": 240,
+    "err_base": 1.2323113321463783,
+    "err_radar": 1.1536535587513275,
+    "change_pct": -6.382946528459548,
+    "frac_with_radar": 0.875
+  },
+  "moving_with_radar": {
+    "name": "moving, with radar returns",
+    "n": 449,
+    "err_base": 1.0900419061156277,
+    "err_radar": 1.0084311257293006,
+    "change_pct": -7.4869397156617294,
+    "frac_with_radar": 1.0
+  }
+}

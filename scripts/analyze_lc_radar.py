@@ -19,7 +19,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (available_samples, ego_pose_of_sample, gt_boxes_of_sample, load_nusc,
-                    load_results, radar_points_global, points_in_box_bev, box_yaw)
+                    load_results, radar_points_global, points_in_box_bev, box_yaw,
+                    scene_description, scene_matches)
 
 TP_DIST = 2.0
 DIST_BUCKETS = [(0, 10), (10, 20), (20, 30), (30, 40), (40, 50)]
@@ -50,6 +51,8 @@ def main():
     ap.add_argument("--radar", required=True)
     ap.add_argument("--lidar", required=True, help="LiDAR-only result file, to tag box origin")
     ap.add_argument("--score-min", type=float, default=0.3)
+    ap.add_argument("--scene-keyword", default=None,
+                    help="keep only scenes whose description has this word, e.g. rain; not-rain for the others")
     ap.add_argument("--out", default="results/analysis_lc_radar.json")
     args = ap.parse_args()
 
@@ -58,6 +61,8 @@ def main():
     radar, _ = load_results(args.radar)
     lidar_only, _ = load_results(args.lidar)
     tokens = [t for t in available_samples(nusc, "val") if t in base]
+    if args.scene_keyword:
+        tokens = [t for t in tokens if scene_matches(scene_description(nusc, t), args.scene_keyword)]
 
     rows = []  # one per matched true positive
     n_boxes = n_with_radar = 0
@@ -106,17 +111,19 @@ def main():
         "by_origin": [summarize(lambda x, o=o: x["origin"] == o, f"{o}-origin boxes") for o in ("lidar", "camera")],
         "by_class": [summarize(lambda x, c=c: x["cls"] == c, c) for c in
                      ["car", "truck", "bus", "trailer", "construction_vehicle", "pedestrian", "motorcycle", "bicycle"]],
+        "by_speed_far": [summarize(lambda x, lo=lo, hi=hi: lo <= x["speed"] < hi and x["dist"] >= 30, nm + ", beyond 30 m")
+                         for nm, lo, hi in SPEED_BUCKETS],
         "moving_far": summarize(lambda x: x["speed"] >= 3 and x["dist"] >= 30, "moving, beyond 30 m"),
         "moving_with_radar": summarize(lambda x: x["speed"] >= 3 and x["has_radar"], "moving, with radar returns"),
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     json.dump(out, open(args.out, "w"), indent=2)
     print(json.dumps({k: v for k, v in out.items() if k in ("n_frames", "n_true_positives", "frac_tp_with_radar", "overall", "moving_far", "moving_with_radar")}, indent=2))
-    for key in ("by_distance", "by_speed", "by_origin", "by_class"):
+    for key in ("by_distance", "by_speed", "by_speed_far", "by_origin", "by_class"):
         print(f"\n{key}")
         for s in out[key]:
             if s["n"]:
-                print(f"  {s['name']:28s} n={s['n']:6d}  base {s['err_base']:.3f}  radar {s['err_radar']:.3f}  change {s['change_pct']:+.1f}%  with-radar {s['frac_with_radar']:.2f}")
+                print(f"  {s['name']:38s} n={s['n']:6d}  base {s['err_base']:.3f}  radar {s['err_radar']:.3f}  change {s['change_pct']:+.1f}%  with-radar {s['frac_with_radar']:.2f}")
 
 
 if __name__ == "__main__":

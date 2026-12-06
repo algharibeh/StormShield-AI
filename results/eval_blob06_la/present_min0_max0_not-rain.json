@@ -1,0 +1,44 @@
+{
+  "gt_counts": {
+    "car": 8811,
+    "trailer": 402,
+    "bus": 667,
+    "traffic_cone": 1225,
+    "pedestrian": 3524,
+    "truck": 1803,
+    "construction_vehicle": 504,
+    "bicycle": 167,
+    "barrier": 4376,
+    "motorcycle": 5
+  },
+  "min_gt": 20,
+  "rows": {
+    "L+C+Ra": {
+      "mAP_present": 0.5060912550804302,
+      "mAVE_present": 0.3812788199815159,
+      "mATE_present": 0.3444010678279461,
+      "car_AP": 0.8114548043628553,
+      "car_AVE": 0.3474333032209493,
+      "classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle",
+        "traffic_cone",
+        "barrier"
+      ],
+      "vel_classes": [
+        "car",
+        "truck",
+        "bus",
+        "trailer",
+        "construction_vehicle",
+        "pedestrian",
+        "bicycle"
+      ]
+    }
+  }
+}
