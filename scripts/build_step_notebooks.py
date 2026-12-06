@@ -139,7 +139,7 @@ SEED = 20261206  #@param {type:"integer"}
 #@title Scripts at the chosen commit, and a Python 3.11 environment with the nuScenes devkit
 %cd /content
 !pip install -q uv
-!uv venv --python 3.11 /content/venv -q
+![ -x /content/venv/bin/python ] || uv venv --python 3.11 /content/venv -q
 PY = "/content/venv/bin/python"
 !uv pip install --python $PY -q "numpy<2" nuscenes-devkit
 ''' + CLONE + '''!MPLBACKEND=Agg $PY -c "import nuscenes, numpy; print('numpy', numpy.__version__)"
@@ -201,7 +201,7 @@ import os; os.makedirs(DATA_ROOT, exist_ok=True)
 #@title Install MMDetection3D in a Python 3.11 environment (Colab's default Python is too new for these libraries)
 %cd /content
 !pip install -q uv
-!uv venv --python 3.11 /content/venv -q
+![ -x /content/venv/bin/python ] || uv venv --python 3.11 /content/venv -q
 PY = "/content/venv/bin/python"
 !uv pip install --python $PY -q "setuptools<70" wheel "numpy<2" torch==2.1.2 torchvision==0.16.2
 !uv pip install --python $PY -q mmengine==0.10.4 mmdet==3.2.0 nuscenes-devkit openmim scikit-learn

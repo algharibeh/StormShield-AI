@@ -59,6 +59,7 @@ window.linkRelay = (() => {
         off += buf.byteLength; chunk += 1;
         if (last) break;
       }
+      if (f.name in size) await vm(dst, {method: "DELETE"});      // a changed file replaces the earlier copy
       const mv = await vmJson(dst + ".part", "PATCH", {path: cfg.vmInputs + "/" + f.name});
       if (mv.status >= 300) throw new Error(`runtime rename ${f.name} ${mv.status}`);
       st.up[f.name] = f.bytes;
