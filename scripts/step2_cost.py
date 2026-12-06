@@ -63,6 +63,8 @@ def build(cfg_path, ckpt, dataroot, batch_size, workers):
     from mmengine.registry import init_default_scope
     from mmengine.runner import Runner
     from mmdet3d.apis import init_model
+    from mmdet3d.utils import register_all_modules
+    register_all_modules(init_default_scope=True)
     cfg = Config.fromfile(cfg_path)
     init_default_scope("mmdet3d")
     dl = cfg.test_dataloader
