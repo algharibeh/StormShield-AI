@@ -577,6 +577,19 @@ def build_plan(scene_info):
     return pops
 
 
+def build_confirmation_plan(scene_info, name, folder):
+    """The confirmation set: one population, every scene of the given result folder, the two range
+    slices, the same paired comparisons. Only the declared hypothesis is primary."""
+    scenes = sorted(scene_info)
+    pops = []
+    for sl in DEFAULT_SLICES:
+        systems = {cfg: [(folder, cfg, None)] for cfg in CONFIGS}
+        pops.append(dict(name=name, slice=sl, scenes=scenes, systems=systems,
+                         comparisons=[dict(kind="pair", a=a, b=b) for a, b in PAIRS]))
+    primary = [("H1", name, (30, 0), ("L+C+Rv", "L+C"), "mAVE_present")]
+    return pops, primary
+
+
 # pilot devkit summaries to check the point estimates against: population -> (eval folder, slice keyword)
 def pilot_summary_paths(pop, system):
     name, (mn, mx) = pop["name"], pop["slice"]
@@ -614,11 +627,16 @@ def cmd_boot(args):
 
     # scene descriptions and blob numbers, from the tables themselves
     scene_info = {}
-    for path in sorted(glob.glob(os.path.join(args.matches, "*__L+C__min0_max0.npz"))):
+    pattern = (args.confirm_folder + "__L+C__min0_max0.npz") if args.confirm_folder else "*__L+C__min0_max0.npz"
+    for path in sorted(glob.glob(os.path.join(args.matches, pattern))):
         z = np.load(path)
         for s, d, b in zip(z["scene"], z["desc"], z["blob"]):
             scene_info[str(s)] = (str(d), int(b))
-    pops = build_plan(scene_info)
+    primary = PRIMARY
+    if args.confirm_folder:
+        pops, primary = build_confirmation_plan(scene_info, args.confirm_name, args.confirm_folder)
+    else:
+        pops = build_plan(scene_info)
     if args.only:
         pops = [p for p in pops if p["name"] in args.only]
     os.makedirs(os.path.join(args.out, "summary"), exist_ok=True)
@@ -730,7 +748,7 @@ def cmd_boot(args):
     # reported as a headline metric (the per-class rows are descriptive and carry no adjusted p)
     headline = set(AGG)
     for row in cmp_rows:
-        for tag, pname, sl, (a, b), metric in PRIMARY:
+        for tag, pname, sl, (a, b), metric in primary:
             if (row["population"], row["range"], row["comparison"], row["metric"]) == (pname, slice_tag(*sl), f"{a} minus {b}", metric):
                 row["primary"] = tag
     prim = [r for r in cmp_rows if r["primary"]]
@@ -785,6 +803,9 @@ def main():
     b.add_argument("--workers", type=int, default=1)
     b.add_argument("--only", nargs="*", help="restrict to these populations")
     b.add_argument("--redo", action="store_true", help="recompute replicates that are already saved")
+    b.add_argument("--confirm-folder", default=None,
+                   help="confirmation mode: the one result folder that forms the confirmation set (H1 is the only primary)")
+    b.add_argument("--confirm-name", default="blob07", help="name of the confirmation population")
     b.add_argument("--check-draws", type=int, default=2,
                    help="resamples per population on which the closed-form metrics are compared with the devkit's steps")
     args = ap.parse_args()

@@ -40,7 +40,8 @@ LOCAL_LINK = False  #@param {type:"boolean"}
 RUN_ID = ""  #@param {type:"string"}
 DOWNLOAD = False  #@param {type:"boolean"}
 # REPO_REF: branch, tag or commit of the scripts; the manifest records the commit actually used.
-# USE_DRIVE: write the run folder to Google Drive as the run proceeds (recommended).
+# USE_DRIVE: write the run folder to Google Drive as the run proceeds, if Drive has been connected
+#   with the optional cell below (that needs a click by the account's owner).
 # LOCAL_LINK: inputs come from, and the run folder is copied to, the computer that shows this page,
 #   relayed by colab/local_link_relay.js running in the page (see scripts/local_link_server.py).
 # RUN_ID: leave empty for a new run; paste a run identifier to resume that run.
@@ -52,15 +53,22 @@ CLONE = '''
 !git -C /content/StormShield-AI rev-parse HEAD
 '''
 
+DRIVE_CELL = '''
+#@title Optional: connect Google Drive (needs a click by the account's owner)
+# Run this cell only when someone is at the keyboard to approve the connection. Skipped, the run
+# folder stays on this runtime, and with LOCAL_LINK it is copied to the local computer instead.
+from google.colab import drive
+drive.mount("/content/drive")
+'''
+
 STORAGE = '''
 #@title Storage: the run folder, and the inputs from Drive or from the local computer
 import json, os, shutil, sys
 sys.path.insert(0, "/content/StormShield-AI/scripts")
 INPUTS = "/content/inputs"
 os.makedirs(INPUTS, exist_ok=True)
-if USE_DRIVE:
-    from google.colab import drive
-    drive.mount("/content/drive")
+ON_DRIVE = USE_DRIVE and os.path.isdir("/content/drive/MyDrive")
+if ON_DRIVE:
     RUNS = os.path.join(DRIVE_DIR, "runs")
     INPUTS_DRIVE = os.path.join(DRIVE_DIR, "inputs", "step1")
     os.makedirs(INPUTS_DRIVE, exist_ok=True)
@@ -74,7 +82,7 @@ import colab_local_link as link
 OUTBOX = "/content/outbox" if LOCAL_LINK else None
 if LOCAL_LINK:
     link.wait_for_inputs(INPUTS)
-    if USE_DRIVE:
+    if ON_DRIVE:
         for n in sorted(os.listdir(INPUTS)):
             if not n.endswith(".part") and not os.path.exists(os.path.join(INPUTS_DRIVE, n)):
                 shutil.copyfile(os.path.join(INPUTS, n), os.path.join(INPUTS_DRIVE, n))
@@ -85,7 +93,7 @@ LINKS = json.load(open(_lp)) if os.path.exists(_lp) else {}
 for n in sorted(os.listdir(INPUTS)):
     if n != "nuscenes_links.json" and not n.startswith("_"):
         print(f"{os.path.getsize(os.path.join(INPUTS, n)) / 1e6:9.1f} MB  {n}")
-print("links available for:", sorted(LINKS), "| run folders in", RUNS)
+print("links available for:", sorted(LINKS), "| run folders in", RUNS, "| Google Drive connected:", ON_DRIVE)
 '''
 
 ARCHIVE = '''
@@ -93,11 +101,16 @@ ARCHIVE = '''
 !cd "$RUNS" && rm -f /content/{RID}_core.zip /content/{RID}_raw.zip && zip -qr /content/{RID}_core.zip {RID} -x "{RID}/raw/*" && zip -qr -0 /content/{RID}_raw.zip {RID}/raw
 !ls -la /content/{RID}_core.zip /content/{RID}_raw.zip
 ARCHIVES = [f"/content/{RID}_core.zip", f"/content/{RID}_raw.zip"]
-if USE_DRIVE:
+if USE_DRIVE and os.path.isdir("/content/drive/MyDrive"):      # also when Drive was connected after the run started
     os.makedirs(os.path.join(DRIVE_DIR, "archives"), exist_ok=True)
     for a in ARCHIVES:
         shutil.copyfile(a, os.path.join(DRIVE_DIR, "archives", os.path.basename(a)))
+    _dst = os.path.join(DRIVE_DIR, "runs", RID)
+    if os.path.abspath(RUN_DIR) != os.path.abspath(_dst):
+        shutil.copytree(RUN_DIR, _dst, dirs_exist_ok=True)
     print("archives and run folder are on Drive")
+else:
+    print("Google Drive is not connected: no copy there")
 if LOCAL_LINK:
     link.publish(ARCHIVES, OUTBOX)
 if DOWNLOAD:
@@ -145,6 +158,7 @@ PY = "/content/venv/bin/python"
 ''' + CLONE + '''!MPLBACKEND=Agg $PY -c "import nuscenes, numpy; print('numpy', numpy.__version__)"
 !nproc; free -g | head -2
 '''),
+        code(DRIVE_CELL),
         code(STORAGE + '''
 _meta = os.path.join(INPUTS, "v1.0-trainval_meta.tgz")
 if not os.path.exists(_meta):
@@ -212,6 +226,7 @@ PY = "/content/venv/bin/python"
 !$PY -c "import torch, mmcv, mmdet, mmdet3d; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'mmcv', mmcv.__version__, 'mmdet3d', mmdet3d.__version__)"
 ''' + CLONE + '''!nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 '''),
+        code(DRIVE_CELL),
         code(STORAGE),
         code('''
 #@title Get the data (streaming extract; camera sweep images are not used by either detector)
@@ -260,7 +275,11 @@ def track_filtered(items, *a, **k):
 mmengine.track_iter_progress = track_filtered
 nc.create_nuscenes_infos(root, prefix, version=version, max_sweeps=10)
 for split in ("train", "val"):
-    update_pkl_infos("nuscenes", out_dir=root, pkl_path=os.path.join(root, f"{prefix}_infos_{split}.pkl"))
+    pkl = os.path.join(root, f"{prefix}_infos_{split}.pkl")
+    if len(mmengine.load(pkl)["infos"]) == 0:
+        print("no", split, "keyframes in this blob: nothing to convert")
+        continue
+    update_pkl_infos("nuscenes", out_dir=root, pkl_path=pkl)
 print("done")
 '''
 open("/content/make_infos.py", "w").write(script)
@@ -323,6 +342,219 @@ for name in ("latency_components.csv", "memory_and_parameters.csv", "latency_per
     ], gpu=True)
 
 
+def confirm():
+    save("confirm_blob07.ipynb", [
+        md("""
+# Confirmation of the far-range hypothesis on one untouched blob
+
+Part of the StormShield-AI project. `docs/HYPOTHESES.md` declares, before this blob is
+processed, that radar velocity lowers the velocity error of LiDAR + camera beyond 30 m. This
+notebook processes the blob once: the two public pretrained detectors run on its keyframes,
+the fusion uses the blend weight fixed at 0.1 with nothing fitted, the devkit scores the
+result, and the scene bootstrap gives the 95 % interval that decides the hypothesis. The
+blob's scenes belong to the training split of the detectors; that limit is stated with the
+result.
+
+**Runtime:** GPU (T4), High-RAM: the ground truth of the whole training split is loaded.
+
+Order: install (10 min), data (10 to 20 min), infos (12 min), LiDAR detector (20 min),
+camera detector (about 2 h), fusion, devkit evaluation and bootstrap (about 40 min).
+""" + INPUT_NOTE),
+        code("#@title Settings" + SETTINGS + '''BLOB = 7  #@param {type:"integer"}
+SPLIT = "train"  #@param {type:"string"}
+BLEND_A = 0.1  #@param {type:"number"}
+B = 2000  #@param {type:"integer"}
+SEED = 20261206  #@param {type:"integer"}
+DATA_ROOT = "/content/data/nuscenes"
+VERSION = "v1.0-trainval"
+OUT_DIR = "/content/out"
+import os; os.makedirs(DATA_ROOT, exist_ok=True); os.makedirs(OUT_DIR, exist_ok=True)
+# BLEND_A, B and SEED are fixed by docs/HYPOTHESES.md and by the estimation run; do not change them.
+'''),
+        code('''
+#@title Install MMDetection3D in a Python 3.11 environment (Colab's default Python is too new for these libraries)
+%cd /content
+!pip install -q uv
+![ -x /content/venv/bin/python ] || uv venv --python 3.11 /content/venv -q
+PY = "/content/venv/bin/python"
+!uv pip install --python $PY -q "setuptools<70" wheel "numpy<2" torch==2.1.2 torchvision==0.16.2
+!uv pip install --python $PY -q mmengine==0.10.4 mmdet==3.2.0 nuscenes-devkit openmim scikit-learn
+!uv pip install --python $PY -q mmcv==2.1.0 -f https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html
+![ -d /content/mmdetection3d ] || git clone -q -b v1.4.0 https://github.com/open-mmlab/mmdetection3d.git /content/mmdetection3d
+%cd /content/mmdetection3d
+!uv pip install --python $PY -q -e . --no-build-isolation
+!$PY -c "import torch, mmcv, mmdet, mmdet3d; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'mmcv', mmcv.__version__, 'mmdet3d', mmdet3d.__version__)"
+''' + CLONE + '''!nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+'''),
+        code(DRIVE_CELL),
+        code(STORAGE),
+        code('''
+#@title Get the data (streaming extract; camera sweep images are not used by either detector)
+import subprocess
+os.chdir(DATA_ROOT)
+def stream_extract(url, exclude=""):
+    # the link is passed through the environment so that it is not echoed in the output
+    env = dict(os.environ, NUSC_URL=url)
+    subprocess.run(f'wget -qO- "$NUSC_URL" | tar -xzf - {exclude}', shell=True, check=True, env=env)
+if not os.path.isdir(os.path.join(DATA_ROOT, "v1.0-trainval")):
+    stream_extract(LINKS["meta"])
+if not os.path.isdir(os.path.join(DATA_ROOT, "samples", "LIDAR_TOP")):
+    stream_extract(LINKS[f"blob{BLOB:02d}"], "--exclude='sweeps/CAM_*'")
+print(sorted(os.listdir(DATA_ROOT)))
+!df -h /content | tail -1
+'''),
+        code(r"""
+#@title Build info files (only scenes whose files are present)
+os.chdir("/content/mmdetection3d")
+os.environ["PYTHONPATH"] = "/content/mmdetection3d"
+os.makedirs("/content/mmdetection3d/data", exist_ok=True)
+if not os.path.exists("/content/mmdetection3d/data/nuscenes"):
+    os.symlink(DATA_ROOT, "/content/mmdetection3d/data/nuscenes")  # update_infos_to_v2 hardcodes ./data/nuscenes
+script = r'''
+import os, sys
+sys.path.insert(0, "/content/mmdetection3d")
+import mmengine
+from tools.dataset_converters import nuscenes_converter as nc
+from tools.dataset_converters.update_infos_to_v2 import update_pkl_infos
+root, version, prefix = sys.argv[1], sys.argv[2], "nuscenes"
+AVAIL = set()
+def get_available_scenes(nusc):
+    avail = []
+    for scene in nusc.scene:
+        sample = nusc.get("sample", scene["first_sample_token"])
+        sd = nusc.get("sample_data", sample["data"]["LIDAR_TOP"])
+        if os.path.exists(os.path.join(nusc.dataroot, sd["filename"])):
+            avail.append(scene); AVAIL.add(scene["token"])
+    print("scenes with files on disk:", len(avail))
+    return avail
+nc.get_available_scenes = get_available_scenes
+_orig_track = mmengine.track_iter_progress
+def track_filtered(items, *a, **k):
+    items = [s for s in items if not (isinstance(s, dict) and "scene_token" in s) or s["scene_token"] in AVAIL]
+    return _orig_track(items, *a, **k)
+mmengine.track_iter_progress = track_filtered
+nc.create_nuscenes_infos(root, prefix, version=version, max_sweeps=10)
+for split in ("train", "val"):
+    pkl = os.path.join(root, f"{prefix}_infos_{split}.pkl")
+    if len(mmengine.load(pkl)["infos"]) == 0:
+        print("no", split, "keyframes in this blob: nothing to convert")
+        continue
+    update_pkl_infos("nuscenes", out_dir=root, pkl_path=pkl)
+print("done")
+'''
+open("/content/make_infos.py", "w").write(script)
+if not os.path.exists(os.path.join(DATA_ROOT, "nuscenes_infos_val.pkl")):
+    !$PY /content/make_infos.py $DATA_ROOT $VERSION
+!ls -la $DATA_ROOT/*.pkl
+"""),
+        code('''
+#@title Download checkpoints (addresses read from the repository metafiles)
+import glob, yaml
+os.chdir("/content/mmdetection3d")
+LIDAR_CFG = "centerpoint_pillar02_second_secfpn_head-circlenms_8xb4-cyclic-20e_nus-3d"
+CAM_CFG = "fcos3d_r101-caffe-dcn_fpn_head-gn_8xb2-1x_nus-mono3d_finetune"
+def ckpt_url(cfg_name):
+    meta = yaml.safe_load(open(f"configs/{cfg_name.split('_')[0]}/metafile.yml"))
+    for m in meta["Models"]:
+        if m["Config"].endswith(cfg_name + ".py"):
+            return m["Weights"]
+    raise KeyError(cfg_name)
+os.makedirs("checkpoints", exist_ok=True)
+ADDR = {}
+for cfg in (LIDAR_CFG, CAM_CFG):
+    url = ckpt_url(cfg); print(url)
+    subprocess.run(["wget", "-q", "-nc", "-P", "checkpoints", url], check=True)
+    ADDR[os.path.basename(url)] = url
+LIDAR_CKPT = os.path.abspath(glob.glob("checkpoints/centerpoint*.pth")[0])
+CAM_CKPT = os.path.abspath(glob.glob("checkpoints/fcos3d*.pth")[0])
+json.dump(ADDR, open("/content/ckpt_addresses.json", "w"))
+print(LIDAR_CKPT); print(CAM_CKPT)
+'''),
+        code(r"""
+#@title Run both detectors on the keyframes of this blob, write nuScenes-format JSON
+import gzip
+os.chdir("/content/mmdetection3d")
+os.environ["PYTHONPATH"] = "/content/mmdetection3d:/content"
+prep = r'''
+import os, sys
+from mmengine.config import Config
+cfg_name, split, data_root, out_dir = sys.argv[1:5]
+cfg = Config.fromfile(f"configs/{cfg_name.split('_')[0]}/{cfg_name}.py")
+ann = f"nuscenes_infos_{split}.pkl"
+cfg.test_dataloader.dataset.ann_file = ann
+cfg.test_dataloader.dataset.data_root = data_root
+cfg.test_evaluator.ann_file = os.path.join(data_root, ann)
+cfg.test_evaluator.data_root = data_root
+cfg.test_evaluator.format_only = True
+tag = f"{cfg_name.split('_')[0]}_{split}"
+cfg.test_evaluator.jsonfile_prefix = os.path.join(out_dir, tag)
+path = f"/content/{tag}.py"; cfg.dump(path)
+print(path); print(tag)
+'''
+open("/content/prepare_cfg.py", "w").write(prep)
+
+def keep(path):
+    # a finished detection file leaves the runtime at once: gzipped, to Drive and to the local computer
+    gz = os.path.join("/content/keep", os.path.basename(path) + ".gz")
+    os.makedirs("/content/keep", exist_ok=True)
+    with open(path, "rb") as fi, gzip.open(gz + ".tmp", "wb", compresslevel=6) as fo:
+        shutil.copyfileobj(fi, fo, 1 << 22)
+    os.replace(gz + ".tmp", gz)
+    if USE_DRIVE and os.path.isdir("/content/drive/MyDrive"):
+        os.makedirs(os.path.join(DRIVE_DIR, "detections"), exist_ok=True)
+        shutil.copyfile(gz, os.path.join(DRIVE_DIR, "detections", os.path.basename(gz)))
+    if LOCAL_LINK:
+        link.publish([gz], OUTBOX)
+
+DETS = {}
+for cfg_name, ckpt in ((LIDAR_CFG, LIDAR_CKPT), (CAM_CFG, CAM_CKPT)):
+    out = subprocess.run([PY, "/content/prepare_cfg.py", cfg_name, SPLIT, DATA_ROOT, OUT_DIR], capture_output=True, text=True)
+    if out.returncode != 0:
+        print(out.stderr); raise SystemExit("config preparation failed")
+    cfg_path, tag = out.stdout.strip().splitlines()[-2:]
+    final = os.path.join(OUT_DIR, f"{tag}_blob{BLOB:02d}.json")
+    DETS[cfg_name.split("_")[0]] = final
+    restored = os.path.join(INPUTS, os.path.basename(final) + ".gz")      # a finished file brought back for a resumed session
+    if not os.path.exists(final) and os.path.exists(restored):
+        with gzip.open(restored, "rb") as fi, open(final, "wb") as fo:
+            shutil.copyfileobj(fi, fo, 1 << 22)
+    if os.path.exists(final):
+        print("=== already done, skipping", tag); continue
+    print("=== running", tag)
+    !$PY tools/test.py $cfg_path $ckpt --work-dir /content/work/$tag
+    found = glob.glob(os.path.join(OUT_DIR, tag, "**", "results_nusc.json"), recursive=True)
+    print("results:", found)
+    if not found:
+        raise SystemExit(f"no result file for {tag}")
+    shutil.copy(found[0], final)
+    keep(final)
+print(DETS)
+"""),
+        code('''
+#@title Fuse with the fixed weight, score with the devkit, bootstrap over scenes: the confirmation run
+os.environ["PYTHONPATH"] = "/content/mmdetection3d:/content/StormShield-AI/scripts"
+addr = open("/content/ckpt_addresses.json").read()
+cmd = [PY, "/content/StormShield-AI/scripts/confirm_run.py", "--run-root", RUNS, "--dataroot", DATA_ROOT,
+       "--lidar", DETS["centerpoint"], "--camera", DETS["fcos3d"], "--work", "/content/work_confirm",
+       "--blob", str(BLOB), "--split", SPLIT, "--blend-a", str(BLEND_A), "--B", str(B), "--seed", str(SEED),
+       "--workers", str(os.cpu_count()), "--checkpoints", LIDAR_CKPT, CAM_CKPT, "--checkpoint-addresses", addr] + (["--run-id", RUN_ID] if RUN_ID else [])
+assert link.run_and_bundle(cmd, RUNS, OUTBOX) == 0, "the run failed; see the log above"
+'''),
+        code('''
+#@title The result
+import pandas as pd
+from IPython.display import display
+RUN_DIR = os.path.join(RUNS, RUN_ID) if RUN_ID else sorted(glob.glob(os.path.join(RUNS, "*-step1-confirm-*")))[-1]
+RID = os.path.basename(RUN_DIR)
+man = json.load(open(os.path.join(RUN_DIR, "manifest.json")))
+print(RID, man["status"], man.get("confirmation"), man.get("check_against_devkit"))
+display(pd.read_csv(os.path.join(RUN_DIR, "summary", "primary_hypotheses.csv")))
+'''),
+        code(ARCHIVE),
+    ], gpu=True)
+
+
 if __name__ == "__main__":
     step1()
     step2()
+    confirm()

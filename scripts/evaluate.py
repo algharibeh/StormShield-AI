@@ -30,7 +30,7 @@ class SubsetEval(DetectionEval):
     """DetectionEval over only the sample tokens present in the prediction file."""
 
     def __init__(self, nusc, config, result_path, eval_set, output_dir, min_range=0.0,
-                 scene_keyword=None, verbose=False):
+                 scene_keyword=None, verbose=False, gt_all=None):
         self.nusc = nusc
         self.result_path = result_path
         self.eval_set = eval_set
@@ -41,7 +41,8 @@ class SubsetEval(DetectionEval):
         os.makedirs(self.plot_dir, exist_ok=True)
 
         pred, self.meta = load_prediction(result_path, self.cfg.max_boxes_per_sample, DetectionBox, verbose=verbose)
-        gt_all = load_gt(nusc, eval_set, DetectionBox, verbose=verbose)
+        if gt_all is None:
+            gt_all = load_gt(nusc, eval_set, DetectionBox, verbose=verbose)
         gt_tokens = set(gt_all.sample_tokens)
         tokens = [t for t in pred.sample_tokens if t in gt_tokens]
         if scene_keyword:
@@ -63,11 +64,11 @@ class SubsetEval(DetectionEval):
         self.pred_boxes, self.gt_boxes = pr, gt
 
 
-def run_one(nusc, path, out_dir, min_range, max_range, keyword, eval_set):
+def run_one(nusc, path, out_dir, min_range, max_range, keyword, eval_set, gt_all=None):
     cfg = config_factory("detection_cvpr_2019")
     if max_range:
         cfg.class_range = {k: min(v, max_range) for k, v in cfg.class_range.items()}
-    ev = SubsetEval(nusc, cfg, path, eval_set, out_dir, min_range=min_range, scene_keyword=keyword)
+    ev = SubsetEval(nusc, cfg, path, eval_set, out_dir, min_range=min_range, scene_keyword=keyword, gt_all=gt_all)
     metrics, _ = ev.evaluate()
     s = metrics.serialize()
     return {
@@ -86,11 +87,13 @@ def main():
     ap.add_argument("--min-range", type=float, default=0.0)
     ap.add_argument("--max-range", type=float, default=0.0)
     ap.add_argument("--scene-keyword", default=None)
+    ap.add_argument("--eval-set", default=None, help="official split of the ground truth (default: val)")
     ap.add_argument("--out", default="results/eval")
     args = ap.parse_args()
 
     nusc = load_nusc(args.dataroot, args.version)
-    eval_set = "mini_val" if args.version.endswith("mini") else "val"
+    eval_set = args.eval_set or ("mini_val" if args.version.endswith("mini") else "val")
+    gt_all = load_gt(nusc, eval_set, DetectionBox, verbose=False)     # once, not once per file
     if os.path.isdir(args.results):
         files = sorted(glob.glob(os.path.join(args.results, "*.json")))
     else:
@@ -100,7 +103,7 @@ def main():
     for f in files:
         name = os.path.splitext(os.path.basename(f))[0]
         rows[name] = run_one(nusc, f, os.path.join(args.out, tag, name),
-                             args.min_range, args.max_range, args.scene_keyword, eval_set)
+                             args.min_range, args.max_range, args.scene_keyword, eval_set, gt_all)
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, f"summary_{tag}.json"), "w") as fh:
         json.dump(rows, fh, indent=2)
