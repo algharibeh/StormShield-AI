@@ -1,0 +1,46 @@
+[2026-12-07 06:14:27Z] run 20261207-step1-confirm-blob07-c234 started; scripts at 29038783201b5bb38ea00b2a25b8638b80eac35d
+[2026-12-07 06:14:58Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/fuse_fixed.py --dataroot /content/data/nuscenes --lidar /content/out/centerpoint_train_blob07.json --camera /content/out/fcos3d_train_blob07.json --out /content/work_confirm/results/fused_blob07 --split train --blend-a 0.1
+[2026-12-07 06:23:59Z]   train keyframes with detections and files on disk: 3441; fixed blend weight a = 0.1
+[2026-12-07 06:23:59Z]   wrote /content/work_confirm/results/fused_blob07/C.json
+[2026-12-07 06:23:59Z]   wrote /content/work_confirm/results/fused_blob07/C+Rv.json
+[2026-12-07 06:23:59Z]   wrote /content/work_confirm/results/fused_blob07/L.json
+[2026-12-07 06:23:59Z]   wrote /content/work_confirm/results/fused_blob07/L+Rv.json
+[2026-12-07 06:23:59Z]   wrote /content/work_confirm/results/fused_blob07/L+C.json
+[2026-12-07 06:23:59Z]   wrote /content/work_confirm/results/fused_blob07/L+C+Rv.json
+[2026-12-07 06:24:17Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_confirm/results/fused_blob07 --out /content/runs/20261207-step1-confirm-blob07-c234/raw/devkit/eval_blob07 --min-range 0 --eval-set train --gt-scenes-from-results
+[2026-12-07 06:46:16Z]   slice: min0_max0_all
+[2026-12-07 06:46:16Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-07 06:46:16Z]   C+Rv        3441   0.597   0.554   0.502   0.873   0.222
+[2026-12-07 06:46:16Z]   C           3441   0.585   0.554   0.502   1.027   0.222
+[2026-12-07 06:46:16Z]   L+C+Rv      3441   0.786   0.778   0.212   0.256   0.222
+[2026-12-07 06:46:16Z]   L+C         3441   0.785   0.778   0.212   0.261   0.222
+[2026-12-07 06:46:16Z]   L+Rv        3441   0.784   0.774   0.208   0.252   0.219
+[2026-12-07 06:46:16Z]   L           3441   0.784   0.774   0.208   0.255   0.219
+[2026-12-07 06:46:27Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_confirm/results/fused_blob07 --out /content/runs/20261207-step1-confirm-blob07-c234/raw/devkit/eval_blob07 --min-range 30 --eval-set train --gt-scenes-from-results
+[2026-12-07 06:57:05Z]   slice: min30_max0_all
+[2026-12-07 06:57:05Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-07 06:57:05Z]   C+Rv        3441   0.363   0.229   0.825   0.944   0.378
+[2026-12-07 06:57:05Z]   C           3441   0.357   0.229   0.825   1.171   0.378
+[2026-12-07 06:57:05Z]   L+C+Rv      3441   0.581   0.478   0.433   0.334   0.331
+[2026-12-07 06:57:05Z]   L+C         3441   0.580   0.478   0.433   0.341   0.331
+[2026-12-07 06:57:05Z]   L+Rv        3441   0.581   0.474   0.425   0.324   0.330
+[2026-12-07 06:57:05Z]   L           3441   0.580   0.474   0.425   0.327   0.330
+[2026-12-07 06:57:13Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_confirm/results --out /content/runs/20261207-step1-confirm-blob07-c234/raw/matches --only fused_blob07 --eval-set train --gt-scenes-from-results --workers 1
+[2026-12-07 06:57:13Z]   6 result files to match
+[2026-12-07 07:00:40Z]   fused_blob07/C+Rv: 3441 frames, 2 slices, 92 s
+[2026-12-07 07:02:14Z]   fused_blob07/C: 3441 frames, 2 slices, 94 s
+[2026-12-07 07:04:24Z]   fused_blob07/L+C+Rv: 3441 frames, 2 slices, 129 s
+[2026-12-07 07:06:34Z]   fused_blob07/L+C: 3441 frames, 2 slices, 129 s
+[2026-12-07 07:08:16Z]   fused_blob07/L+Rv: 3441 frames, 2 slices, 101 s
+[2026-12-07 07:09:56Z]   fused_blob07/L: 3441 frames, 2 slices, 100 s
+[2026-12-07 07:10:12Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py boot --matches /content/runs/20261207-step1-confirm-blob07-c234/raw/matches --out /content/runs/20261207-step1-confirm-blob07-c234 --pilot /content/runs/20261207-step1-confirm-blob07-c234/raw/devkit --B 2000 --seed 20261206 --workers 2 --confirm-folder fused_blob07 --confirm-name blob07
+[2026-12-07 07:16:01Z]   [1/2] blob07__min0_max0: 85 scenes, 3441 frames, 6 systems, B=2000, closed form vs repeated 6.0e-15, 349 s
+[2026-12-07 07:18:53Z]   [2/2] blob07__min30_max0: 85 scenes, 3441 frames, 6 systems, B=2000, closed form vs repeated 4.0e-15, 172 s
+[2026-12-07 07:18:53Z]   wrote populations.csv 2 rows
+[2026-12-07 07:18:53Z]   wrote systems.csv 360 rows
+[2026-12-07 07:18:53Z]   wrote comparisons.csv 300 rows
+[2026-12-07 07:18:53Z]   wrote primary_hypotheses.csv 1 rows
+[2026-12-07 07:18:53Z]   wrote check_against_devkit.csv 60 rows
+[2026-12-07 07:18:53Z]   check against the devkit summaries: 60 values, largest absolute difference 2.22e-16 (blob07 min0_max0 C mAVE); frame counts all equal
+[2026-12-07 07:18:53Z] H1 on blob07: velocity error beyond 30 m 0.3412 -> 0.3335 m/s, difference -0.0077 [-0.0173, -0.0011], 85 scenes, 3441 keyframes: CONFIRMED
+[2026-12-07 07:18:54Z] run 20261207-step1-confirm-blob07-c234 completed after 64.5 min; 24 output files

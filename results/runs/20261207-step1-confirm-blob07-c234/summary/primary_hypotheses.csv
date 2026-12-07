@@ -1,0 +1,2 @@
+population,range,scenes,frames,kind,comparison,metric,base,with_change,diff,ci_low,ci_high,rel_percent,rel_ci_low,rel_ci_high,p,share_below_zero,few_scenes,primary,p_adjusted,adjustment
+blob07,min30_max0,85,3441,pair,L+C+Rv minus L+C,mAVE_present,0.3412069859013207,0.33354134704071947,-0.0076656388606012316,-0.01731916517019272,-0.0011257499456405664,-2.246624241983775,-4.64972615834433,-0.35120873713668854,0.06296851574212893,0.987,False,H1,0.06296851574212893,"Holm, 1 primary hypotheses"

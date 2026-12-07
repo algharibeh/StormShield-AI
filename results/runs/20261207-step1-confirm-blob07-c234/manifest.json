@@ -1,0 +1,412 @@
+{
+  "run_id": "20261207-step1-confirm-blob07-c234",
+  "started_utc": "2026-12-07T06:14:26",
+  "step": 1,
+  "gap": "Gap 3",
+  "description": "Confirmation of H1 on blob07 (train split), processed once: fixed blend weight 0.1, nothing fitted; devkit evaluation and scene bootstrap of the far-range velocity error.",
+  "notebook": "colab/confirm_blob07.ipynb",
+  "scripts": {
+    "commit": "29038783201b5bb38ea00b2a25b8638b80eac35d",
+    "dirty": false,
+    "remote": "https://github.com/algharibeh/StormShield-AI.git"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "ram_gb": 13.3,
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "libraries": {
+      "absl-py": "2.5.1",
+      "addict": "2.4.0",
+      "annotated-types": "0.8.0",
+      "asttokens": "3.0.2",
+      "attrs": "26.1.0",
+      "black": "26.12.0",
+      "blinker": "1.9.0",
+      "cachetools": "8.0.5",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "comm": "0.2.3",
+      "ConfigArgParse": "1.10.2",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "dash": "4.5.2",
+      "descartes": "1.1.0",
+      "executing": "2.3.0",
+      "fastjsonschema": "2.22.3",
+      "filelock": "4.3.3",
+      "fire": "0.7.1",
+      "flake8": "7.5.0",
+      "Flask": "3.1.3",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "grpcio": "1.86.0",
+      "idna": "3.21",
+      "ImageIO": "2.38.2",
+      "importlib_metadata": "10.2.0",
+      "iniconfig": "2.3.1",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "ipywidgets": "8.1.9",
+      "itsdangerous": "2.2.0",
+      "janus": "2.1.1",
+      "jedi": "0.20.1",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyter_core": "5.9.1",
+      "jupyterlab_widgets": "3.0.17",
+      "kiwisolver": "1.5.1",
+      "lazy-importer": "0.1.0",
+      "lazy-loader": "0.6",
+      "llvmlite": "0.50.0",
+      "lyft-dataset-sdk": "0.0.8",
+      "Markdown": "3.11.4",
+      "markdown-it-py": "4.3.0",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "matplotlib-inline": "0.2.2",
+      "mccabe": "0.7.0",
+      "mdurl": "0.1.2",
+      "mmcv": "2.1.0",
+      "mmdet": "3.2.0",
+      "mmdet3d": "1.4.0",
+      "mmengine": "0.10.4",
+      "model-index": "0.1.11",
+      "mpmath": "1.3.0",
+      "mypy_extensions": "1.2.0",
+      "narwhals": "2.30.0",
+      "nbformat": "5.11.1",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.6.1",
+      "numba": "0.68.1",
+      "numpy": "1.26.4",
+      "nuscenes-devkit": "1.2.0",
+      "nvidia-cublas-cu12": "12.1.3.1",
+      "nvidia-cuda-cupti-cu12": "12.1.105",
+      "nvidia-cuda-nvrtc-cu12": "12.1.105",
+      "nvidia-cuda-runtime-cu12": "12.1.105",
+      "nvidia-cudnn-cu12": "8.9.2.26",
+      "nvidia-cufft-cu12": "11.0.2.54",
+      "nvidia-curand-cu12": "10.3.2.106",
+      "nvidia-cusolver-cu12": "11.4.5.107",
+      "nvidia-cusparse-cu12": "12.1.0.106",
+      "nvidia-nccl-cu12": "2.18.1",
+      "nvidia-nvjitlink-cu12": "12.9.86",
+      "nvidia-nvtx-cu12": "12.1.105",
+      "open3d": "0.20.0",
+      "opencv-python": "4.11.0.86",
+      "opencv-python-headless": "4.11.0.86",
+      "opendatalab": "0.0.10",
+      "openmim": "0.3.9",
+      "openxlab": "0.0.11",
+      "ordered-set": "4.1.0",
+      "packaging": "26.4",
+      "pandas": "3.0.6",
+      "parameterized": "0.9.0",
+      "parso": "0.8.7",
+      "pathspec": "1.1.1",
+      "pexpect": "4.9.0",
+      "pillow": "13.0.0",
+      "pip": "26.3",
+      "platformdirs": "4.14.9",
+      "plotly": "7.2.0",
+      "pluggy": "1.7.0",
+      "plyfile": "1.1.3",
+      "prompt_toolkit": "3.0.53",
+      "protobuf": "7.36.2",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pycocotools": "2.0.11",
+      "pycodestyle": "2.15.0",
+      "pycryptodome": "4.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyflakes": "4.1.0",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pyquaternion": "0.9.9",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pytokens": "0.4.1",
+      "PyYAML": "6.0.4",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.9.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "setuptools": "69.5.1",
+      "shapely": "2.0.7",
+      "six": "1.17.0",
+      "stack-data": "0.6.3",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tensorboard": "2.22.0",
+      "tensorboard-data-server": "0.7.2",
+      "termcolor": "3.4.0",
+      "terminaltables": "3.1.10",
+      "threadpoolctl": "3.8.0",
+      "tifffile": "2026.3.3",
+      "torch": "2.1.2",
+      "torchvision": "0.16.2",
+      "tqdm": "4.70.1",
+      "traitlets": "5.16.1",
+      "trimesh": "5.2.2",
+      "triton": "2.1.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "wcwidth": "0.9.6",
+      "Werkzeug": "3.1.9",
+      "wheel": "0.48.0",
+      "widgetsnbextension": "4.0.16",
+      "yapf": "0.43.0",
+      "zipp": "4.1.2"
+    }
+  },
+  "settings": {
+    "B": 2000,
+    "resampling_unit": "scene",
+    "interval": "95 % percentile",
+    "blend_weight": 0.1,
+    "fitted": "nothing",
+    "split": "train",
+    "eval_config": "detection_cvpr_2019",
+    "merge": "lidar-primary",
+    "workers": 2,
+    "range_slices": [
+      "min0_max0",
+      "min30_max0"
+    ],
+    "hypothesis": {
+      "id": "H1",
+      "population": "blob07",
+      "range": "min30_max0",
+      "comparison": "L+C+Rv minus L+C",
+      "metric": "mAVE_present",
+      "rule": "confirmed if the 95 % interval lies below zero",
+      "declared_in": "docs/HYPOTHESES.md"
+    }
+  },
+  "seeds": {
+    "bootstrap": 20261206
+  },
+  "nuscenes_blobs": [
+    7
+  ],
+  "inputs": [
+    {
+      "name": "StormShield-AI/docs/HYPOTHESES.md",
+      "bytes": 3372,
+      "sha256": "d0652f41318b122ccce6b85ec1e59d25cc6e9962fac1f512f7744331b1288ef1",
+      "note": "the declaration this run tests; its commit is in the scripts' git state"
+    },
+    {
+      "name": "centerpoint_train_blob07.json",
+      "bytes": 188509344,
+      "sha256": "b24a3822065bd9c04a6a3846840b8e47dce811f6173f7630c83347045d34c64e",
+      "note": "detector output on the blob's keyframes, made in this session"
+    },
+    {
+      "name": "fcos3d_train_blob07.json",
+      "bytes": 158422167,
+      "sha256": "ffc5783c6d8528a74f3857fa74afaa90192fc0c662e60554ecec50a7d82f9efa",
+      "note": "detector output on the blob's keyframes, made in this session"
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth",
+      "bytes": 24154629,
+      "sha256": "191a38226d2ce990f26cc3f78c454310cc562d81d29e86d8ca8fa39c0a44215d",
+      "address": "https://download.openmmlab.com/mmdetection3d/v1.0.0_models/centerpoint/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth"
+    },
+    {
+      "name": "fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune_20210717_095645-8d806dc2.pth",
+      "bytes": 220360589,
+      "sha256": "8d806dc2ecae85bc8eaba1f16dccdf03459317ca6aed7984cfda33c2a2bc33a8",
+      "address": "https://download.openmmlab.com/mmdetection3d/v0.1.0_models/fcos3d/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune_20210717_095645-8d806dc2.pth"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "log.txt",
+      "bytes": 4971,
+      "sha256": "554c2aec7bc72282db3bf7dcbe35de4f063bbff1b7a2ea09696a57c3568daa69"
+    },
+    {
+      "path": "raw/replicates/blob07__min0_max0.npz",
+      "bytes": 839298,
+      "sha256": "e65eb0c7ea1d0873255b0efb0cb23137a3c629806a56bb52932e106516e0e045"
+    },
+    {
+      "path": "raw/replicates/blob07__min30_max0.npz",
+      "bytes": 828242,
+      "sha256": "78dd073cf1e9c5ff9cca61c50f0c93a5098a901c18245d528a9d1dc0febfab68"
+    },
+    {
+      "path": "raw/devkit/eval_blob07/summary_min0_max0_all.json",
+      "bytes": 17431,
+      "sha256": "66364b853b321c1a1caf6fb451fae2254b4ba5c25bb01daef83b06af6e1c904b"
+    },
+    {
+      "path": "raw/devkit/eval_blob07/summary_min30_max0_all.json",
+      "bytes": 16792,
+      "sha256": "ab101d3a8a1c29d46a59c68944fe8e63cc93cd31e0cb9db92271785dd876cacf"
+    },
+    {
+      "path": "raw/detections/centerpoint_train_blob07.json.gz",
+      "bytes": 51739850,
+      "sha256": "10ff3419e859b093c2f916f3f81e489d41e6e82e7fee537f8d6e1f0b11c9b66f"
+    },
+    {
+      "path": "raw/detections/fcos3d_train_blob07.json.gz",
+      "bytes": 43343207,
+      "sha256": "336e49dfa71e471337fa76d593eb4671bed38c8130e5732737e4d19260ed10a3"
+    },
+    {
+      "path": "raw/matches/fused_blob07__C+Rv__min0_max0.npz",
+      "bytes": 4894756,
+      "sha256": "045bdfd7e8aac7c578c5bfb56c94bafa0bea3dbe75ae6b3960463845e46601ff"
+    },
+    {
+      "path": "raw/matches/fused_blob07__C+Rv__min30_max0.npz",
+      "bytes": 1475102,
+      "sha256": "ee057037599c1905b8a4bd7b7b60350da2a481896b68250fe553786748b6f956"
+    },
+    {
+      "path": "raw/matches/fused_blob07__C__min0_max0.npz",
+      "bytes": 4895864,
+      "sha256": "93f7bc0da108b2bc68fc31d747ee0b1494c8da331a7b17e33260d4110264dc8d"
+    },
+    {
+      "path": "raw/matches/fused_blob07__C__min30_max0.npz",
+      "bytes": 1475272,
+      "sha256": "6ff48af6d5d4e2818a04ec6a804f5d16986103cf1fd789dfdac775758c8829ee"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L+C+Rv__min0_max0.npz",
+      "bytes": 5894437,
+      "sha256": "4f9c25e763eccaabb476df69c12a81b0f3542837b6706e2b7bbc4df8612769cc"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L+C+Rv__min30_max0.npz",
+      "bytes": 1969733,
+      "sha256": "4dbe4d8b94b407d399d0c0b723b86f0ac56a6c2b11195e8ae9f6ad2814aa1d1e"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L+C__min0_max0.npz",
+      "bytes": 5817583,
+      "sha256": "ee6d0f4992e1449a6f7fff7f7dd449a7fcadcea3e24b0b217c8e80cacd2d66cc"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L+C__min30_max0.npz",
+      "bytes": 1950961,
+      "sha256": "a2fb18f707cd7f39de83f6e6ca7546b9250d6867e93971f4343ced0ecdddefd6"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L+Rv__min0_max0.npz",
+      "bytes": 5282739,
+      "sha256": "d9523e9417e0f5311cbacc616beff76e5afbe6ba48c697a962675ea8a9dd0c35"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L+Rv__min30_max0.npz",
+      "bytes": 1617218,
+      "sha256": "81cfa11f0c88bce91d2edab40fa8e1b580b3436bde6ac087da86ae449161f7e0"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L__min0_max0.npz",
+      "bytes": 5205631,
+      "sha256": "6f34fe439ba40000de011c131e8dc012fbed4d1f9aff24dc20341f6cc8b85b5c"
+    },
+    {
+      "path": "raw/matches/fused_blob07__L__min30_max0.npz",
+      "bytes": 1598415,
+      "sha256": "75b07402362478e711e8916f5869080bf32d8bfb0166d37acf3c44604afb1e5e"
+    },
+    {
+      "path": "summary/check_against_devkit.csv",
+      "bytes": 7684,
+      "sha256": "da731d43150cbb5b667b63de70678e5ccf902984a7221733a1319e2645d7ab4c"
+    },
+    {
+      "path": "summary/comparisons.csv",
+      "bytes": 73201,
+      "sha256": "43e97e7c8cb07197f550311783fc6afc2ab2ad14b9443f69f9de38b7b693c985"
+    },
+    {
+      "path": "summary/populations.csv",
+      "bytes": 753,
+      "sha256": "909324006b04881c8e6c01d74463f6bdbc0b6508b148002582e751a45e8d13fd"
+    },
+    {
+      "path": "summary/primary_hypotheses.csv",
+      "bytes": 497,
+      "sha256": "47fdb165a3d73a961a88e35436e8e78c7a629abd039dee11e9592a5f5cc2f6c1"
+    },
+    {
+      "path": "summary/systems.csv",
+      "bytes": 41303,
+      "sha256": "1cfd4327ecb4225d477c8e9c85a9ecc55164580afb722c6e2147e57f505b0e3d"
+    }
+  ],
+  "status": "completed",
+  "fused_files": {
+    "C+Rv.json": {
+      "bytes": 158435735,
+      "sha256": "e9c58b13478c60b44a937f4cb333f84fa3bb18c7233779060fb8ef17c6a23e12"
+    },
+    "C.json": {
+      "bytes": 158422228,
+      "sha256": "1661e30eca78961c23f928a55c01a3cf048ae54882552ef989e05e2d7b30d912"
+    },
+    "L+C+Rv.json": {
+      "bytes": 246133227,
+      "sha256": "bf85ca2c5478f97de69fcd437cd7ff6089cd2f16d7c3f82e4c00fd6e913ae63b"
+    },
+    "L+C.json": {
+      "bytes": 246324476,
+      "sha256": "cf1ecbd73f1c6f17af9760220c421c96ffb8336a52eb9a5232ec62425a1b0287"
+    },
+    "L+Rv.json": {
+      "bytes": 188314269,
+      "sha256": "b8592c395e27c560745a3efdb6d719e96e8dd6c7415ff56c17281c3d10f05370"
+    },
+    "L.json": {
+      "bytes": 188509405,
+      "sha256": "4a7e83ae2649389e46d064774c0ff09b168daaa11b531bc477dbeeaebbca8050"
+    }
+  },
+  "check_against_devkit": {
+    "values": 60,
+    "largest_abs_diff": 2.220446049250313e-16,
+    "frame_counts_equal": true
+  },
+  "confirmation": {
+    "hypothesis": "H1",
+    "confirmed": true,
+    "scenes": 85,
+    "frames": 3441,
+    "without_radar": 0.3412069859013207,
+    "with_radar": 0.33354134704071947,
+    "diff": -0.0076656388606012316,
+    "ci_low": -0.01731916517019272,
+    "ci_high": -0.0011257499456405664,
+    "rel_percent": -2.246624241983775,
+    "p": 0.06296851574212893
+  },
+  "notes": "H1 confirmed on blob07",
+  "finished_utc": "2026-12-07T07:18:54",
+  "duration_min": 64.5
+}
