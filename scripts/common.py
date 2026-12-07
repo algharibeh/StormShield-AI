@@ -129,6 +129,32 @@ def points_in_box_bev(points_xy, center_xy, size_wl, yaw, margin=1.0):
     return (np.abs(local_x) <= half_l) & (np.abs(local_y) <= half_w)
 
 
+def load_gt_scenes(nusc, eval_split, box_cls, scene_names=None):
+    """The devkit's load_gt. With scene_names, only for those scenes of the split: the same boxes for
+    those keyframes, without holding the whole split in memory (the training split is 28,130 keyframes)."""
+    from nuscenes.eval.common import loaders
+    if scene_names is None:
+        return loaders.load_gt(nusc, eval_split, box_cls, verbose=False)
+    keep = set(scene_names)
+    original = loaders.create_splits_scenes
+
+    def only_these():
+        return {k: [n for n in v if n in keep] for k, v in original().items()}
+
+    loaders.create_splits_scenes = only_these
+    try:
+        return loaders.load_gt(nusc, eval_split, box_cls, verbose=False)
+    finally:
+        loaders.create_splits_scenes = original
+
+
+def scenes_of_results(nusc, path):
+    """Names of the scenes that the keyframes of a results file belong to."""
+    with open(path) as f:
+        tokens = list(json.load(f)["results"])
+    return sorted({nusc.get("scene", nusc.get("sample", t)["scene_token"])["name"] for t in tokens})
+
+
 def load_results(path):
     with open(path) as f:
         d = json.load(f)

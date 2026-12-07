@@ -104,13 +104,14 @@ def main():
         for mn in (0, 30):
             if not os.path.exists(os.path.join(devkit, f"eval_{name}", f"summary_min{mn}_max0_all.json")):
                 stream(run, [sys.executable, os.path.join(HERE, "evaluate.py"), "--dataroot", args.dataroot, "--results", fused,
-                             "--out", os.path.join(devkit, f"eval_{name}"), "--min-range", str(mn), "--eval-set", args.split])
+                             "--out", os.path.join(devkit, f"eval_{name}"), "--min-range", str(mn), "--eval-set", args.split,
+                             "--gt-scenes-from-results"])
 
         match_dir = os.path.join(run.raw, "matches")
         ram = run.manifest["environment"].get("ram_gb") or 12
         stream(run, [sys.executable, os.path.join(HERE, "bootstrap_ci.py"), "match", "--dataroot", args.dataroot,
                      "--results-root", results, "--out", match_dir, "--only", folder, "--eval-set", args.split,
-                     "--workers", str(max(1, min(args.workers, int(ram // 12))))])
+                     "--gt-scenes-from-results", "--workers", str(max(1, min(args.workers, int(ram // 8))))])
         stream(run, [sys.executable, os.path.join(HERE, "bootstrap_ci.py"), "boot", "--matches", match_dir, "--out", run.dir,
                      "--pilot", devkit, "--B", str(args.B), "--seed", str(args.seed), "--workers", str(args.workers),
                      "--confirm-folder", folder, "--confirm-name", name])

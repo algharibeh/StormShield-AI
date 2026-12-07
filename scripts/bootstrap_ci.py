@@ -71,12 +71,15 @@ def slice_tag(mn, mx):
 _G = {}
 
 
-def _match_init(dataroot, version, eval_set="val"):
-    from nuscenes.eval.common.loaders import add_center_dist, load_gt
+def _match_init(dataroot, version, eval_set="val", gt_scenes_from=None):
+    from nuscenes.eval.common.loaders import add_center_dist
     from nuscenes.eval.detection.data_classes import DetectionBox
     from nuscenes.nuscenes import NuScenes
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from common import load_gt_scenes, scenes_of_results
     nusc = NuScenes(version=version, dataroot=dataroot, verbose=False)
-    gt = add_center_dist(nusc, load_gt(nusc, eval_set, DetectionBox, verbose=False))
+    only = scenes_of_results(nusc, gt_scenes_from) if gt_scenes_from else None
+    gt = add_center_dist(nusc, load_gt_scenes(nusc, eval_set, DetectionBox, only))
     names = sorted(s["name"] for s in nusc.scene)
     blob = {n: i // 85 + 1 for i, n in enumerate(names)}       # trainval blobs hold 85 consecutive scenes
     scene_of = {}
@@ -209,7 +212,8 @@ def cmd_match(args):
             jobs.append((path, folder, cfg_name, DEFAULT_SLICES + EXTRA_SLICES.get(folder, []), args.out))
     os.makedirs(args.out, exist_ok=True)
     print(f"{len(jobs)} result files to match", flush=True)
-    _match_init(args.dataroot, args.version, args.eval_set)     # loaded once; forked workers share it
+    _match_init(args.dataroot, args.version, args.eval_set,     # loaded once; forked workers share it
+                jobs[0][0] if args.gt_scenes_from_results and jobs else None)
     if args.workers > 1:
         with mp.get_context("fork").Pool(args.workers, maxtasksperchild=4) as pool:
             for msg in pool.imap_unordered(_match_one, jobs):
@@ -793,6 +797,8 @@ def main():
     m.add_argument("--results-root", required=True, help="folder that holds the fused* result folders")
     m.add_argument("--out", required=True)
     m.add_argument("--only", nargs="*", help="restrict to these fused folders")
+    m.add_argument("--gt-scenes-from-results", action="store_true",
+                   help="load ground truth only for the scenes of the first result file (same boxes, less memory)")
     m.add_argument("--workers", type=int, default=1)
     b = sub.add_parser("boot")
     b.add_argument("--matches", required=True)

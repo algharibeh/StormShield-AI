@@ -23,7 +23,7 @@ from nuscenes.eval.detection.data_classes import DetectionBox
 from nuscenes.eval.detection.evaluate import DetectionEval
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import load_nusc, scene_description, scene_matches
+from common import load_gt_scenes, load_nusc, scene_description, scene_matches, scenes_of_results
 
 
 class SubsetEval(DetectionEval):
@@ -88,12 +88,16 @@ def main():
     ap.add_argument("--max-range", type=float, default=0.0)
     ap.add_argument("--scene-keyword", default=None)
     ap.add_argument("--eval-set", default=None, help="official split of the ground truth (default: val)")
+    ap.add_argument("--gt-scenes-from-results", action="store_true",
+                    help="load ground truth only for the scenes of the evaluated keyframes (same boxes, less memory)")
     ap.add_argument("--out", default="results/eval")
     args = ap.parse_args()
 
     nusc = load_nusc(args.dataroot, args.version)
     eval_set = args.eval_set or ("mini_val" if args.version.endswith("mini") else "val")
-    gt_all = load_gt(nusc, eval_set, DetectionBox, verbose=False)     # once, not once per file
+    files_ = sorted(glob.glob(os.path.join(args.results, "*.json"))) if os.path.isdir(args.results) else [args.results]
+    only = scenes_of_results(nusc, files_[0]) if args.gt_scenes_from_results else None
+    gt_all = load_gt_scenes(nusc, eval_set, DetectionBox, only)     # once, not once per file
     if os.path.isdir(args.results):
         files = sorted(glob.glob(os.path.join(args.results, "*.json")))
     else:

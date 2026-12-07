@@ -355,7 +355,7 @@ result, and the scene bootstrap gives the 95 % interval that decides the hypothe
 blob's scenes belong to the training split of the detectors; that limit is stated with the
 result.
 
-**Runtime:** GPU (T4), High-RAM: the ground truth of the whole training split is loaded.
+**Runtime:** GPU (T4). Standard memory is enough: ground truth is loaded for this blob's scenes only.
 
 Order: install (10 min), data (10 to 20 min), infos (12 min), LiDAR detector (20 min),
 camera detector (about 2 h), fusion, devkit evaluation and bootstrap (about 40 min).
