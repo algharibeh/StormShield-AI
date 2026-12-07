@@ -81,16 +81,33 @@ def build(cfg_path, ckpt, dataroot, batch_size, workers):
     return model, loader, params, torch
 
 
-def tokens_of(data):
+def keyframes_of(data, per_keyframe):
+    """Index of the keyframe each item of a batch belongs to. The image-based dataset numbers its
+    items image by image, six per keyframe in file order; the LiDAR dataset numbers keyframes."""
+    return [int(s.metainfo["sample_idx"]) // per_keyframe for s in data["data_samples"]]
+
+
+def cameras_of(data):
+    return [os.path.basename(s.metainfo.get("img_path", "")).split("__")[1] if "__" in s.metainfo.get("img_path", "") else ""
+            for s in data["data_samples"]]
+
+
+def time_pipeline(dataset, keyframes, per_keyframe):
+    """CPU time to read and transform the inputs of one keyframe, measured in this process with no
+    worker running ahead: dataset[i] for the LiDAR sample, or for its six images."""
     out = []
-    for s in data["data_samples"]:
-        m = s.metainfo
-        out.append(m.get("token") or m.get("sample_token") or str(m.get("sample_idx")))
+    for k in keyframes:
+        t0 = time.perf_counter()
+        for j in range(per_keyframe):
+            dataset[k * per_keyframe + j]
+        out.append((time.perf_counter() - t0) * 1e3)
     return out
 
 
-def time_model(run, name, model, loader, torch, frames, warmup, passes):
-    """Per-keyframe latency of model.test_step and of the data pipeline, `passes` times over the same frames."""
+def time_model(run, name, model, loader, torch, frames, warmup, passes, per_keyframe=1):
+    """Per-keyframe latency of model.test_step, `passes` times over the same frames. The wait for the
+    next batch is recorded too, but loader workers read ahead while the model runs, so that wait is
+    not the cost of the data pipeline (time_pipeline measures that)."""
     model_ms, data_ms, first_tokens = [[] for _ in range(passes)], [[] for _ in range(passes)], []
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
@@ -113,7 +130,7 @@ def time_model(run, name, model, loader, torch, frames, warmup, passes):
                 model_ms[p].append((t3 - t2) * 1e3)
                 data_ms[p].append((t1 - t0) * 1e3)
                 if p == 0:
-                    first_tokens.append(tokens_of(data))
+                    first_tokens.append((keyframes_of(data, per_keyframe), cameras_of(data)))
         del it
         run.log(f"{name}: pass {p + 1}/{passes}, {len(model_ms[p])} keyframes, median {statistics.median(model_ms[p]):.1f} ms")
     mem = dict(peak_allocated_mb=torch.cuda.max_memory_allocated() / 2 ** 20,
@@ -225,12 +242,14 @@ def main():
     ap.add_argument("--warmup", type=int, default=20)
     ap.add_argument("--passes", type=int, default=3)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--pipeline-frames", type=int, default=100, help="keyframes on which the data pipeline is timed without read-ahead")
     args = ap.parse_args()
 
     settings = dict(frames=args.frames, warmup=args.warmup, passes=args.passes, loader_workers=args.workers,
                     lidar_config=os.path.basename(args.lidar_cfg), camera_config=os.path.basename(args.cam_cfg),
                     camera_batch="the six images of one keyframe", lidar_batch=1, precision="fp32, PyTorch, no TensorRT",
-                    timed="model.test_step between two torch.cuda.synchronize calls", blend_weight=0.1)
+                    timed="model.test_step between two torch.cuda.synchronize calls", blend_weight=0.1,
+                    pipeline_frames=args.pipeline_frames)
     run = Run(args.run_root, step=2, slug="cost", gap="Gap 3; D5b; F12",
               description="Latency, peak GPU memory and parameter counts of the LiDAR and camera detectors alone and "
                           "together on one GPU, and CPU cost of the fusion step, per keyframe.",
@@ -251,15 +270,22 @@ def main():
         lm, ll, lparams, _ = build(args.lidar_cfg, args.lidar_ckpt, args.dataroot, 1, args.workers)
         l_ms, l_data, l_mem, l_tok = time_model(run, "LiDAR", lm, ll, torch, args.frames, args.warmup, args.passes)
         memory.append(dict(what="LiDAR detector alone", parameters=lparams, **l_mem))
+        lidar_dataset = ll.dataset
         del lm
         torch.cuda.empty_cache()
 
         cm, cl, cparams, _ = build(args.cam_cfg, args.cam_ckpt, args.dataroot, 6, args.workers)
-        c_ms, c_data, c_mem, c_tok = time_model(run, "camera", cm, cl, torch, args.frames, args.warmup, args.passes)
+        c_ms, c_data, c_mem, c_tok = time_model(run, "camera", cm, cl, torch, args.frames, args.warmup, args.passes, per_keyframe=6)
         memory.append(dict(what="camera detector alone, six images per keyframe", parameters=cparams, **c_mem))
-        one_keyframe = all(len(set(t)) == 1 for t in c_tok)
-        same_frames = [t[0] for t in l_tok] == [t[0] for t in c_tok]
-        run.log(f"camera batches hold one keyframe each: {one_keyframe}; LiDAR and camera timed on the same keyframes: {same_frames}")
+        one_keyframe = all(len(set(k)) == 1 and len(set(cams)) == 6 for k, cams in c_tok)
+        same_frames = [k[0] for k, _ in l_tok] == [k[0] for k, _ in c_tok]
+        run.log(f"camera batches hold the six views of one keyframe each: {one_keyframe}; "
+                f"LiDAR and camera timed on the same keyframes: {same_frames}")
+        timed = [k[0] for k, _ in l_tok][:args.pipeline_frames]
+        l_pipe = time_pipeline(lidar_dataset, timed, 1)
+        c_pipe = time_pipeline(cl.dataset, timed, 6)
+        run.log(f"data pipeline, {len(timed)} keyframes, no read-ahead: LiDAR median {statistics.median(l_pipe):.1f} ms, "
+                f"camera median {statistics.median(c_pipe):.1f} ms")
 
         lm, ll, _, _ = build(args.lidar_cfg, args.lidar_ckpt, args.dataroot, 1, args.workers)
         p_ms, p_mem = time_pair(run, (lm, ll), (cm, cl), torch, args.frames, args.warmup, args.passes)
@@ -274,8 +300,10 @@ def main():
         rows.append(stats_row("LiDAR detector (CenterPoint), model step", gpu, flat(l_ms)))
         rows.append(stats_row("camera detector (FCOS3D), model step, six images", gpu, flat(c_ms)))
         rows.append(stats_row("both detectors started together, model steps", gpu, flat(p_ms), "two threads, one GPU"))
-        rows.append(stats_row("LiDAR data pipeline (read ten sweeps, CPU transforms)", "CPU", flat(l_data), "depends on the disk"))
-        rows.append(stats_row("camera data pipeline (read six images, CPU transforms)", "CPU", flat(c_data), "depends on the disk"))
+        rows.append(stats_row("LiDAR data pipeline (read ten sweeps, CPU transforms)", "CPU, one process", l_pipe,
+                              "no read-ahead; depends on the disk"))
+        rows.append(stats_row("camera data pipeline (read six images, CPU transforms)", "CPU, one process", c_pipe,
+                              "no read-ahead; depends on the disk"))
         names = {"radar_read": "radar: read and transform the five radar files",
                  "radar_attach_lidar": "radar: attach returns to the LiDAR boxes",
                  "radar_attach_camera": "radar: attach returns to the camera boxes",
@@ -291,16 +319,19 @@ def main():
         per = []
         for p in range(args.passes):
             for i in range(len(l_ms[p])):
-                per.append(dict(pass_=p, index=i, token=l_tok[i][0] if i < len(l_tok) else "",
+                per.append(dict(pass_=p, index=i, keyframe=l_tok[i][0][0] if i < len(l_tok) else "",
                                 lidar_ms=l_ms[p][i], camera_ms=c_ms[p][i] if i < len(c_ms[p]) else "",
                                 pair_ms=p_ms[p][i] if i < len(p_ms[p]) else "",
-                                lidar_data_ms=l_data[p][i], camera_data_ms=c_data[p][i] if i < len(c_data[p]) else ""))
+                                lidar_wait_for_batch_ms=l_data[p][i],
+                                camera_wait_for_batch_ms=c_data[p][i] if i < len(c_data[p]) else ""))
         write_csv(os.path.join(run.raw, "detector_times_per_keyframe.csv"), per)
         fper = []
         for p in range(args.passes):
             for i, tok in enumerate(f_tokens):
                 fper.append(dict(pass_=p, index=i, token=tok, **{k: fused_ms[k][p][i] for k in fused_ms}))
         write_csv(os.path.join(run.raw, "fusion_times_per_keyframe.csv"), fper)
+        write_csv(os.path.join(run.raw, "pipeline_times_per_keyframe.csv"),
+                  [dict(keyframe=k, lidar_pipeline_ms=a, camera_pipeline_ms=b) for k, a, b in zip(timed, l_pipe, c_pipe)])
 
         # totals per configuration, from the per-keyframe values where the frames line up
         L, C, Pm = np.array(flat(l_ms)), np.array(flat(c_ms)), np.array(flat(p_ms))
@@ -329,7 +360,7 @@ def main():
             add(name, np.maximum(L, C), extra, "parallel bound: slower branch, plus the fusion step (medians)")
             add(name, Pm, extra, "measured: both detectors together on the one GPU, plus the fusion step (medians)")
         write_csv(os.path.join(run.summary, "latency_per_configuration.csv"), cfgs)
-        run.set("checks", dict(camera_batches_hold_one_keyframe=one_keyframe, lidar_and_camera_on_same_keyframes=same_frames,
+        run.set("checks", dict(camera_batches_hold_six_views_of_one_keyframe=one_keyframe, lidar_and_camera_on_same_keyframes=same_frames,
                                keyframes_timed=n, fusion_keyframes=len(f_tokens)))
         for r in rows[:3] + cfgs:
             run.log(json.dumps({k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()}))

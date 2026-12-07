@@ -1,0 +1,33 @@
+[2026-12-06 22:44:52Z] run 20261206-step2-cost-b079 started; scripts at f3730b4ca8240e84be7b48c764982381bc5ef472
+[2026-12-06 22:46:41Z] LiDAR: pass 1/3, 300 keyframes, median 275.9 ms
+[2026-12-06 22:48:15Z] LiDAR: pass 2/3, 300 keyframes, median 291.0 ms
+[2026-12-06 22:49:49Z] LiDAR: pass 3/3, 300 keyframes, median 291.3 ms
+[2026-12-06 23:00:25Z] camera: pass 1/3, 300 keyframes, median 1954.2 ms
+[2026-12-06 23:10:57Z] camera: pass 2/3, 300 keyframes, median 1956.8 ms
+[2026-12-06 23:21:28Z] camera: pass 3/3, 300 keyframes, median 1954.4 ms
+[2026-12-06 23:21:28Z] camera batches hold one keyframe each: False; LiDAR and camera timed on the same keyframes: False
+[2026-12-06 23:33:39Z] pair: pass 1/3, 300 keyframes, median 2236.8 ms
+[2026-12-06 23:45:47Z] pair: pass 2/3, 300 keyframes, median 2240.7 ms
+[2026-12-06 23:57:56Z] pair: pass 3/3, 300 keyframes, median 2240.9 ms
+[2026-12-06 23:59:15Z] fusion: pass 1/3, 300 keyframes
+[2026-12-06 23:59:24Z] fusion: pass 2/3, 300 keyframes
+[2026-12-06 23:59:30Z] fusion: pass 3/3, 300 keyframes
+[2026-12-06 23:59:31Z] {"component": "LiDAR detector (CenterPoint), model step", "device": "Tesla T4", "n": 900, "median_ms": 283.48, "p95_ms": 303.77, "p99_ms": 309.06, "mean_ms": 284.1, "min_ms": 228.25, "max_ms": 313.56, "note": ""}
+[2026-12-06 23:59:31Z] {"component": "camera detector (FCOS3D), model step, six images", "device": "Tesla T4", "n": 900, "median_ms": 1955.39, "p95_ms": 1997.7, "p99_ms": 2015.23, "mean_ms": 1957.38, "min_ms": 1904.8, "max_ms": 2036.3, "note": ""}
+[2026-12-06 23:59:31Z] {"component": "both detectors started together, model steps", "device": "Tesla T4", "n": 900, "median_ms": 2239.14, "p95_ms": 2294.88, "p99_ms": 2322.52, "mean_ms": 2243.07, "min_ms": 2176.24, "max_ms": 2349.24, "note": "two threads, one GPU"}
+[2026-12-06 23:59:31Z] {"configuration": "C", "total": "camera detector", "median_ms": 1955.39, "p95_ms": 1997.7, "p99_ms": 2015.23, "fusion_step_ms_included": 0.0, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "C+Rv", "total": "camera detector + radar attach (median)", "median_ms": 1963.16, "p95_ms": 2005.47, "p99_ms": 2023.0, "fusion_step_ms_included": 7.77, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "C+R", "total": "camera detector + radar attach + re-scoring (medians)", "median_ms": 1963.84, "p95_ms": 2006.15, "p99_ms": 2023.68, "fusion_step_ms_included": 8.45, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L", "total": "LiDAR detector", "median_ms": 283.48, "p95_ms": 303.77, "p99_ms": 309.06, "fusion_step_ms_included": 0.0, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+Rv", "total": "LiDAR detector + radar attach (median)", "median_ms": 296.4, "p95_ms": 316.69, "p99_ms": 321.98, "fusion_step_ms_included": 12.92, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+R", "total": "LiDAR detector + radar attach + re-scoring (medians)", "median_ms": 297.08, "p95_ms": 317.36, "p99_ms": 322.66, "fusion_step_ms_included": 13.6, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C", "total": "sequential: LiDAR then camera, plus the fusion step (medians)", "median_ms": 2244.06, "p95_ms": 2279.9, "p99_ms": 2297.88, "fusion_step_ms_included": 1.73, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C", "total": "parallel bound: slower branch, plus the fusion step (medians)", "median_ms": 1957.12, "p95_ms": 1999.43, "p99_ms": 2016.96, "fusion_step_ms_included": 1.73, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C", "total": "measured: both detectors together on the one GPU, plus the fusion step (medians)", "median_ms": 2240.87, "p95_ms": 2296.61, "p99_ms": 2324.25, "fusion_step_ms_included": 1.73, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C+Rv", "total": "sequential: LiDAR then camera, plus the fusion step (medians)", "median_ms": 2258.85, "p95_ms": 2294.68, "p99_ms": 2312.66, "fusion_step_ms_included": 16.52, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C+Rv", "total": "parallel bound: slower branch, plus the fusion step (medians)", "median_ms": 1971.91, "p95_ms": 2014.21, "p99_ms": 2031.75, "fusion_step_ms_included": 16.52, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C+Rv", "total": "measured: both detectors together on the one GPU, plus the fusion step (medians)", "median_ms": 2255.66, "p95_ms": 2311.4, "p99_ms": 2339.03, "fusion_step_ms_included": 16.52, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C+R", "total": "sequential: LiDAR then camera, plus the fusion step (medians)", "median_ms": 2259.53, "p95_ms": 2295.36, "p99_ms": 2313.34, "fusion_step_ms_included": 17.19, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C+R", "total": "parallel bound: slower branch, plus the fusion step (medians)", "median_ms": 1972.59, "p95_ms": 2014.89, "p99_ms": 2032.43, "fusion_step_ms_included": 17.19, "keyframes": 900}
+[2026-12-06 23:59:31Z] {"configuration": "L+C+R", "total": "measured: both detectors together on the one GPU, plus the fusion step (medians)", "median_ms": 2256.34, "p95_ms": 2312.08, "p99_ms": 2339.71, "fusion_step_ms_included": 17.19, "keyframes": 900}
+[2026-12-06 23:59:31Z] run 20261206-step2-cost-b079 completed after 74.7 min; 7 output files
