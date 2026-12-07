@@ -1,0 +1,47 @@
+population,range,scenes,frames,gt_boxes,gt_car,gt_truck,gt_bus,gt_trailer,gt_construction_vehicle,gt_pedestrian,gt_motorcycle,gt_bicycle,gt_traffic_cone,gt_barrier,classes_present,few_scenes,B,seed,systems_missing,check_draws,closed_form_vs_repeated_max_abs_diff
+val_all,min0_max0,150,6019,121861,53043,9260,2062,2331,1513,23500,1855,1824,10570,15903,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 123553361]",,2,6.661338147750939e-15
+val_all,min30_max0,150,6019,35025,21289,4407,1041,1310,737,5484,450,307,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 3154561949]",,2,7.549516567451064e-15
+val_clear_day,min0_max0,111,4449,98043,40568,6373,1804,1322,1150,22411,1521,1632,9087,12175,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 202236972]",,2,5.551115123125783e-15
+val_clear_day,min30_max0,111,4449,27174,16088,3086,914,689,571,5169,387,270,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 3232724537]",,2,5.773159728050814e-15
+val_rain,min0_max0,27,1088,20949,10229,2748,258,1009,363,1025,93,149,1438,3637,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 3079235051]",,2,1.2212453270876722e-15
+val_rain,min30_max0,27,1088,7080,4549,1255,127,621,166,301,25,36,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 3243944498]",,2,1.6653345369377348e-15
+val_day_rain,min0_max0,24,968,20588,9911,2744,258,1009,363,1003,76,149,1438,3637,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 3400028915]",,2,2.6645352591003757e-15
+val_day_rain,min30_max0,24,968,6952,4433,1252,127,621,166,295,22,36,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 1944707502]",,2,1.9984014443252818e-15
+val_night,min0_max0,15,602,3230,2564,143,0,0,0,86,258,43,45,91,car truck pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 2724259833]",,2,1.7763568394002505e-15
+val_night,min30_max0,15,602,899,768,69,0,0,0,20,41,1,0,0,car truck pedestrian motorcycle,False,2000,"[20261206, 1074948475]",,2,3.1086244689504383e-15
+val_night_dry,min0_max0,12,482,2869,2246,139,0,0,0,64,241,43,45,91,car truck pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 1516967754]",,2,1.9984014443252818e-15
+val_night_dry,min30_max0,12,482,771,652,66,0,0,0,14,38,1,0,0,car truck motorcycle,False,2000,"[20261206, 718671200]",,2,1.7763568394002505e-15
+val_night_rain,min0_max0,3,120,361,318,4,0,0,0,22,17,0,0,0,car pedestrian,True,2000,"[20261206, 1966111356]",,2,5.329070518200751e-15
+val_night_rain,min30_max0,3,120,128,116,3,0,0,0,6,3,0,0,0,car,True,2000,"[20261206, 651288949]",,2,1.7763568394002505e-15
+blob01,min0_max0,23,914,20800,6528,1074,256,26,279,5125,100,506,4241,2665,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 2592037277]",,2,6.217248937900877e-15
+blob01,min30_max0,23,914,5001,2783,563,154,10,128,1237,24,102,0,0,car truck bus construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 1351112997]",,2,3.1086244689504383e-15
+blob02,min0_max0,8,317,11476,4694,564,52,220,199,2085,65,138,1161,2298,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,True,2000,"[20261206, 3910070093]",,2,3.552713678800501e-15
+blob02,min30_max0,8,317,3177,2153,319,29,86,49,511,13,17,0,0,car truck bus trailer construction_vehicle pedestrian,True,2000,"[20261206, 3104317876]",,2,5.329070518200751e-15
+blob03,min0_max0,12,475,11491,2838,210,142,0,130,4895,317,341,511,2107,car truck bus construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 1804628943]",,2,1.7763568394002505e-15
+blob03,min30_max0,12,475,2664,1132,104,55,0,75,1175,65,58,0,0,car truck bus construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 830588647]",,2,8.881784197001252e-16
+blob04,min0_max0,7,276,8929,3359,798,65,467,93,1512,77,58,858,1642,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,True,2000,"[20261206, 4280070699]",,2,1.4432899320127035e-15
+blob04,min30_max0,7,276,2446,1267,332,42,363,75,345,15,7,0,0,car truck bus trailer construction_vehicle pedestrian,True,2000,"[20261206, 971904499]",,2,1.7763568394002505e-15
+blob05,min0_max0,6,243,6615,3008,823,13,241,79,1168,19,102,337,825,car truck trailer construction_vehicle pedestrian bicycle traffic_cone barrier,True,2000,"[20261206, 932458337]",,2,8.881784197001252e-15
+blob05,min30_max0,6,243,2173,1324,413,6,108,28,276,6,12,0,0,car truck trailer construction_vehicle pedestrian,True,2000,"[20261206, 3331906122]",,2,2.6645352591003757e-15
+blob06,min0_max0,26,1048,23303,10213,2957,598,1138,421,2653,1,136,1455,3731,car truck bus trailer construction_vehicle pedestrian bicycle traffic_cone barrier,False,2000,"[20261206, 1084919868]",,2,2.220446049250313e-15
+blob06,min30_max0,26,1048,7099,4108,1248,266,620,166,653,1,37,0,0,car truck bus trailer construction_vehicle pedestrian bicycle,False,2000,"[20261206, 3055990412]",,2,1.9984014443252818e-15
+blob08,min0_max0,18,727,11203,7540,988,381,67,38,1513,144,202,241,89,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 2953253796]",,2,4.440892098500626e-15
+blob08,min30_max0,18,727,4070,2878,527,167,31,21,384,43,19,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle,False,2000,"[20261206, 989163818]",,2,2.6645352591003757e-15
+blob09,min0_max0,35,1417,24814,12299,1703,555,172,274,4463,874,298,1721,2455,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 3419191318]",,2,2.6645352591003757e-15
+blob09,min30_max0,35,1417,7496,4876,832,322,92,195,883,242,54,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 4244180355]",,2,1.3322676295501878e-15
+blob10,min0_max0,15,602,3230,2564,143,0,0,0,86,258,43,45,91,car truck pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 3314585254]",,2,1.7763568394002505e-15
+blob10,min30_max0,15,602,899,768,69,0,0,0,20,41,1,0,0,car truck pedestrian motorcycle,False,2000,"[20261206, 1610074770]",,2,3.1086244689504383e-15
+blob06_rain,min0_max0,12,483,10051,4805,1742,33,837,189,381,0,35,662,1367,car truck bus trailer construction_vehicle pedestrian bicycle traffic_cone barrier,False,2000,"[20261206, 1254724887]",,2,1.7763568394002505e-15
+blob06_rain,min30_max0,12,483,3717,2222,761,21,529,71,105,0,8,0,0,car truck bus trailer construction_vehicle pedestrian,False,2000,"[20261206, 2010552650]",,2,2.4424906541753444e-15
+blob06_not_rain,min0_max0,14,565,13252,5408,1215,565,301,232,2272,1,101,793,2364,car truck bus trailer construction_vehicle pedestrian bicycle traffic_cone barrier,False,2000,"[20261206, 2465271603]",,2,3.1086244689504383e-15
+blob06_not_rain,min30_max0,14,565,3382,1886,487,245,91,95,548,1,29,0,0,car truck bus trailer construction_vehicle pedestrian bicycle,False,2000,"[20261206, 766238620]",,2,1.3322676295501878e-15
+blob09_rain,min0_max0,12,485,10537,5106,1002,225,172,174,622,76,114,776,2270,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 24541938]",,2,1.5543122344752192e-15
+blob09_rain,min30_max0,12,485,3235,2211,491,106,92,95,190,22,28,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 2924010394]",,2,1.3322676295501878e-15
+blob09_not_rain,min0_max0,23,932,14277,7193,701,330,0,100,3841,798,184,945,185,car truck bus construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 2492757147]",,2,1.5543122344752192e-15
+blob09_not_rain,min30_max0,23,932,4261,2665,341,216,0,100,693,220,26,0,0,car truck bus construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 711514368]",,2,2.220446049250313e-15
+b1b10_all,min0_max0,38,1516,24030,9092,1217,256,26,279,5211,358,549,4286,2756,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 3236599069]",,2,4.440892098500626e-15
+b1b10_all,min30_max0,38,1516,5900,3551,632,154,10,128,1257,65,103,0,0,car truck bus construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 3363827018]",,2,1.4432899320127035e-15
+blob01_degradation,min0_max0,23,914,20800,6528,1074,256,26,279,5125,100,506,4241,2665,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 3349330324]",,2,6.217248937900877e-15
+blob01_degradation,min30_max0,23,914,5001,2783,563,154,10,128,1237,24,102,0,0,car truck bus construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 626973737]",,2,3.1086244689504383e-15
+blob01,min40_max0,23,914,1615,1222,280,33,5,75,0,0,0,0,0,car truck bus construction_vehicle,False,2000,"[20261206, 3256954777]",,2,4.440892098500626e-15
+blob01,min0_max30,23,914,15799,3745,511,102,16,151,3888,76,404,4241,2665,car truck bus construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 1025648031]",,2,5.329070518200751e-15

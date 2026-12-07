@@ -1,0 +1,218 @@
+[2026-12-06 22:07:45Z] run 20261206-step1-bootstrap-137e started; scripts at 83332aca31b571bc59cfbb7ff415e51b27e5da8b
+[2026-12-06 22:07:45Z] unpacking fused_b1b10.tar.xz
+[2026-12-06 22:07:58Z] unpacking fused_blob01.tar.xz
+[2026-12-06 22:08:08Z] unpacking fused_blob02.tar.xz
+[2026-12-06 22:08:11Z] unpacking fused_blob03.tar.xz
+[2026-12-06 22:08:15Z] unpacking fused_blob04.tar.xz
+[2026-12-06 22:08:17Z] unpacking fused_blob05.tar.xz
+[2026-12-06 22:08:18Z] unpacking fused_blob06.tar.xz
+[2026-12-06 22:08:28Z] unpacking fused_blob08.tar.xz
+[2026-12-06 22:08:30Z] unpacking fused_blob09.tar.xz
+[2026-12-06 22:08:42Z] unpacking fused_keep25.tar.xz
+[2026-12-06 22:08:47Z] unpacking fused_sw1.tar.xz
+[2026-12-06 22:08:55Z] unpacking fused_sw1_far.tar.xz
+[2026-12-06 22:09:02Z] unpacking fused_weak.tar.xz
+[2026-12-06 22:09:06Z] unpacking v1.0-trainval_meta.tgz
+[2026-12-06 22:09:28Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/work/nuscenes --results-root /content/work/results --out /content/runs/20261206-step1-bootstrap-137e/raw/matches --workers 1
+[2026-12-06 22:09:29Z]   147 result files to match
+[2026-12-06 22:11:04Z]   fused/C+R: 914 frames, 4 slices, 23 s
+[2026-12-06 22:11:22Z]   fused/C+Rv: 914 frames, 4 slices, 19 s
+[2026-12-06 22:11:43Z]   fused/C: 914 frames, 4 slices, 20 s
+[2026-12-06 22:12:11Z]   fused/L+C+R: 914 frames, 4 slices, 28 s
+[2026-12-06 22:12:40Z]   fused/L+C+Rv: 914 frames, 4 slices, 29 s
+[2026-12-06 22:13:13Z]   fused/L+C: 914 frames, 4 slices, 33 s
+[2026-12-06 22:13:38Z]   fused/L+R: 914 frames, 4 slices, 25 s
+[2026-12-06 22:14:03Z]   fused/L+Rv: 914 frames, 4 slices, 25 s
+[2026-12-06 22:14:26Z]   fused/L: 914 frames, 4 slices, 23 s
+[2026-12-06 22:14:42Z]   fused_b1b10/C+R: 1516 frames, 2 slices, 15 s
+[2026-12-06 22:14:57Z]   fused_b1b10/C+Rv: 1516 frames, 2 slices, 16 s
+[2026-12-06 22:15:17Z]   fused_b1b10/C: 1516 frames, 2 slices, 19 s
+[2026-12-06 22:15:45Z]   fused_b1b10/L+C+R: 1516 frames, 2 slices, 28 s
+[2026-12-06 22:16:14Z]   fused_b1b10/L+C+Rv: 1516 frames, 2 slices, 28 s
+[2026-12-06 22:16:46Z]   fused_b1b10/L+C: 1516 frames, 2 slices, 32 s
+[2026-12-06 22:17:10Z]   fused_b1b10/L+R: 1516 frames, 2 slices, 25 s
+[2026-12-06 22:17:35Z]   fused_b1b10/L+Rv: 1516 frames, 2 slices, 24 s
+[2026-12-06 22:18:04Z]   fused_b1b10/L: 1516 frames, 2 slices, 29 s
+[2026-12-06 22:18:32Z]   fused_b1b10_la/L+C+Ra: 1516 frames, 2 slices, 28 s
+[2026-12-06 22:18:38Z]   fused_blob02/C+R: 317 frames, 2 slices, 6 s
+[2026-12-06 22:18:45Z]   fused_blob02/C+Rv: 317 frames, 2 slices, 7 s
+[2026-12-06 22:18:51Z]   fused_blob02/C: 317 frames, 2 slices, 6 s
+[2026-12-06 22:19:01Z]   fused_blob02/L+C+R: 317 frames, 2 slices, 10 s
+[2026-12-06 22:19:12Z]   fused_blob02/L+C+Rv: 317 frames, 2 slices, 11 s
+[2026-12-06 22:19:25Z]   fused_blob02/L+C: 317 frames, 2 slices, 13 s
+[2026-12-06 22:19:32Z]   fused_blob02/L+R: 317 frames, 2 slices, 7 s
+[2026-12-06 22:19:41Z]   fused_blob02/L+Rv: 317 frames, 2 slices, 9 s
+[2026-12-06 22:19:49Z]   fused_blob02/L: 317 frames, 2 slices, 8 s
+[2026-12-06 22:19:59Z]   fused_blob02_la/L+C+Ra: 317 frames, 2 slices, 9 s
+[2026-12-06 22:20:06Z]   fused_blob03/C+R: 475 frames, 2 slices, 7 s
+[2026-12-06 22:20:11Z]   fused_blob03/C+Rv: 475 frames, 2 slices, 6 s
+[2026-12-06 22:20:19Z]   fused_blob03/C: 475 frames, 2 slices, 7 s
+[2026-12-06 22:20:28Z]   fused_blob03/L+C+R: 475 frames, 2 slices, 9 s
+[2026-12-06 22:20:38Z]   fused_blob03/L+C+Rv: 475 frames, 2 slices, 10 s
+[2026-12-06 22:20:49Z]   fused_blob03/L+C: 475 frames, 2 slices, 10 s
+[2026-12-06 22:21:02Z]   fused_blob03/L+R: 475 frames, 2 slices, 13 s
+[2026-12-06 22:21:09Z]   fused_blob03/L+Rv: 475 frames, 2 slices, 8 s
+[2026-12-06 22:21:19Z]   fused_blob03/L: 475 frames, 2 slices, 9 s
+[2026-12-06 22:21:29Z]   fused_blob03_la/L+C+Ra: 475 frames, 2 slices, 10 s
+[2026-12-06 22:21:33Z]   fused_blob04/C+R: 276 frames, 2 slices, 4 s
+[2026-12-06 22:21:38Z]   fused_blob04/C+Rv: 276 frames, 2 slices, 4 s
+[2026-12-06 22:21:44Z]   fused_blob04/C: 276 frames, 2 slices, 6 s
+[2026-12-06 22:21:50Z]   fused_blob04/L+C+R: 276 frames, 2 slices, 7 s
+[2026-12-06 22:21:59Z]   fused_blob04/L+C+Rv: 276 frames, 2 slices, 8 s
+[2026-12-06 22:22:05Z]   fused_blob04/L+C: 276 frames, 2 slices, 7 s
+[2026-12-06 22:22:12Z]   fused_blob04/L+R: 276 frames, 2 slices, 7 s
+[2026-12-06 22:22:18Z]   fused_blob04/L+Rv: 276 frames, 2 slices, 5 s
+[2026-12-06 22:22:25Z]   fused_blob04/L: 276 frames, 2 slices, 7 s
+[2026-12-06 22:22:36Z]   fused_blob04_la/L+C+Ra: 276 frames, 2 slices, 11 s
+[2026-12-06 22:22:40Z]   fused_blob05/C+R: 243 frames, 2 slices, 4 s
+[2026-12-06 22:22:44Z]   fused_blob05/C+Rv: 243 frames, 2 slices, 3 s
+[2026-12-06 22:22:47Z]   fused_blob05/C: 243 frames, 2 slices, 3 s
+[2026-12-06 22:22:54Z]   fused_blob05/L+C+R: 243 frames, 2 slices, 7 s
+[2026-12-06 22:23:00Z]   fused_blob05/L+C+Rv: 243 frames, 2 slices, 6 s
+[2026-12-06 22:23:07Z]   fused_blob05/L+C: 243 frames, 2 slices, 7 s
+[2026-12-06 22:23:12Z]   fused_blob05/L+R: 243 frames, 2 slices, 5 s
+[2026-12-06 22:23:18Z]   fused_blob05/L+Rv: 243 frames, 2 slices, 6 s
+[2026-12-06 22:23:23Z]   fused_blob05/L: 243 frames, 2 slices, 5 s
+[2026-12-06 22:23:29Z]   fused_blob05_la/L+C+Ra: 243 frames, 2 slices, 6 s
+[2026-12-06 22:23:43Z]   fused_blob06/C+R: 1048 frames, 2 slices, 14 s
+[2026-12-06 22:23:56Z]   fused_blob06/C+Rv: 1048 frames, 2 slices, 13 s
+[2026-12-06 22:24:10Z]   fused_blob06/C: 1048 frames, 2 slices, 13 s
+[2026-12-06 22:24:37Z]   fused_blob06/L+C+R: 1048 frames, 2 slices, 27 s
+[2026-12-06 22:25:01Z]   fused_blob06/L+C+Rv: 1048 frames, 2 slices, 24 s
+[2026-12-06 22:25:25Z]   fused_blob06/L+C: 1048 frames, 2 slices, 24 s
+[2026-12-06 22:25:47Z]   fused_blob06/L+R: 1048 frames, 2 slices, 22 s
+[2026-12-06 22:26:07Z]   fused_blob06/L+Rv: 1048 frames, 2 slices, 20 s
+[2026-12-06 22:26:25Z]   fused_blob06/L: 1048 frames, 2 slices, 18 s
+[2026-12-06 22:26:49Z]   fused_blob06_la/L+C+Ra: 1048 frames, 2 slices, 24 s
+[2026-12-06 22:26:56Z]   fused_blob08/C+R: 727 frames, 2 slices, 7 s
+[2026-12-06 22:27:04Z]   fused_blob08/C+Rv: 727 frames, 2 slices, 8 s
+[2026-12-06 22:27:12Z]   fused_blob08/C: 727 frames, 2 slices, 7 s
+[2026-12-06 22:27:30Z]   fused_blob08/L+C+R: 727 frames, 2 slices, 18 s
+[2026-12-06 22:27:43Z]   fused_blob08/L+C+Rv: 727 frames, 2 slices, 14 s
+[2026-12-06 22:27:57Z]   fused_blob08/L+C: 727 frames, 2 slices, 14 s
+[2026-12-06 22:28:06Z]   fused_blob08/L+R: 727 frames, 2 slices, 9 s
+[2026-12-06 22:28:17Z]   fused_blob08/L+Rv: 727 frames, 2 slices, 10 s
+[2026-12-06 22:28:27Z]   fused_blob08/L: 727 frames, 2 slices, 10 s
+[2026-12-06 22:28:44Z]   fused_blob08_la/L+C+Ra: 727 frames, 2 slices, 17 s
+[2026-12-06 22:28:59Z]   fused_blob09/C+R: 1417 frames, 2 slices, 14 s
+[2026-12-06 22:29:13Z]   fused_blob09/C+Rv: 1417 frames, 2 slices, 14 s
+[2026-12-06 22:29:28Z]   fused_blob09/C: 1417 frames, 2 slices, 14 s
+[2026-12-06 22:29:56Z]   fused_blob09/L+C+R: 1417 frames, 2 slices, 28 s
+[2026-12-06 22:30:29Z]   fused_blob09/L+C+Rv: 1417 frames, 2 slices, 33 s
+[2026-12-06 22:30:58Z]   fused_blob09/L+C: 1417 frames, 2 slices, 28 s
+[2026-12-06 22:31:21Z]   fused_blob09/L+R: 1417 frames, 2 slices, 23 s
+[2026-12-06 22:31:49Z]   fused_blob09/L+Rv: 1417 frames, 2 slices, 29 s
+[2026-12-06 22:32:14Z]   fused_blob09/L: 1417 frames, 2 slices, 24 s
+[2026-12-06 22:32:42Z]   fused_blob09_la/L+C+Ra: 1417 frames, 2 slices, 28 s
+[2026-12-06 22:32:55Z]   fused_keep25/C+R: 914 frames, 2 slices, 13 s
+[2026-12-06 22:33:08Z]   fused_keep25/C+Rv: 914 frames, 2 slices, 13 s
+[2026-12-06 22:33:24Z]   fused_keep25/C: 914 frames, 2 slices, 16 s
+[2026-12-06 22:33:44Z]   fused_keep25/L+C+R: 914 frames, 2 slices, 20 s
+[2026-12-06 22:34:03Z]   fused_keep25/L+C+Rv: 914 frames, 2 slices, 19 s
+[2026-12-06 22:34:22Z]   fused_keep25/L+C: 914 frames, 2 slices, 19 s
+[2026-12-06 22:34:38Z]   fused_keep25/L+R: 914 frames, 2 slices, 17 s
+[2026-12-06 22:34:58Z]   fused_keep25/L+Rv: 914 frames, 2 slices, 20 s
+[2026-12-06 22:35:14Z]   fused_keep25/L: 914 frames, 2 slices, 16 s
+[2026-12-06 22:35:35Z]   fused_keep25_la/L+C+Ra: 914 frames, 2 slices, 20 s
+[2026-12-06 22:36:03Z]   fused_la/L+C+Ra: 914 frames, 4 slices, 28 s
+[2026-12-06 22:36:15Z]   fused_sw1/C+R: 914 frames, 2 slices, 12 s
+[2026-12-06 22:36:27Z]   fused_sw1/C+Rv: 914 frames, 2 slices, 12 s
+[2026-12-06 22:36:44Z]   fused_sw1/C: 914 frames, 2 slices, 17 s
+[2026-12-06 22:37:05Z]   fused_sw1/L+C+R: 914 frames, 2 slices, 20 s
+[2026-12-06 22:37:27Z]   fused_sw1/L+C+Rv: 914 frames, 2 slices, 22 s
+[2026-12-06 22:37:49Z]   fused_sw1/L+C: 914 frames, 2 slices, 21 s
+[2026-12-06 22:38:13Z]   fused_sw1/L+R: 914 frames, 2 slices, 24 s
+[2026-12-06 22:38:31Z]   fused_sw1/L+Rv: 914 frames, 2 slices, 18 s
+[2026-12-06 22:38:50Z]   fused_sw1/L: 914 frames, 2 slices, 19 s
+[2026-12-06 22:39:02Z]   fused_sw1_far/C+R: 914 frames, 2 slices, 12 s
+[2026-12-06 22:39:14Z]   fused_sw1_far/C+Rv: 914 frames, 2 slices, 12 s
+[2026-12-06 22:39:27Z]   fused_sw1_far/C: 914 frames, 2 slices, 13 s
+[2026-12-06 22:39:53Z]   fused_sw1_far/L+C+R: 914 frames, 2 slices, 26 s
+[2026-12-06 22:40:15Z]   fused_sw1_far/L+C+Rv: 914 frames, 2 slices, 22 s
+[2026-12-06 22:40:35Z]   fused_sw1_far/L+C: 914 frames, 2 slices, 20 s
+[2026-12-06 22:40:53Z]   fused_sw1_far/L+R: 914 frames, 2 slices, 18 s
+[2026-12-06 22:41:10Z]   fused_sw1_far/L+Rv: 914 frames, 2 slices, 17 s
+[2026-12-06 22:41:31Z]   fused_sw1_far/L: 914 frames, 2 slices, 21 s
+[2026-12-06 22:41:53Z]   fused_sw1_far_la/L+C+Ra: 914 frames, 2 slices, 22 s
+[2026-12-06 22:42:06Z]   fused_sw1_far_weak/C+R: 914 frames, 2 slices, 13 s
+[2026-12-06 22:42:19Z]   fused_sw1_far_weak/C+Rv: 914 frames, 2 slices, 13 s
+[2026-12-06 22:42:31Z]   fused_sw1_far_weak/C: 914 frames, 2 slices, 13 s
+[2026-12-06 22:42:55Z]   fused_sw1_far_weak/L+C+R: 914 frames, 2 slices, 24 s
+[2026-12-06 22:43:17Z]   fused_sw1_far_weak/L+C+Rv: 914 frames, 2 slices, 22 s
+[2026-12-06 22:43:39Z]   fused_sw1_far_weak/L+C: 914 frames, 2 slices, 21 s
+[2026-12-06 22:43:56Z]   fused_sw1_far_weak/L+R: 914 frames, 2 slices, 17 s
+[2026-12-06 22:44:13Z]   fused_sw1_far_weak/L+Rv: 914 frames, 2 slices, 17 s
+[2026-12-06 22:44:35Z]   fused_sw1_far_weak/L: 914 frames, 2 slices, 22 s
+[2026-12-06 22:44:56Z]   fused_sw1_la/L+C+Ra: 914 frames, 2 slices, 20 s
+[2026-12-06 22:45:08Z]   fused_sw1_weak/C+R: 914 frames, 2 slices, 13 s
+[2026-12-06 22:45:22Z]   fused_sw1_weak/C+Rv: 914 frames, 2 slices, 13 s
+[2026-12-06 22:45:35Z]   fused_sw1_weak/C: 914 frames, 2 slices, 13 s
+[2026-12-06 22:46:01Z]   fused_sw1_weak/L+C+R: 914 frames, 2 slices, 26 s
+[2026-12-06 22:46:21Z]   fused_sw1_weak/L+C+Rv: 914 frames, 2 slices, 20 s
+[2026-12-06 22:46:43Z]   fused_sw1_weak/L+C: 914 frames, 2 slices, 22 s
+[2026-12-06 22:47:00Z]   fused_sw1_weak/L+R: 914 frames, 2 slices, 17 s
+[2026-12-06 22:47:28Z]   fused_sw1_weak/L+Rv: 914 frames, 2 slices, 28 s
+[2026-12-06 22:47:46Z]   fused_sw1_weak/L: 914 frames, 2 slices, 17 s
+[2026-12-06 22:47:59Z]   fused_weak/C+R: 914 frames, 2 slices, 13 s
+[2026-12-06 22:48:12Z]   fused_weak/C+Rv: 914 frames, 2 slices, 13 s
+[2026-12-06 22:48:25Z]   fused_weak/C: 914 frames, 2 slices, 13 s
+[2026-12-06 22:48:44Z]   fused_weak/L+C+R: 914 frames, 2 slices, 19 s
+[2026-12-06 22:49:09Z]   fused_weak/L+C+Rv: 914 frames, 2 slices, 25 s
+[2026-12-06 22:49:29Z]   fused_weak/L+C: 914 frames, 2 slices, 20 s
+[2026-12-06 22:49:46Z]   fused_weak/L+R: 914 frames, 2 slices, 16 s
+[2026-12-06 22:50:02Z]   fused_weak/L+Rv: 914 frames, 2 slices, 16 s
+[2026-12-06 22:50:18Z]   fused_weak/L: 914 frames, 2 slices, 16 s
+[2026-12-06 22:50:35Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py boot --matches /content/runs/20261206-step1-bootstrap-137e/raw/matches --out /content/runs/20261206-step1-bootstrap-137e --pilot /content/StormShield-AI/results --B 2000 --seed 20261206 --workers 2
+[2026-12-06 22:57:24Z]   [1/46] val_all__min0_max0: 150 scenes, 6019 frames, 10 systems, B=2000, closed form vs repeated 6.7e-15, 409 s
+[2026-12-06 23:00:41Z]   [2/46] val_all__min30_max0: 150 scenes, 6019 frames, 10 systems, B=2000, closed form vs repeated 7.5e-15, 197 s
+[2026-12-06 23:07:01Z]   [3/46] val_clear_day__min0_max0: 111 scenes, 4449 frames, 10 systems, B=2000, closed form vs repeated 5.6e-15, 380 s
+[2026-12-06 23:10:04Z]   [4/46] val_clear_day__min30_max0: 111 scenes, 4449 frames, 10 systems, B=2000, closed form vs repeated 5.8e-15, 182 s
+[2026-12-06 23:13:25Z]   [5/46] val_rain__min0_max0: 27 scenes, 1088 frames, 10 systems, B=2000, closed form vs repeated 1.2e-15, 201 s
+[2026-12-06 23:15:39Z]   [6/46] val_rain__min30_max0: 27 scenes, 1088 frames, 10 systems, B=2000, closed form vs repeated 1.7e-15, 134 s
+[2026-12-06 23:19:03Z]   [7/46] val_day_rain__min0_max0: 24 scenes, 968 frames, 10 systems, B=2000, closed form vs repeated 2.7e-15, 204 s
+[2026-12-06 23:21:17Z]   [8/46] val_day_rain__min30_max0: 24 scenes, 968 frames, 10 systems, B=2000, closed form vs repeated 2.0e-15, 134 s
+[2026-12-06 23:23:05Z]   [9/46] val_night__min0_max0: 15 scenes, 602 frames, 10 systems, B=2000, closed form vs repeated 1.8e-15, 108 s
+[2026-12-06 23:24:10Z]   [10/46] val_night__min30_max0: 15 scenes, 602 frames, 10 systems, B=2000, closed form vs repeated 3.1e-15, 65 s
+[2026-12-06 23:26:01Z]   [11/46] val_night_dry__min0_max0: 12 scenes, 482 frames, 10 systems, B=2000, closed form vs repeated 2.0e-15, 111 s
+[2026-12-06 23:27:03Z]   [12/46] val_night_dry__min30_max0: 12 scenes, 482 frames, 10 systems, B=2000, closed form vs repeated 1.8e-15, 63 s
+[2026-12-06 23:27:52Z]   [13/46] val_night_rain__min0_max0: 3 scenes, 120 frames, 10 systems, B=2000, closed form vs repeated 5.3e-15, 49 s
+[2026-12-06 23:28:37Z]   [14/46] val_night_rain__min30_max0: 3 scenes, 120 frames, 10 systems, B=2000, closed form vs repeated 1.8e-15, 45 s
+[2026-12-06 23:31:53Z]   [15/46] blob01__min0_max0: 23 scenes, 914 frames, 10 systems, B=2000, closed form vs repeated 6.2e-15, 196 s
+[2026-12-06 23:34:02Z]   [16/46] blob01__min30_max0: 23 scenes, 914 frames, 10 systems, B=2000, closed form vs repeated 3.1e-15, 129 s
+[2026-12-06 23:37:02Z]   [17/46] blob02__min0_max0: 8 scenes, 317 frames, 10 systems, B=2000, closed form vs repeated 3.6e-15, 180 s
+[2026-12-06 23:39:01Z]   [18/46] blob02__min30_max0: 8 scenes, 317 frames, 10 systems, B=2000, closed form vs repeated 5.3e-15, 119 s
+[2026-12-06 23:41:41Z]   [19/46] blob03__min0_max0: 12 scenes, 475 frames, 10 systems, B=2000, closed form vs repeated 1.8e-15, 160 s
+[2026-12-06 23:43:29Z]   [20/46] blob03__min30_max0: 12 scenes, 475 frames, 10 systems, B=2000, closed form vs repeated 8.9e-16, 108 s
+[2026-12-06 23:46:15Z]   [21/46] blob04__min0_max0: 7 scenes, 276 frames, 10 systems, B=2000, closed form vs repeated 1.4e-15, 166 s
+[2026-12-06 23:48:12Z]   [22/46] blob04__min30_max0: 7 scenes, 276 frames, 10 systems, B=2000, closed form vs repeated 1.8e-15, 117 s
+[2026-12-06 23:50:53Z]   [23/46] blob05__min0_max0: 6 scenes, 243 frames, 10 systems, B=2000, closed form vs repeated 8.9e-15, 161 s
+[2026-12-06 23:52:45Z]   [24/46] blob05__min30_max0: 6 scenes, 243 frames, 10 systems, B=2000, closed form vs repeated 2.7e-15, 112 s
+[2026-12-06 23:56:00Z]   [25/46] blob06__min0_max0: 26 scenes, 1048 frames, 10 systems, B=2000, closed form vs repeated 2.2e-15, 196 s
+[2026-12-06 23:58:07Z]   [26/46] blob06__min30_max0: 26 scenes, 1048 frames, 10 systems, B=2000, closed form vs repeated 2.0e-15, 127 s
+[2026-12-07 00:01:08Z]   [27/46] blob08__min0_max0: 18 scenes, 727 frames, 10 systems, B=2000, closed form vs repeated 4.4e-15, 180 s
+[2026-12-07 00:03:16Z]   [28/46] blob08__min30_max0: 18 scenes, 727 frames, 10 systems, B=2000, closed form vs repeated 2.7e-15, 129 s
+[2026-12-07 00:06:47Z]   [29/46] blob09__min0_max0: 35 scenes, 1417 frames, 10 systems, B=2000, closed form vs repeated 2.7e-15, 211 s
+[2026-12-07 00:09:03Z]   [30/46] blob09__min30_max0: 35 scenes, 1417 frames, 10 systems, B=2000, closed form vs repeated 1.3e-15, 135 s
+[2026-12-07 00:10:50Z]   [31/46] blob10__min0_max0: 15 scenes, 602 frames, 10 systems, B=2000, closed form vs repeated 1.8e-15, 108 s
+[2026-12-07 00:11:52Z]   [32/46] blob10__min30_max0: 15 scenes, 602 frames, 10 systems, B=2000, closed form vs repeated 3.1e-15, 61 s
+[2026-12-07 00:14:28Z]   [33/46] blob06_rain__min0_max0: 12 scenes, 483 frames, 10 systems, B=2000, closed form vs repeated 1.8e-15, 156 s
+[2026-12-07 00:16:13Z]   [34/46] blob06_rain__min30_max0: 12 scenes, 483 frames, 10 systems, B=2000, closed form vs repeated 2.4e-15, 104 s
+[2026-12-07 00:19:02Z]   [35/46] blob06_not_rain__min0_max0: 14 scenes, 565 frames, 10 systems, B=2000, closed form vs repeated 3.1e-15, 169 s
+[2026-12-07 00:20:54Z]   [36/46] blob06_not_rain__min30_max0: 14 scenes, 565 frames, 10 systems, B=2000, closed form vs repeated 1.3e-15, 113 s
+[2026-12-07 00:23:47Z]   [37/46] blob09_rain__min0_max0: 12 scenes, 485 frames, 10 systems, B=2000, closed form vs repeated 1.6e-15, 173 s
+[2026-12-07 00:25:50Z]   [38/46] blob09_rain__min30_max0: 12 scenes, 485 frames, 10 systems, B=2000, closed form vs repeated 1.3e-15, 123 s
+[2026-12-07 00:28:42Z]   [39/46] blob09_not_rain__min0_max0: 23 scenes, 932 frames, 10 systems, B=2000, closed form vs repeated 1.6e-15, 172 s
+[2026-12-07 00:30:33Z]   [40/46] blob09_not_rain__min30_max0: 23 scenes, 932 frames, 10 systems, B=2000, closed form vs repeated 2.2e-15, 111 s
+[2026-12-07 00:34:00Z]   [41/46] b1b10_all__min0_max0: 38 scenes, 1516 frames, 10 systems, B=2000, closed form vs repeated 4.4e-15, 207 s
+[2026-12-07 00:36:11Z]   [42/46] b1b10_all__min30_max0: 38 scenes, 1516 frames, 10 systems, B=2000, closed form vs repeated 1.4e-15, 130 s
+[2026-12-07 00:57:54Z]   [43/46] blob01_degradation__min0_max0: 23 scenes, 914 frames, 67 systems, B=2000, closed form vs repeated 6.2e-15, 1303 s
+[2026-12-07 01:12:07Z]   [44/46] blob01_degradation__min30_max0: 23 scenes, 914 frames, 67 systems, B=2000, closed form vs repeated 3.1e-15, 853 s
+[2026-12-07 01:13:22Z]   [45/46] blob01__min40_max0: 23 scenes, 914 frames, 10 systems, B=2000, closed form vs repeated 4.4e-15, 76 s
+[2026-12-07 01:16:28Z]   [46/46] blob01__min0_max30: 23 scenes, 914 frames, 10 systems, B=2000, closed form vs repeated 5.3e-15, 186 s
+[2026-12-07 01:16:28Z]   wrote populations.csv 46 rows
+[2026-12-07 01:16:29Z]   wrote systems.csv 17220 rows
+[2026-12-07 01:16:29Z]   wrote comparisons.csv 16020 rows
+[2026-12-07 01:16:29Z]   wrote primary_hypotheses.csv 3 rows
+[2026-12-07 01:16:29Z]   wrote check_against_devkit.csv 2105 rows
+[2026-12-07 01:16:29Z]   check against the devkit summaries: 2105 values, largest absolute difference 6.66e-16 (blob05 min30_max0 C mAVE); frame counts all equal
+[2026-12-07 01:16:31Z] run 20261206-step1-bootstrap-137e completed after 188.8 min; 366 output files

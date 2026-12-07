@@ -1,0 +1,4 @@
+what,parameters,peak_allocated_mb,peak_reserved_mb
+LiDAR detector alone,5982854,696.9248046875,4568.0
+"camera detector alone, six images per keyframe",54949986,2092.0390625,2760.0
+both detectors loaded and running together,60932840,2328.9169921875,3072.0
