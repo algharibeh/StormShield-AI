@@ -1,0 +1,623 @@
+{
+ "populations": [
+  {
+   "name": "blob01",
+   "slices": [
+    [
+     0,
+     0
+    ],
+    [
+     30,
+     0
+    ]
+   ],
+   "systems": {
+    "camgone/BF": {
+     "folder": "fused_s3",
+     "config": "camgone-BF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "camgone-BF"
+     ]
+    },
+    "camgone/BFz": {
+     "folder": "fused_s3",
+     "config": "camgone-BFz",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "camgone-BFz"
+     ]
+    },
+    "camgone/LF": {
+     "folder": "fused_s3",
+     "config": "camgone-LF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "camgone-LF"
+     ]
+    },
+    "clean/BF": {
+     "folder": "fused_s3",
+     "config": "clean-BF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "clean-BF"
+     ]
+    },
+    "clean/BFL": {
+     "folder": "fused_s3",
+     "config": "clean-BFL",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "clean-BFL"
+     ]
+    },
+    "clean/CP": {
+     "folder": "fused_s3",
+     "config": "clean-CP",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "clean-CP"
+     ]
+    },
+    "clean/FCOS": {
+     "folder": "fused_s3",
+     "config": "clean-FCOS",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "clean-FCOS"
+     ]
+    },
+    "clean/LF": {
+     "folder": "fused_s3",
+     "config": "clean-LF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "clean-LF"
+     ]
+    },
+    "clean/LFRv": {
+     "folder": "fused_s3",
+     "config": "clean-LFRv",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "clean-LFRv"
+     ]
+    },
+    "lidargone/BF": {
+     "folder": "fused_s3",
+     "config": "lidargone-BF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "lidargone-BF"
+     ]
+    },
+    "lidargone/LF": {
+     "folder": "fused_s3",
+     "config": "lidargone-LF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "lidargone-LF"
+     ]
+    },
+    "sw1/BF": {
+     "folder": "fused_s3",
+     "config": "sw1-BF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "sw1-BF"
+     ]
+    },
+    "sw1/BFL": {
+     "folder": "fused_s3",
+     "config": "sw1-BFL",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "sw1-BFL"
+     ]
+    },
+    "sw1/CP": {
+     "folder": "fused_s3",
+     "config": "sw1-CP",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "sw1-CP"
+     ]
+    },
+    "sw1/LF": {
+     "folder": "fused_s3",
+     "config": "sw1-LF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "sw1-LF"
+     ]
+    },
+    "sw1/LFRv": {
+     "folder": "fused_s3",
+     "config": "sw1-LFRv",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "sw1-LFRv"
+     ]
+    },
+    "thin25/BF": {
+     "folder": "fused_s3",
+     "config": "thin25-BF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thin25-BF"
+     ]
+    },
+    "thin25/BFL": {
+     "folder": "fused_s3",
+     "config": "thin25-BFL",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thin25-BFL"
+     ]
+    },
+    "thin25/CP": {
+     "folder": "fused_s3",
+     "config": "thin25-CP",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thin25-CP"
+     ]
+    },
+    "thin25/LF": {
+     "folder": "fused_s3",
+     "config": "thin25-LF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thin25-LF"
+     ]
+    },
+    "thinpilot/BF": {
+     "folder": "fused_s3",
+     "config": "thinpilot-BF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thinpilot-BF"
+     ]
+    },
+    "thinpilot/BFL": {
+     "folder": "fused_s3",
+     "config": "thinpilot-BFL",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thinpilot-BFL"
+     ]
+    },
+    "thinpilot/CP": {
+     "folder": "fused_s3",
+     "config": "thinpilot-CP",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thinpilot-CP"
+     ]
+    },
+    "thinpilot/LF": {
+     "folder": "fused_s3",
+     "config": "thinpilot-LF",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thinpilot-LF"
+     ]
+    },
+    "thinpilot/LFRv": {
+     "folder": "fused_s3",
+     "config": "thinpilot-LFRv",
+     "check": [
+      "eval_s3/summary_{slice}_all.json",
+      "thinpilot-LFRv"
+     ]
+    }
+   },
+   "comparisons": [
+    {
+     "kind": "pair",
+     "a": "clean/LF",
+     "b": "clean/CP",
+     "group": "part1"
+    },
+    {
+     "kind": "pair",
+     "a": "clean/LF",
+     "b": "clean/FCOS",
+     "group": "part1"
+    },
+    {
+     "kind": "pair",
+     "a": "clean/BF",
+     "b": "clean/BFL",
+     "group": "part1"
+    },
+    {
+     "kind": "pair",
+     "a": "clean/BF",
+     "b": "clean/FCOS",
+     "group": "part1"
+    },
+    {
+     "kind": "pair",
+     "a": "clean/BF",
+     "b": "clean/CP",
+     "group": "part1-other-family"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/LF",
+     "b": "clean/CP",
+     "group": "part2"
+    },
+    {
+     "kind": "pair",
+     "a": "lidargone/LF",
+     "b": "clean/FCOS",
+     "group": "part2"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BF",
+     "b": "clean/BFL",
+     "group": "part2"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BFz",
+     "b": "clean/BFL",
+     "group": "part2"
+    },
+    {
+     "kind": "pair",
+     "a": "lidargone/BF",
+     "b": "clean/FCOS",
+     "group": "part2"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BF",
+     "b": "clean/CP",
+     "group": "part2-other-family"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BFz",
+     "b": "clean/CP",
+     "group": "part2-other-family"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/LF",
+     "b": "sw1/CP",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/LF",
+     "b": "clean/FCOS",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/BF",
+     "b": "sw1/BFL",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/BF",
+     "b": "clean/FCOS",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/BF",
+     "b": "sw1/CP",
+     "group": "degraded-other-family"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/LF",
+     "b": "thinpilot/CP",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/LF",
+     "b": "clean/FCOS",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/BF",
+     "b": "thinpilot/BFL",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/BF",
+     "b": "clean/FCOS",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/BF",
+     "b": "thinpilot/CP",
+     "group": "degraded-other-family"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/LF",
+     "b": "thin25/CP",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/LF",
+     "b": "clean/FCOS",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/BF",
+     "b": "thin25/BFL",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/BF",
+     "b": "clean/FCOS",
+     "group": "degraded"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/BF",
+     "b": "thin25/CP",
+     "group": "degraded-other-family"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/LF",
+     "b": "clean/LF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BF",
+     "b": "clean/BF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "lidargone/LF",
+     "b": "clean/LF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "lidargone/BF",
+     "b": "clean/BF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/LF",
+     "b": "clean/LF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/LFRv",
+     "b": "clean/LFRv",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/BF",
+     "b": "clean/BF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/BFL",
+     "b": "clean/BFL",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/CP",
+     "b": "clean/CP",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/LF",
+     "b": "clean/LF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/LFRv",
+     "b": "clean/LFRv",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/BF",
+     "b": "clean/BF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/BFL",
+     "b": "clean/BFL",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/CP",
+     "b": "clean/CP",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/LF",
+     "b": "clean/LF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/BF",
+     "b": "clean/BF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/BFL",
+     "b": "clean/BFL",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/CP",
+     "b": "clean/CP",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BFz",
+     "b": "clean/BF",
+     "group": "cost-of-failure"
+    },
+    {
+     "kind": "pair",
+     "a": "clean/BF",
+     "b": "clean/LF",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "clean/BF",
+     "b": "clean/LFRv",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "clean/LFRv",
+     "b": "clean/LF",
+     "group": "radar-velocity"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BF",
+     "b": "camgone/LF",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "lidargone/BF",
+     "b": "lidargone/LF",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/BF",
+     "b": "sw1/LF",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/BF",
+     "b": "sw1/LFRv",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "sw1/LFRv",
+     "b": "sw1/LF",
+     "group": "radar-velocity"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/BF",
+     "b": "thinpilot/LF",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/BF",
+     "b": "thinpilot/LFRv",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "thinpilot/LFRv",
+     "b": "thinpilot/LF",
+     "group": "radar-velocity"
+    },
+    {
+     "kind": "pair",
+     "a": "thin25/BF",
+     "b": "thin25/LF",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "pair",
+     "a": "camgone/BFz",
+     "b": "camgone/LF",
+     "group": "feature-level-minus-late"
+    },
+    {
+     "kind": "did",
+     "a": "camgone/BF",
+     "b": "clean/BF",
+     "c": "camgone/LF",
+     "d": "clean/LF",
+     "group": "loss-difference"
+    },
+    {
+     "kind": "did",
+     "a": "camgone/BFz",
+     "b": "clean/BF",
+     "c": "camgone/LF",
+     "d": "clean/LF",
+     "group": "loss-difference"
+    },
+    {
+     "kind": "did",
+     "a": "lidargone/BF",
+     "b": "clean/BF",
+     "c": "lidargone/LF",
+     "d": "clean/LF",
+     "group": "loss-difference"
+    },
+    {
+     "kind": "did",
+     "a": "sw1/BF",
+     "b": "clean/BF",
+     "c": "sw1/LF",
+     "d": "clean/LF",
+     "group": "loss-difference"
+    },
+    {
+     "kind": "did",
+     "a": "thinpilot/BF",
+     "b": "clean/BF",
+     "c": "thinpilot/LF",
+     "d": "clean/LF",
+     "group": "loss-difference"
+    },
+    {
+     "kind": "did",
+     "a": "thin25/BF",
+     "b": "clean/BF",
+     "c": "thin25/LF",
+     "d": "clean/LF",
+     "group": "loss-difference"
+    }
+   ]
+  }
+ ]
+}
