@@ -1,4 +1,5 @@
-"""Write the Colab notebooks of the recorded steps: colab/step1_bootstrap.ipynb and colab/step2_cost.ipynb.
+"""Write the Colab notebooks of the recorded steps: colab/step1_bootstrap.ipynb, colab/step2_cost.ipynb,
+colab/confirm_blob07.ipynb and colab/step3_bevfusion.ipynb.
 
 The notebooks are thin: they prepare the runtime, fetch the inputs, call one script of this
 repository at a stated commit, and store the run folder. Edit the cells here and run
@@ -554,7 +555,178 @@ display(pd.read_csv(os.path.join(RUN_DIR, "summary", "primary_hypotheses.csv")))
     ], gpu=True)
 
 
+INSTALL_MM3D = """
+#@title Install MMDetection3D in a Python 3.11 environment (Colab's default Python is too new for these libraries)
+%cd /content
+!pip install -q uv
+![ -x /content/venv/bin/python ] || uv venv --python 3.11 /content/venv -q
+PY = "/content/venv/bin/python"
+!uv pip install --python $PY -q "setuptools<70" wheel "numpy<2" torch==2.1.2 torchvision==0.16.2
+!uv pip install --python $PY -q mmengine==0.10.4 mmdet==3.2.0 nuscenes-devkit openmim scikit-learn
+!uv pip install --python $PY -q mmcv==2.1.0 -f https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html
+![ -d /content/mmdetection3d ] || git clone -q -b v1.4.0 https://github.com/open-mmlab/mmdetection3d.git /content/mmdetection3d
+%cd /content/mmdetection3d
+!uv pip install --python $PY -q -e . --no-build-isolation
+!$PY -c "import torch, mmcv, mmdet, mmdet3d; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'mmcv', mmcv.__version__, 'mmdet3d', mmdet3d.__version__)"
+"""
+
+GET_DATA = """
+#@title Get the data (streaming extract; camera sweep images are not used by any detector here)
+import subprocess
+os.chdir(DATA_ROOT)
+def stream_extract(url, exclude=""):
+    # the link is passed through the environment so that it is not echoed in the output
+    env = dict(os.environ, NUSC_URL=url)
+    subprocess.run(f'wget -qO- "$NUSC_URL" | tar -xzf - {exclude}', shell=True, check=True, env=env)
+if not os.path.isdir(os.path.join(DATA_ROOT, "v1.0-trainval")):
+    stream_extract(LINKS["meta"])
+if not os.path.isdir(os.path.join(DATA_ROOT, "samples", "LIDAR_TOP")):
+    stream_extract(LINKS[f"blob{BLOB:02d}"], "--exclude='sweeps/CAM_*'")
+print(sorted(os.listdir(DATA_ROOT)))
+!df -h /content | tail -1
+"""
+
+BUILD_INFOS = r"""
+#@title Build info files (only scenes whose files are present)
+os.chdir("/content/mmdetection3d")
+os.environ["PYTHONPATH"] = "/content/mmdetection3d"
+os.makedirs("/content/mmdetection3d/data", exist_ok=True)
+if not os.path.exists("/content/mmdetection3d/data/nuscenes"):
+    os.symlink(DATA_ROOT, "/content/mmdetection3d/data/nuscenes")  # update_infos_to_v2 hardcodes ./data/nuscenes
+script = r'''
+import os, sys
+sys.path.insert(0, "/content/mmdetection3d")
+import mmengine
+from tools.dataset_converters import nuscenes_converter as nc
+from tools.dataset_converters.update_infos_to_v2 import update_pkl_infos
+root, version, prefix = sys.argv[1], sys.argv[2], "nuscenes"
+AVAIL = set()
+def get_available_scenes(nusc):
+    avail = []
+    for scene in nusc.scene:
+        sample = nusc.get("sample", scene["first_sample_token"])
+        sd = nusc.get("sample_data", sample["data"]["LIDAR_TOP"])
+        if os.path.exists(os.path.join(nusc.dataroot, sd["filename"])):
+            avail.append(scene); AVAIL.add(scene["token"])
+    print("scenes with files on disk:", len(avail))
+    return avail
+nc.get_available_scenes = get_available_scenes
+_orig_track = mmengine.track_iter_progress
+def track_filtered(items, *a, **k):
+    items = [s for s in items if not (isinstance(s, dict) and "scene_token" in s) or s["scene_token"] in AVAIL]
+    return _orig_track(items, *a, **k)
+mmengine.track_iter_progress = track_filtered
+nc.create_nuscenes_infos(root, prefix, version=version, max_sweeps=10)
+for split in ("train", "val"):
+    pkl = os.path.join(root, f"{prefix}_infos_{split}.pkl")
+    if len(mmengine.load(pkl)["infos"]) == 0:
+        print("no", split, "keyframes in this blob: nothing to convert")
+        continue
+    update_pkl_infos("nuscenes", out_dir=root, pkl_path=pkl)
+print("done")
+'''
+open("/content/make_infos.py", "w").write(script)
+if not os.path.exists(os.path.join(DATA_ROOT, "nuscenes_infos_val.pkl")):
+    !$PY /content/make_infos.py $DATA_ROOT $VERSION
+!ls -la $DATA_ROOT/*.pkl
+"""
+
+
+def step3():
+    save("step3_bevfusion.ipynb", [
+        md("""
+# Step 3: a feature-level camera + LiDAR detector under the same sensor failures as the late fusion
+
+Part of the StormShield-AI project. BEVFusion (camera + LiDAR, public pretrained checkpoint,
+nothing trained) runs on the validation keyframes of one nuScenes blob with all sensors and
+under five sensor failures: cameras removed, LiDAR removed, LiDAR on a single sweep, and
+LiDAR thinned in two ways. The late fusion of the earlier measurements (CenterPoint boxes
+merged with FCOS3D boxes) is read from its existing result files and scored beside it:
+official devkit, scene bootstrap, and a two-part test of each fusion against the single
+sensors. `docs/STEP3_PLAN.md` states the definitions and the verdict rules. These keyframes
+have been evaluated before, so every result is an estimate, not a confirmation.
+
+**Runtime:** GPU (T4). Standard memory is enough.
+
+**Smoke test first.** Set `FRAMES = 120`, `B = 50`, `TIME_FRAMES = 30`, `SLUG = "bevfusion-smoke"`:
+every pass and every scoring stage runs on a few keyframes (about 25 min after the data is in
+place). Then `FRAMES = 0`, `B = 2000`, `TIME_FRAMES = 300`, `SLUG = "bevfusion-failures"` for the run.
+
+Order: install (10 min), data (10 to 20 min), infos (12 min), checkpoints, the run.
+""" + INPUT_NOTE),
+        code("#@title Settings" + SETTINGS + """BLOB = 1  #@param {type:"integer"}
+FRAMES = 0  #@param {type:"integer"}
+B = 2000  #@param {type:"integer"}
+SEED = 20261206  #@param {type:"integer"}
+INFER_SEED = 0  #@param {type:"integer"}
+TIME_FRAMES = 300  #@param {type:"integer"}
+SLUG = "bevfusion-failures"  #@param {type:"string"}
+DATA_ROOT = "/content/data/nuscenes"
+VERSION = "v1.0-trainval"
+import os; os.makedirs(DATA_ROOT, exist_ok=True)
+# FRAMES: 0 = every validation keyframe of the blob; a number = the first keyframes only (smoke test).
+# B and SEED: resamples of scenes and the seed rule, as in Step 1. INFER_SEED: seed of the detector passes.
+"""),
+        code(INSTALL_MM3D + CLONE + """!nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+"""),
+        code(DRIVE_CELL),
+        code(STORAGE),
+        code(GET_DATA),
+        code(BUILD_INFOS),
+        code(r"""
+#@title Download checkpoints (addresses read from the MMDetection3D repository itself)
+import glob, re, yaml
+os.chdir("/content/mmdetection3d")
+readme = open("projects/BEVFusion/README.md").read()
+urls = sorted(set(re.findall(r"https://download\.openmmlab\.com/[^)\s]+\.pth", readme)))
+BF_URL = [u for u in urls if "/bevfusion_lidar-cam_" in u][0]
+BFL_URL = [u for u in urls if "/bevfusion_lidar_voxel" in u][0]
+CP_CFG = "centerpoint_pillar02_second_secfpn_head-circlenms_8xb4-cyclic-20e_nus-3d"
+meta = yaml.safe_load(open("configs/centerpoint/metafile.yml"))
+CP_URL = [m["Weights"] for m in meta["Models"] if m["Config"].endswith(CP_CFG + ".py")][0]
+os.makedirs("checkpoints", exist_ok=True)
+ADDR = {}
+for url in (BF_URL, BFL_URL, CP_URL):
+    print(url)
+    subprocess.run(["wget", "-q", "-nc", "-P", "checkpoints", url], check=True)
+    ADDR[os.path.basename(url)] = url
+BF_CKPT, BFL_CKPT, CP_CKPT = (os.path.abspath(os.path.join("checkpoints", os.path.basename(u))) for u in (BF_URL, BFL_URL, CP_URL))
+json.dump(ADDR, open("/content/ckpt_addresses.json", "w"))
+!ls -la checkpoints
+"""),
+        code("""
+#@title Run: build the operations, every detector pass, devkit, bootstrap, two-part test, timing
+# With LOCAL_LINK on, new files of the run folder also leave for the local computer every ten minutes.
+os.environ["PYTHONPATH"] = "/content/mmdetection3d:/content/StormShield-AI/scripts"
+os.chdir("/content/mmdetection3d")
+addr = open("/content/ckpt_addresses.json").read()
+cmd = [PY, "/content/StormShield-AI/scripts/step3_run.py", "--run-root", RUNS, "--dataroot", DATA_ROOT, "--inputs", INPUTS,
+       "--work", "/content/work_step3", "--ckpt-bf", BF_CKPT, "--ckpt-bfl", BFL_CKPT, "--ckpt-cp", CP_CKPT,
+       "--checkpoint-addresses", addr, "--blob", str(BLOB), "--frames", str(FRAMES), "--B", str(B), "--seed", str(SEED),
+       "--infer-seed", str(INFER_SEED), "--time-frames", str(TIME_FRAMES), "--slug", SLUG,
+       "--workers", str(os.cpu_count())] + (["--run-id", RUN_ID] if RUN_ID else [])
+assert link.run_and_bundle(cmd, RUNS, OUTBOX) == 0, "the run failed; see the log above"
+"""),
+        code("""
+#@title The tables
+import pandas as pd
+from IPython.display import display
+RUN_DIR = os.path.join(RUNS, RUN_ID) if RUN_ID else max(glob.glob(os.path.join(RUNS, "*-step3-*")), key=os.path.getmtime)
+RID = os.path.basename(RUN_DIR)
+man = json.load(open(os.path.join(RUN_DIR, "manifest.json")))
+print(RID, man["status"], man.get("check_against_devkit"), man.get("assembly"))
+display(pd.DataFrame(man.get("devkit_full_range", {})).T)
+for name in ("condition_audit.csv", "detector_passes.csv", "two_part_test.csv", "latency_bevfusion.csv"):
+    path = os.path.join(RUN_DIR, "summary", name)
+    if os.path.exists(path):
+        display(pd.read_csv(path).round(4))
+"""),
+        code(ARCHIVE),
+    ], gpu=True)
+
+
 if __name__ == "__main__":
     step1()
     step2()
     confirm()
+    step3()

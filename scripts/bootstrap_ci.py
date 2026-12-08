@@ -594,9 +594,36 @@ def build_confirmation_plan(scene_info, name, folder):
     return pops, primary
 
 
+def build_file_plan(path, matches):
+    """A plan read from a JSON file, for a study whose systems are not the ten radar configurations:
+      {"populations": [{"name": ..., "slices": [[0, 0], [30, 0]],
+                        "systems": {"<name>": {"folder": ..., "config": ..., "check": ["<summary path with {slice}>", "<key>"]}},
+                        "comparisons": [{"kind": "pair", "a": ..., "b": ..., "group": ...}, ...]}]}
+    The scenes of a population are the scenes of its first system's match table. No hypothesis is
+    primary: every comparison is exploratory."""
+    plan = json.load(open(path))
+    pops = []
+    for p in plan["populations"]:
+        first = next(iter(p["systems"].values()))
+        sl0 = tuple(p["slices"][0])
+        z = np.load(os.path.join(matches, f"{first['folder']}__{first['config']}__{slice_tag(*sl0)}.npz"))
+        scenes = sorted({str(s) for s in z["scene"]})
+        for sl in p["slices"]:
+            pops.append(dict(name=p["name"], slice=tuple(sl), scenes=scenes,
+                             systems={n: [(s["folder"], s["config"], None)] for n, s in p["systems"].items()},
+                             comparisons=p["comparisons"],
+                             checks={n: s["check"] for n, s in p["systems"].items() if s.get("check")}))
+    return pops
+
+
 # pilot devkit summaries to check the point estimates against: population -> (eval folder, slice keyword)
 def pilot_summary_paths(pop, system):
     name, (mn, mx) = pop["name"], pop["slice"]
+    if "checks" in pop:      # a plan read from a file names the summary and the key itself
+        if system not in pop["checks"]:
+            return [], system
+        rel, key = pop["checks"][system]
+        return [rel.format(slice=slice_tag(mn, mx))], key
     la = system.endswith("L+C+Ra")
     tag = slice_tag(mn, mx)
     if name.startswith("blob") and name[4:6].isdigit() and "degradation" not in name:
@@ -637,7 +664,9 @@ def cmd_boot(args):
         for s, d, b in zip(z["scene"], z["desc"], z["blob"]):
             scene_info[str(s)] = (str(d), int(b))
     primary = PRIMARY
-    if args.confirm_folder:
+    if args.plan:
+        pops, primary = build_file_plan(args.plan, args.matches), []
+    elif args.confirm_folder:
         pops, primary = build_confirmation_plan(scene_info, args.confirm_name, args.confirm_folder)
     else:
         pops = build_plan(scene_info)
@@ -745,6 +774,8 @@ def cmd_boot(args):
                                      p=p_two_sided(d_hat, d_rep),
                                      share_below_zero=float(np.mean(d_rep[~np.isnan(d_rep)] < 0)) if np.any(~np.isnan(d_rep)) else np.nan,
                                      few_scenes=few, primary=""))
+                if args.plan:
+                    cmp_rows[-1]["group"] = cmp.get("group", "")
         print(f"[{pi + 1}/{len(pops)}] {pid}: {len(scenes)} scenes, {int(ref.frames.sum())} frames, "
               f"{len(names)} systems, B={reps.shape[0]}, closed form vs repeated {chk_worst:.1e}, {time.time() - t0:.0f} s", flush=True)
 
@@ -812,6 +843,8 @@ def main():
     b.add_argument("--confirm-folder", default=None,
                    help="confirmation mode: the one result folder that forms the confirmation set (H1 is the only primary)")
     b.add_argument("--confirm-name", default="blob07", help="name of the confirmation population")
+    b.add_argument("--plan", default=None,
+                   help="JSON file with the populations, systems and comparisons (see build_file_plan); replaces the built-in plan")
     b.add_argument("--check-draws", type=int, default=2,
                    help="resamples per population on which the closed-form metrics are compared with the devkit's steps")
     args = ap.parse_args()

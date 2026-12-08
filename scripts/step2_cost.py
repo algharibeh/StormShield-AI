@@ -88,8 +88,9 @@ def keyframes_of(data, per_keyframe):
 
 
 def cameras_of(data):
-    return [os.path.basename(s.metainfo.get("img_path", "")).split("__")[1] if "__" in s.metainfo.get("img_path", "") else ""
-            for s in data["data_samples"]]
+    # a multi-view sample carries a list of six paths, not one path: it has no single camera name
+    paths = [s.metainfo.get("img_path", "") for s in data["data_samples"]]
+    return [os.path.basename(p).split("__")[1] if isinstance(p, str) and "__" in p else "" for p in paths]
 
 
 def time_pipeline(dataset, keyframes, per_keyframe):
