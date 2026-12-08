@@ -226,6 +226,20 @@ def ensure_ops(run, mmdet3d, env):
         chk = subprocess.run(test, cwd=mmdet3d, env=env, capture_output=True, text=True)
         if chk.returncode != 0:
             raise RuntimeError("BEVFusion's operations do not import after the build: " + chk.stderr.strip()[-600:])
+    # The public BEVFusion checkpoints store their sparse-convolution weights in the layout of spconv 2
+    # (out, D, H, W, in). Without that library MMDetection3D falls back to MMCV's sparse convolution, whose
+    # layout is (D, H, W, in, out): square kernels then load without complaint in the wrong orientation and
+    # the LiDAR branch returns noise.
+    probe = ("import spconv, cumm; from mmdet3d.models.layers.spconv import IS_SPCONV2_AVAILABLE as ok; "
+             "print('SPCONV', spconv.__version__, cumm.__version__, ok)")
+    sp = subprocess.run([sys.executable, "-c", probe], cwd=mmdet3d, env=env, capture_output=True, text=True)
+    line = [l for l in sp.stdout.splitlines() if l.startswith("SPCONV ")]
+    if sp.returncode != 0 or not line or not line[0].endswith("True"):
+        raise RuntimeError("spconv 2 is not installed or not registered; the BEVFusion checkpoints need it "
+                           "(pip install spconv-cu120): " + (sp.stderr.strip()[-300:] or sp.stdout.strip()[-300:]))
+    _, sp_version, cumm_version, _ = line[0].split()
+    run.set("sparse_convolution", dict(library="spconv", version=sp_version, cumm=cumm_version, registered_in_mmdet3d=True))
+    run.log(f"sparse convolution: spconv {sp_version} (cumm {cumm_version}), registered in MMDetection3D")
     libs = sorted(glob.glob(os.path.join(mmdet3d, "projects", "BEVFusion", "bevfusion", "ops", "*", "*.so")))
     run.set("bevfusion_operations", dict(built_in_this_run=built, command="python projects/BEVFusion/setup.py develop", toolkit=toolkit,
                                          libraries=[dict(name=os.path.basename(p), bytes=os.path.getsize(p), sha256=sha256(p)) for p in libs]))
@@ -432,7 +446,8 @@ def main():
                                     "--out", out, "--work-dir", os.path.join(work, "mm", f"{model}_{cond}"),
                                     "--frames", str(args.frames), "--seed", str(args.infer_seed), "--workers", str(min(args.workers, 4))],
                        cwd=mm, env=env,
-                       keep=lambda l: l.startswith("STEP3_INFER") or "Error" in l or "error" in l or "unexpected key" in l or "missing keys" in l)
+                       keep=lambda l: l.startswith("STEP3_INFER") or any(w in l for w in ("Error", "error", "unexpected key", "missing keys",
+                                                                                         "size mismatch", "do not match exactly")))
                 shutil.copyfile(os.path.splitext(out)[0] + ".info.json", info_path)
                 with open(out, "rb") as fi, gzip.open(gz + ".part", "wb", compresslevel=6) as fo:
                     shutil.copyfileobj(fi, fo, 1 << 22)
@@ -505,6 +520,15 @@ def main():
                 stream(run, [sys.executable, os.path.join(HERE, "evaluate.py"), "--dataroot", args.dataroot, "--results", folder,
                              "--out", os.path.join(devkit, "eval_s3"), "--min-range", str(mn), "--gt-scenes-from-results"],
                        keep=lambda l: not l.startswith(("Accumulating", "Calculating", "Saving", "Rendering")))
+        # a broken build or a checkpoint that did not load shows here, before any interval is computed:
+        # BEVFusion's LiDAR-only model is published well above the pillar CenterPoint on the full split
+        quick = json.load(open(os.path.join(devkit, "eval_s3", "summary_min0_max0_all.json")))
+        if "clean/BFL" in files and "clean/CP" in files:
+            bfl, cp = quick["clean-BFL"]["mAP"], quick["clean-CP"]["mAP"]
+            run.set("checkpoint_check", dict(BEVFusion_L_mAP=round(bfl, 4), CenterPoint_mAP=round(cp, 4), rule="BEVFusion-L mAP at least 0.8 x CenterPoint mAP"))
+            if bfl < 0.8 * cp:
+                raise RuntimeError(f"BEVFusion-L scores mAP {bfl:.3f} against CenterPoint's {cp:.3f} on the same keyframes: "
+                                   "its detections are not valid (build or checkpoint loading)")
         plan = dict(populations=[dict(
             name=f"blob{args.blob:02d}", slices=[list(s) for s in bootstrap_ci.DEFAULT_SLICES],
             systems={k: dict(folder=FOLDER, config=os.path.splitext(v["file"])[0],

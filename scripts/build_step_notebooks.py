@@ -564,10 +564,11 @@ PY = "/content/venv/bin/python"
 !uv pip install --python $PY -q "setuptools<70" wheel "numpy<2" torch==2.1.2 torchvision==0.16.2
 !uv pip install --python $PY -q mmengine==0.10.4 mmdet==3.2.0 nuscenes-devkit openmim scikit-learn
 !uv pip install --python $PY -q mmcv==2.1.0 -f https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html
+!uv pip install --python $PY -q spconv-cu120   # the BEVFusion checkpoints store sparse-convolution weights in the spconv 2 layout
 ![ -d /content/mmdetection3d ] || git clone -q -b v1.4.0 https://github.com/open-mmlab/mmdetection3d.git /content/mmdetection3d
 %cd /content/mmdetection3d
 !uv pip install --python $PY -q -e . --no-build-isolation
-!$PY -c "import torch, mmcv, mmdet, mmdet3d; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'mmcv', mmcv.__version__, 'mmdet3d', mmdet3d.__version__)"
+!$PY -c "import torch, mmcv, mmdet, mmdet3d, spconv; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'mmcv', mmcv.__version__, 'mmdet3d', mmdet3d.__version__, 'spconv', spconv.__version__)"
 """
 
 GET_DATA = """
@@ -652,7 +653,8 @@ have been evaluated before, so every result is an estimate, not a confirmation.
 every pass and every scoring stage runs on a few keyframes (about 25 min after the data is in
 place). Then `FRAMES = 0`, `B = 2000`, `TIME_FRAMES = 300`, `SLUG = "bevfusion-failures"` for the run.
 
-Order: install (10 min), data (10 to 20 min), infos (12 min), checkpoints, the run.
+Order: install (10 min), data (10 to 20 min), infos (12 min), checkpoints, the run. The run builds
+BEVFusion's two compiled operations first (about 5 min), with a CUDA compiler of the version PyTorch was built for.
 """ + INPUT_NOTE),
         code("#@title Settings" + SETTINGS + """BLOB = 1  #@param {type:"integer"}
 FRAMES = 0  #@param {type:"integer"}
