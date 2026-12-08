@@ -117,9 +117,14 @@ number of points per keyframe.
 ## Scoring
 
 The official nuScenes devkit configuration (`detection_cvpr_2019`), on the 914
-keyframes, over the full range and for objects at least 30 m away. Class means
-are taken over the classes with at least 20 ground-truth boxes. The metrics are
-mAP, NDS and mAVE; the two-part test is read on mAP and on NDS.
+keyframes, over the full range and for objects at least 30 m away.
+
+Over the full range all ten classes have ground truth on these keyframes, and
+the two-part test is read on the devkit's mAP and NDS. Beyond 30 m three
+classes have fewer than 20 ground-truth boxes (trailer, traffic cone, barrier);
+there the test is read on mAP averaged over the seven classes present, and NDS
+is not used for a verdict because the devkit counts an absent class as zero.
+The full range is the primary reading. mAVE is reported beside both.
 
 Intervals come from a paired bootstrap over scenes (2,000 resamples, percentile
 95 % interval, two-sided p-value from the centred distribution), with the code

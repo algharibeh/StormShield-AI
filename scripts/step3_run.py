@@ -222,7 +222,10 @@ def two_part_table(run_dir, constructed_equal):
     interval of (fusion with a sensor gone minus the remaining sensor alone) lies below zero."""
     rows = []
     for r in csv.DictReader(open(os.path.join(run_dir, "summary", "comparisons.csv"), newline="")):
-        if not r["group"].startswith(("part1", "part2")) or r["metric"] not in ("mAP", "NDS") or r["kind"] != "pair":
+        # full range: the devkit's mAP and NDS (all ten classes are present on this blob); beyond 30 m some
+        # classes have no ground truth, so only the mAP over the classes present is read there
+        wanted = ("mAP", "NDS") if r["range"] == "min0_max0" else ("mAP_present",)
+        if not r["group"].startswith(("part1", "part2")) or r["metric"] not in wanted or r["kind"] != "pair":
             continue
         a, b = r["comparison"].split(" minus ")
         lo, hi = float(r["ci_low"]), float(r["ci_high"])
