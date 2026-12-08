@@ -1,0 +1,101 @@
+[2026-12-08 03:07:07Z] run 20261208-step3-bevfusion-smoke-4b39 started; scripts at 6aa09a829782bee93cc5f0ad3a20b15f422cfc2f
+[2026-12-08 03:07:08Z] GPU: Tesla T4, 15360 MiB; mode: 120 keyframes, B = 50
+[2026-12-08 03:07:13Z] nvcc: Build cuda_13.0.r13.0/compiler.36424714_0
+[2026-12-08 03:07:13Z] gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+[2026-12-08 03:07:13Z] $ /content/venv/bin/python projects/BEVFusion/setup.py develop
+[2026-12-08 03:07:15Z]       raise RuntimeError(CUDA_MISMATCH_MESSAGE.format(cuda_str_version, torch.version.cuda))
+[2026-12-08 03:07:15Z]   RuntimeError:
+[2026-12-08 03:07:16Z]   | writing manifest file 'bev_pool.egg-info/SOURCES.txt'
+[2026-12-08 03:07:16Z]   | running build_ext
+[2026-12-08 03:07:16Z]   | Traceback (most recent call last):
+[2026-12-08 03:07:16Z]   |   File "/content/mmdetection3d/projects/BEVFusion/setup.py", line 46, in <module>
+[2026-12-08 03:07:16Z]   |     setup(
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/__init__.py", line 104, in setup
+[2026-12-08 03:07:16Z]   |     return distutils.core.setup(**attrs)
+[2026-12-08 03:07:16Z]   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 184, in setup
+[2026-12-08 03:07:16Z]   |     return run_commands(dist)
+[2026-12-08 03:07:16Z]   |            ^^^^^^^^^^^^^^^^^^
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 200, in run_commands
+[2026-12-08 03:07:16Z]   |     dist.run_commands()
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 969, in run_commands
+[2026-12-08 03:07:16Z]   |     self.run_command(cmd)
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/dist.py", line 967, in run_command
+[2026-12-08 03:07:16Z]   |     super().run_command(command)
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 988, in run_command
+[2026-12-08 03:07:16Z]   |     cmd_obj.run()
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/command/develop.py", line 34, in run
+[2026-12-08 03:07:16Z]   |     self.install_for_development()
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/command/develop.py", line 111, in install_for_development
+[2026-12-08 03:07:16Z]   |     self.run_command('build_ext')
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 316, in run_command
+[2026-12-08 03:07:16Z]   |     self.distribution.run_command(command)
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/dist.py", line 967, in run_command
+[2026-12-08 03:07:16Z]   |     super().run_command(command)
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 988, in run_command
+[2026-12-08 03:07:16Z]   |     cmd_obj.run()
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 91, in run
+[2026-12-08 03:07:16Z]   |     _build_ext.run(self)
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 359, in run
+[2026-12-08 03:07:16Z]   |     self.build_extensions()
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 525, in build_extensions
+[2026-12-08 03:07:16Z]   |     _check_cuda_version(compiler_name, compiler_version)
+[2026-12-08 03:07:16Z]   |   File "/content/venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 413, in _check_cuda_version
+[2026-12-08 03:07:16Z]   |     raise RuntimeError(CUDA_MISMATCH_MESSAGE.format(cuda_str_version, torch.version.cuda))
+[2026-12-08 03:07:16Z]   | RuntimeError:
+[2026-12-08 03:07:16Z]   | The detected CUDA version (13.0) mismatches the version that was used to compile
+[2026-12-08 03:07:16Z]   | PyTorch (12.1). Please make sure to use the same CUDA versions.
+[2026-12-08 03:07:16Z] 'setup.py develop' failed (command failed with exit code 1: /content/venv/bin/python projects/BEVFusion/setup.py develop); building the extensions in place instead
+[2026-12-08 03:07:16Z] $ /content/venv/bin/python projects/BEVFusion/setup.py build_ext --inplace
+[2026-12-08 03:07:19Z]       raise RuntimeError(CUDA_MISMATCH_MESSAGE.format(cuda_str_version, torch.version.cuda))
+[2026-12-08 03:07:19Z]   RuntimeError:
+[2026-12-08 03:07:19Z]   | running build_ext
+[2026-12-08 03:07:19Z]   | /content/venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py:502: UserWarning: Attempted to use ninja as the BuildExtension backend but we could not find ninja.. Falling back to using the slow distutils backend.
+[2026-12-08 03:07:19Z]   |   warnings.warn(msg.format('we could not find ninja.'))
+[2026-12-08 03:07:19Z]   | Traceback (most recent call last):
+[2026-12-08 03:07:19Z]   |   File "/content/mmdetection3d/projects/BEVFusion/setup.py", line 46, in <module>
+[2026-12-08 03:07:19Z]   |     setup(
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/__init__.py", line 104, in setup
+[2026-12-08 03:07:19Z]   |     return distutils.core.setup(**attrs)
+[2026-12-08 03:07:19Z]   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 184, in setup
+[2026-12-08 03:07:19Z]   |     return run_commands(dist)
+[2026-12-08 03:07:19Z]   |            ^^^^^^^^^^^^^^^^^^
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 200, in run_commands
+[2026-12-08 03:07:19Z]   |     dist.run_commands()
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 969, in run_commands
+[2026-12-08 03:07:19Z]   |     self.run_command(cmd)
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/dist.py", line 967, in run_command
+[2026-12-08 03:07:19Z]   |     super().run_command(command)
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 988, in run_command
+[2026-12-08 03:07:19Z]   |     cmd_obj.run()
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 91, in run
+[2026-12-08 03:07:19Z]   |     _build_ext.run(self)
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 359, in run
+[2026-12-08 03:07:19Z]   |     self.build_extensions()
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 525, in build_extensions
+[2026-12-08 03:07:19Z]   |     _check_cuda_version(compiler_name, compiler_version)
+[2026-12-08 03:07:19Z]   |   File "/content/venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 413, in _check_cuda_version
+[2026-12-08 03:07:19Z]   |     raise RuntimeError(CUDA_MISMATCH_MESSAGE.format(cuda_str_version, torch.version.cuda))
+[2026-12-08 03:07:19Z]   | RuntimeError:
+[2026-12-08 03:07:19Z]   | The detected CUDA version (13.0) mismatches the version that was used to compile
+[2026-12-08 03:07:19Z]   | PyTorch (12.1). Please make sure to use the same CUDA versions.
+[2026-12-08 03:07:19Z] FAILED: Traceback (most recent call last):
+  File "/content/StormShield-AI/scripts/step3_run.py", line 158, in ensure_ops
+    stream(run, [sys.executable, "projects/BEVFusion/setup.py", "develop"], cwd=mmdet3d, env=env, keep=quiet)
+  File "/content/StormShield-AI/scripts/step3_run.py", line 109, in stream
+    raise RuntimeError(f"command failed with exit code {proc.returncode}: {' '.join(args)}")
+RuntimeError: command failed with exit code 1: /content/venv/bin/python projects/BEVFusion/setup.py develop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/content/StormShield-AI/scripts/step3_run.py", line 311, in main
+    ensure_ops(run, mm, env)
+  File "/content/StormShield-AI/scripts/step3_run.py", line 161, in ensure_ops
+    stream(run, [sys.executable, "projects/BEVFusion/setup.py", "build_ext", "--inplace"], cwd=mmdet3d, env=env, keep=quiet)
+  File "/content/StormShield-AI/scripts/step3_run.py", line 109, in stream
+    raise RuntimeError(f"command failed with exit code {proc.returncode}: {' '.join(args)}")
+RuntimeError: command failed with exit code 1: /content/venv/bin/python projects/BEVFusion/setup.py build_ext --inplace
+
+[2026-12-08 03:07:19Z] run 20261208-step3-bevfusion-smoke-4b39 failed after 0.2 min; 1 output files

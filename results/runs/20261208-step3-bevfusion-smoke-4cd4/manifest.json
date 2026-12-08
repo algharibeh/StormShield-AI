@@ -1,0 +1,1163 @@
+{
+  "run_id": "20261208-step3-bevfusion-smoke-4cd4",
+  "started_utc": "2026-12-08T03:53:11",
+  "step": 3,
+  "gap": "Gap 1; D5b",
+  "description": "BEVFusion (camera + LiDAR, public checkpoint, inference only) on the validation keyframes of one blob with all sensors and under five sensor failures, scored beside the late fusion with the devkit and a scene bootstrap; two-part test of fusion against single sensors. Estimation on frames evaluated before.",
+  "notebook": "colab/step3_bevfusion.ipynb",
+  "scripts": {
+    "commit": "583d6cff10bb2fc4962c1798900109776e77fa82",
+    "dirty": false,
+    "remote": "https://github.com/algharibeh/StormShield-AI.git"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "ram_gb": 13.3,
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "libraries": {
+      "absl-py": "2.5.1",
+      "addict": "2.4.0",
+      "annotated-types": "0.8.0",
+      "asttokens": "3.0.2",
+      "attrs": "26.1.0",
+      "bev_pool": "0.0.0",
+      "black": "26.12.0",
+      "blinker": "1.9.0",
+      "cachetools": "8.0.5",
+      "ccimport": "0.4.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "comm": "0.2.3",
+      "ConfigArgParse": "1.10.2",
+      "contourpy": "1.3.3",
+      "cumm-cu120": "0.4.11",
+      "cycler": "0.12.1",
+      "dash": "4.5.2",
+      "descartes": "1.1.0",
+      "executing": "2.3.0",
+      "fastjsonschema": "2.22.3",
+      "filelock": "4.3.3",
+      "fire": "0.7.1",
+      "flake8": "7.5.0",
+      "Flask": "3.1.3",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "grpcio": "1.86.0",
+      "idna": "3.21",
+      "ImageIO": "2.38.2",
+      "importlib_metadata": "10.2.0",
+      "iniconfig": "2.3.1",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "ipywidgets": "8.1.9",
+      "itsdangerous": "2.2.0",
+      "janus": "2.1.1",
+      "jedi": "0.20.1",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyter_core": "5.9.1",
+      "jupyterlab_widgets": "3.0.17",
+      "kiwisolver": "1.5.1",
+      "lark": "1.3.1",
+      "lazy-importer": "0.1.0",
+      "lazy-loader": "0.6",
+      "llvmlite": "0.50.0",
+      "lyft-dataset-sdk": "0.0.8",
+      "Markdown": "3.11.4",
+      "markdown-it-py": "4.3.0",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "matplotlib-inline": "0.2.2",
+      "mccabe": "0.7.0",
+      "mdurl": "0.1.2",
+      "mmcv": "2.1.0",
+      "mmdet": "3.2.0",
+      "mmdet3d": "1.4.0",
+      "mmengine": "0.10.4",
+      "model-index": "0.1.11",
+      "mpmath": "1.3.0",
+      "mypy_extensions": "1.2.0",
+      "narwhals": "2.30.0",
+      "nbformat": "5.11.1",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.6.1",
+      "ninja": "1.13.2",
+      "numba": "0.68.1",
+      "numpy": "1.26.4",
+      "nuscenes-devkit": "1.2.0",
+      "nvidia-cublas-cu12": "12.1.3.1",
+      "nvidia-cuda-cupti-cu12": "12.1.105",
+      "nvidia-cuda-nvrtc-cu12": "12.1.105",
+      "nvidia-cuda-runtime-cu12": "12.1.105",
+      "nvidia-cudnn-cu12": "8.9.2.26",
+      "nvidia-cufft-cu12": "11.0.2.54",
+      "nvidia-curand-cu12": "10.3.2.106",
+      "nvidia-cusolver-cu12": "11.4.5.107",
+      "nvidia-cusparse-cu12": "12.1.0.106",
+      "nvidia-nccl-cu12": "2.18.1",
+      "nvidia-nvjitlink-cu12": "12.9.86",
+      "nvidia-nvtx-cu12": "12.1.105",
+      "open3d": "0.20.0",
+      "opencv-python": "4.11.0.86",
+      "opencv-python-headless": "4.11.0.86",
+      "opendatalab": "0.0.10",
+      "openmim": "0.3.9",
+      "openxlab": "0.0.11",
+      "ordered-set": "4.1.0",
+      "packaging": "26.4",
+      "pandas": "3.0.6",
+      "parameterized": "0.9.0",
+      "parso": "0.8.7",
+      "pathspec": "1.1.1",
+      "pccm": "0.4.16",
+      "pexpect": "4.9.0",
+      "pillow": "13.0.0",
+      "pip": "26.3",
+      "platformdirs": "4.14.9",
+      "plotly": "7.2.0",
+      "pluggy": "1.7.0",
+      "plyfile": "1.1.3",
+      "portalocker": "4.4.2",
+      "prompt_toolkit": "3.0.53",
+      "protobuf": "7.36.2",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pybind11": "3.1.0",
+      "pycocotools": "2.0.11",
+      "pycodestyle": "2.15.0",
+      "pycryptodome": "4.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyflakes": "4.1.0",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pyquaternion": "0.9.9",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pytokens": "0.4.1",
+      "PyYAML": "6.0.4",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.9.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "setuptools": "69.5.1",
+      "shapely": "2.0.7",
+      "six": "1.17.0",
+      "spconv-cu120": "2.3.6",
+      "stack-data": "0.6.3",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tensorboard": "2.22.0",
+      "tensorboard-data-server": "0.7.2",
+      "termcolor": "3.4.0",
+      "terminaltables": "3.1.10",
+      "threadpoolctl": "3.8.0",
+      "tifffile": "2026.3.3",
+      "torch": "2.1.2",
+      "torchvision": "0.16.2",
+      "tqdm": "4.70.1",
+      "traitlets": "5.16.1",
+      "trimesh": "5.2.2",
+      "triton": "2.1.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "wcwidth": "0.9.6",
+      "Werkzeug": "3.1.9",
+      "wheel": "0.48.0",
+      "widgetsnbextension": "4.0.16",
+      "yapf": "0.43.0",
+      "zipp": "4.1.2"
+    }
+  },
+  "settings": {
+    "frames": 120,
+    "split": "val",
+    "eval_config": "detection_cvpr_2019",
+    "conditions": {
+      "cam_black": "cameras removed: every pixel of the six images set to 0 before normalisation",
+      "cam_featzero": "cameras removed, branch-output variant: the camera bird's-eye-view map set to zero before the fusion layer",
+      "clean": "all sensors; the public test pipeline unchanged",
+      "lidar_none": "LiDAR removed: the point cloud holds no point",
+      "sw1": "LiDAR on a single sweep: sweeps_num 9 -> 1 in LoadPointsFromMultiSweeps (keyframe plus one earlier sweep)",
+      "thin25": "LiDAR thinned to 25 %: exactly a quarter of the aggregated points kept, uniformly at random",
+      "thin_pilot": "LiDAR thinned as in the earlier degradation measurement: PointSample(num_points=0.25), which keeps a random fraction between 25 % and 100 % of the points of each keyframe"
+    },
+    "systems": {
+      "BF": "BEVFusion, camera + LiDAR (feature-level fusion, public checkpoint)",
+      "BFz": "BEVFusion, camera + LiDAR, with the camera bird's-eye-view map set to zero",
+      "BFL": "BEVFusion's LiDAR-only model (public checkpoint)",
+      "CP": "CenterPoint, LiDAR only (the late fusion's LiDAR detector)",
+      "FCOS": "FCOS3D, cameras only (the late fusion's camera detector)",
+      "LF": "late fusion: CenterPoint boxes merged with FCOS3D boxes (LiDAR-primary merge)",
+      "LFRv": "late fusion with radar velocity blended into the boxes"
+    },
+    "groups": {
+      "clean": "all sensors working",
+      "camgone": "cameras removed",
+      "lidargone": "LiDAR removed",
+      "sw1": "LiDAR on a single sweep",
+      "thinpilot": "LiDAR thinned as in the earlier measurement (a random 25 to 100 % of the points per keyframe)",
+      "thin25": "LiDAR thinned to exactly 25 % of the points"
+    },
+    "passes": [
+      "BF:clean",
+      "BFL:clean",
+      "BF:cam_black",
+      "BF:cam_featzero",
+      "BF:lidar_none",
+      "BF:sw1",
+      "BFL:sw1",
+      "BF:thin_pilot",
+      "BFL:thin_pilot",
+      "BF:thin25",
+      "BFL:thin25",
+      "CP:thin25"
+    ],
+    "late_fusion_files": {
+      "clean/LF": "fused_blob01.tar.xz:fused/L+C.json",
+      "clean/LFRv": "fused_blob01.tar.xz:fused/L+C+Rv.json",
+      "clean/CP": "fused_blob01.tar.xz:fused/L.json",
+      "clean/FCOS": "fused_blob01.tar.xz:fused/C.json",
+      "sw1/LF": "fused_sw1.tar.xz:fused_sw1/L+C.json",
+      "sw1/LFRv": "fused_sw1.tar.xz:fused_sw1/L+C+Rv.json",
+      "sw1/CP": "fused_sw1.tar.xz:fused_sw1/L.json",
+      "thinpilot/LF": "fused_keep25.tar.xz:fused_keep25/L+C.json",
+      "thinpilot/LFRv": "fused_keep25.tar.xz:fused_keep25/L+C+Rv.json",
+      "thinpilot/CP": "fused_keep25.tar.xz:fused_keep25/L.json"
+    },
+    "late_fusion_merge": "LiDAR-primary, fuse.nms_center, raw scores, at most 500 boxes per keyframe",
+    "B": 50,
+    "resampling_unit": "scene",
+    "interval": "95 % percentile",
+    "test": "two-sided paired bootstrap, centred",
+    "exploratory_adjustment": "Benjamini-Hochberg",
+    "primary_hypotheses": "none: every comparison is estimation",
+    "range_slices": [
+      "min0_max0",
+      "min30_max0"
+    ],
+    "two_part_rule": "part 1 met when the interval of (fusion minus single sensor) lies above zero; part 2 failed when the interval of (fusion with a sensor gone minus the remaining sensor) lies below zero",
+    "timing": {
+      "frames": 30,
+      "passes": 3,
+      "warmup": 20,
+      "timed": "model.test_step between two torch.cuda.synchronize calls, fp32"
+    },
+    "published_full_validation": {
+      "BF": {
+        "mAP": 0.686,
+        "NDS": 0.714
+      },
+      "BFL": {
+        "mAP": 0.649,
+        "NDS": 0.696
+      }
+    },
+    "plan": "docs/STEP3_PLAN.md"
+  },
+  "seeds": {
+    "bootstrap": 20261206,
+    "detector_passes": 0
+  },
+  "nuscenes_blobs": [
+    1
+  ],
+  "inputs": [
+    {
+      "name": "StormShield-AI/docs/STEP3_PLAN.md",
+      "bytes": 10665,
+      "sha256": "8e580fa98166fae7cf9ade4f555e7d7026075386d36c42956eecc86143fd966a",
+      "note": "definitions, systems, comparisons and verdict rules, committed before the run"
+    },
+    {
+      "name": "fused_blob01.tar.xz",
+      "bytes": 27167444,
+      "sha256": "ed83f29ebca50f30348bef079eb7e1320c8739bb86108d8eb64ef20fbae311a7",
+      "note": "result files of the earlier late-fusion measurements"
+    },
+    {
+      "name": "fused_keep25.tar.xz",
+      "bytes": 26643612,
+      "sha256": "157d4fb6d15909b90a059a070fa8a3708ffc5453f90d1034719013f4b98056ca",
+      "note": "result files of the earlier late-fusion measurements"
+    },
+    {
+      "name": "fused_sw1.tar.xz",
+      "bytes": 45108304,
+      "sha256": "ac3a2c5f8f1c59cb86079544755d59a3e407efec2df92bdc21ff88ea69d71f27",
+      "note": "result files of the earlier late-fusion measurements"
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "bevfusion_lidar-cam_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-5239b1af.pth",
+      "bytes": 167113973,
+      "sha256": "e68c6c084d8971f4f879751b0ed3981f575c24ee3cf385a1e39197c26a9bb3ab",
+      "address": "https://download.openmmlab.com/mmdetection3d/v1.1.0_models/bevfusion/bevfusion_lidar-cam_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-5239b1af.pth"
+    },
+    {
+      "name": "bevfusion_lidar_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-2628f933.pth",
+      "bytes": 46332893,
+      "sha256": "2628f933277774e194932815ea1a5d66a0bd9f69ebc8d9040e8c92760bb6652e",
+      "address": "https://download.openmmlab.com/mmdetection3d/v1.1.0_models/bevfusion/bevfusion_lidar_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-2628f933.pth"
+    },
+    {
+      "name": "centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth",
+      "bytes": 24154629,
+      "sha256": "191a38226d2ce990f26cc3f78c454310cc562d81d29e86d8ca8fa39c0a44215d",
+      "address": "https://download.openmmlab.com/mmdetection3d/v1.0.0_models/centerpoint/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "log.txt",
+      "bytes": 52507,
+      "sha256": "bd64f85d7c101c78f23d931c8d8c0e6acf5a443c866246197eeec001fa0f2c57"
+    },
+    {
+      "path": "raw/timing_BF.json",
+      "bytes": 2344,
+      "sha256": "858617689bb38721d5e5a6d3e59947064c75c741c0b27b965097fc75a5e46cf6"
+    },
+    {
+      "path": "raw/timing_BFL.json",
+      "bytes": 2358,
+      "sha256": "445f7ae5a526a07388e7498ddc339f20a9821ca6c125e52eab3c5ceb08e4e431"
+    },
+    {
+      "path": "raw/detections/BFL_clean.info.json",
+      "bytes": 518,
+      "sha256": "774dd23b296b50ea72f358305c27675e84a821007da7a6b40663e5e8b25cca5e"
+    },
+    {
+      "path": "raw/detections/BFL_clean.json.gz",
+      "bytes": 1926989,
+      "sha256": "91a5247b6fc05a4a1e96ef75bf240c73818b0c74db100b3fb88940f45ca5e1d5"
+    },
+    {
+      "path": "raw/detections/BFL_sw1.info.json",
+      "bytes": 575,
+      "sha256": "a13410d5bc5d580a133b15e7c256dcbfb284125dcf1512437a1cadc7e4d267fb"
+    },
+    {
+      "path": "raw/detections/BFL_sw1.json.gz",
+      "bytes": 2043674,
+      "sha256": "4e0a265974ba04c3d0dc017f31804ebdb2a2888017b6cd99fb30c9fd62903004"
+    },
+    {
+      "path": "raw/detections/BFL_thin25.info.json",
+      "bytes": 582,
+      "sha256": "b3a575aeaf9976a980ea88d04d993f977866b0596b4b621e00a16761d6b92b9e"
+    },
+    {
+      "path": "raw/detections/BFL_thin25.json.gz",
+      "bytes": 2095720,
+      "sha256": "7d51ea996823d68d0d8337d4500627d4bcdaf28ff4937741112e022cd4306ac7"
+    },
+    {
+      "path": "raw/detections/BFL_thin_pilot.info.json",
+      "bytes": 664,
+      "sha256": "a2a345e6a998ae899e8a264df31e9f8d20a2c08a26500a810a0db3c36e7a0f64"
+    },
+    {
+      "path": "raw/detections/BFL_thin_pilot.json.gz",
+      "bytes": 1973171,
+      "sha256": "15170335cb5d881ee719e451f77355a3d3c4f0c5ef6d88902a427e27396fe8cf"
+    },
+    {
+      "path": "raw/detections/BF_cam_black.info.json",
+      "bytes": 629,
+      "sha256": "7ec9ced69fae364d355d7f97eec82c7277b3dbd0b750eb4ed1f75240c49571a4"
+    },
+    {
+      "path": "raw/detections/BF_cam_black.json.gz",
+      "bytes": 1541993,
+      "sha256": "d3461f4a13717fd08385a58cabb18065a24c2f5b7e4f5cb407bf43b9b42d6ebb"
+    },
+    {
+      "path": "raw/detections/BF_cam_featzero.info.json",
+      "bytes": 657,
+      "sha256": "615a089ea2b312ba499bf1ade231793ea696e42a86057d7474e2553f9d92d303"
+    },
+    {
+      "path": "raw/detections/BF_cam_featzero.json.gz",
+      "bytes": 1022321,
+      "sha256": "92e5729ae4a60be960e198ec6033506eea3292831fca8c156c2db185bea1116e"
+    },
+    {
+      "path": "raw/detections/BF_clean.info.json",
+      "bytes": 579,
+      "sha256": "beba59615d46a2361ac0214ab99944965a1340505075aefe7bffa1bb399ff469"
+    },
+    {
+      "path": "raw/detections/BF_clean.json.gz",
+      "bytes": 2108256,
+      "sha256": "f42bf15710993dbb09cb211912220d3245042ca751bacfb8df5eec5fe9f87cc1"
+    },
+    {
+      "path": "raw/detections/BF_lidar_none.info.json",
+      "bytes": 613,
+      "sha256": "93599fa1f2da22e052cc87a8adf641c02957034ecdcf7fc0cf3c15241ac7453e"
+    },
+    {
+      "path": "raw/detections/BF_lidar_none.json.gz",
+      "bytes": 2383629,
+      "sha256": "88325eab1fddfe2b568b62b03d781e20ee395c8fe54590c6fd5ae69d27d2fb19"
+    },
+    {
+      "path": "raw/detections/BF_sw1.info.json",
+      "bytes": 635,
+      "sha256": "7ee992f431c543db4b0313d82478a4d8f7f340cac8628771f53bdb7ac424246c"
+    },
+    {
+      "path": "raw/detections/BF_sw1.json.gz",
+      "bytes": 2250712,
+      "sha256": "2c096da1fa9ef9d3a288f8eb3a88edf02b654d89afa380ab0cbca777e073f2fa"
+    },
+    {
+      "path": "raw/detections/BF_thin25.info.json",
+      "bytes": 642,
+      "sha256": "3fc815292a4774240b7ddc53df10aeb2d7c877bc5c305c8a1d34a0364da2f791"
+    },
+    {
+      "path": "raw/detections/BF_thin25.json.gz",
+      "bytes": 2319046,
+      "sha256": "1f58dd7aa9184f87a6755ea862e0b632d7bf928a1865d1c1da35b49ea444ea06"
+    },
+    {
+      "path": "raw/detections/BF_thin_pilot.info.json",
+      "bytes": 724,
+      "sha256": "5e3e5c8dc12209302a32d930699a7f0370c1e0901f3b36423e242ce857f66569"
+    },
+    {
+      "path": "raw/detections/BF_thin_pilot.json.gz",
+      "bytes": 2166559,
+      "sha256": "798423442f0ef546fdaabe41175aae0df916c86d03bc67db5ca3d36c6848a299"
+    },
+    {
+      "path": "raw/detections/CP_thin25.info.json",
+      "bytes": 613,
+      "sha256": "58aa1d801b39950fba0910a909250671d54817020743d071c74eed376acf545d"
+    },
+    {
+      "path": "raw/detections/CP_thin25.json.gz",
+      "bytes": 1373669,
+      "sha256": "00b88a2598a41f5ab1e333500bcd111b24dcf488424b863a8384de78be50ac2a"
+    },
+    {
+      "path": "raw/devkit/eval_s3/summary_min0_max0_all.json",
+      "bytes": 63455,
+      "sha256": "29140213c02b5bc1d1f85704009d1138439414027ce2f1260f0693d0fa4e68ce"
+    },
+    {
+      "path": "raw/devkit/eval_s3/summary_min30_max0_all.json",
+      "bytes": 62223,
+      "sha256": "b96de21e05de7893e0b8d6379961e9562ebd0438994349e20ee66ef982207428"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BF__min0_max0.npz",
+      "bytes": 106490,
+      "sha256": "0664bf275eb03896d1d7570dbd3f3a6643876ec82c84cb47d49976efd4d8191a"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BF__min30_max0.npz",
+      "bytes": 42724,
+      "sha256": "c572d8226347f762bfcde22d55dcc4cdeb654d89180cfc3130673be57f4ba667"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BFz__min0_max0.npz",
+      "bytes": 84061,
+      "sha256": "30227bcde4e0e9b5166c63abae77ae0c1d8414b3a013549c8803401875f58b38"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BFz__min30_max0.npz",
+      "bytes": 31692,
+      "sha256": "2e8d00bf9cd5c7faa6548afb46e8722ae14d6a92148689cfa5baf111a6244c2f"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-LF__min0_max0.npz",
+      "bytes": 110311,
+      "sha256": "efebf267226509c629cca0c9f98bb2631cc3a1fd87efda02e28768ac13c1accd"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-LF__min30_max0.npz",
+      "bytes": 43699,
+      "sha256": "8fd84541680a7b1813f58ad6f48a6f25ebf9dbfdaeda5090187e7d3257a4aca2"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BFL__min0_max0.npz",
+      "bytes": 122733,
+      "sha256": "40455f1df178b897fb0e137ff7844e517f89136681b861f7307fb6598e0c12a6"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BFL__min30_max0.npz",
+      "bytes": 52532,
+      "sha256": "bc5d78d46d1258add86e483830b7bf8c073a2b116f37c7bd4977a834f8246113"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BF__min0_max0.npz",
+      "bytes": 129227,
+      "sha256": "ad7cbbf6f9e932a74faba828a32a6a7fd781219d25d7475bf3ea3c8cc733ab4c"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BF__min30_max0.npz",
+      "bytes": 52407,
+      "sha256": "d6ac1e834d88e1fc4c7a273637a4f641d8fdc668469e7687b4bf66ff58af81f9"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-CP__min0_max0.npz",
+      "bytes": 110309,
+      "sha256": "47d19e3f90ecb75c0a260b78d16be82907ff3007693abcbc00e750c5ff3f3baa"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-CP__min30_max0.npz",
+      "bytes": 43697,
+      "sha256": "6a74f9f6a22f5ac0a1f5283a11d3d2cafdf491615d779cd4e8d168e31d332388"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-FCOS__min0_max0.npz",
+      "bytes": 68031,
+      "sha256": "d1e75031273c78ec138a536c619cab03c8688181b5551232bf4ee34b4375761a"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-FCOS__min30_max0.npz",
+      "bytes": 29648,
+      "sha256": "ebe6f7f93e1a33cfec062ae36863adec410a6ec5b77bb3962ead142c97efcc50"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LFRv__min0_max0.npz",
+      "bytes": 119576,
+      "sha256": "9d0907c76b0cd716a32e97bdeb9876a1fe92f9861673b30dfa27f5b6e14589a9"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LFRv__min30_max0.npz",
+      "bytes": 49257,
+      "sha256": "b8715a36c662d2d80075548bfa56dc596f48c2f5adf75dd1ff1402bcfdadd101"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LF__min0_max0.npz",
+      "bytes": 119469,
+      "sha256": "28e7ceac1112f17c7e0c85945dbbed74adf0193ed7753aebb7257f958e6c7b80"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LF__min30_max0.npz",
+      "bytes": 49248,
+      "sha256": "ef590bca84b0565bf802a109c20d208780364c1569ee7003fb2b8271efbbadeb"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-BF__min0_max0.npz",
+      "bytes": 105837,
+      "sha256": "f39a56edc81b50ed871de31bdce4ecf6298b73c034957a5712857a771d98dafb"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-BF__min30_max0.npz",
+      "bytes": 30460,
+      "sha256": "d36a4e373c62511ad99bd8ad9485e44189050c06d3e5be3f111b26a15b27ac2f"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-LF__min0_max0.npz",
+      "bytes": 62539,
+      "sha256": "846a9449fdc85dbdc09c88d546bff05b0b5d216b19e09f76fc4817b77a69af81"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-LF__min30_max0.npz",
+      "bytes": 28999,
+      "sha256": "bd5ad26ee8fe4d2f68ba3ffe91ae97ef051335e425f77bd199217c96c3b3a8bf"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BFL__min0_max0.npz",
+      "bytes": 125131,
+      "sha256": "9da8c1daf69eb0fb4edbca516d0c4230a128f84b038f083b981868579f412624"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BFL__min30_max0.npz",
+      "bytes": 52998,
+      "sha256": "b0aeb99428d7cb6802d57f4bb4146068da100904804581fa947d52115d4633a3"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BF__min0_max0.npz",
+      "bytes": 133294,
+      "sha256": "996ec4267c9f9018beaa94f04515013270df2cd757a9fcecac7e268d11350310"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BF__min30_max0.npz",
+      "bytes": 53554,
+      "sha256": "f426b531dc5a096a1a80ea1eee39f69222e39b895f1dbdae85be7aa84240ed7b"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-CP__min0_max0.npz",
+      "bytes": 113394,
+      "sha256": "4a21718745e04b1b7e4c31619bcaa1e3b9d02a6be64216c46c2f3889cd8527de"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-CP__min30_max0.npz",
+      "bytes": 47687,
+      "sha256": "2bb63c5fab8c3c896231de84db5b9d264085cf54b46511e60cac5e2f51b26ea9"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LFRv__min0_max0.npz",
+      "bytes": 123293,
+      "sha256": "780d6f6f604fb1f500a7046b985fdcb801338ec47b2809d888ed8f4db027871a"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LFRv__min30_max0.npz",
+      "bytes": 53742,
+      "sha256": "3563f9454287c704532a6ec9e416e611ba7cef9495c49ed146d4c9f00b059ef5"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LF__min0_max0.npz",
+      "bytes": 123236,
+      "sha256": "dcf8f6545ed8eae4d89db9b05a2b12151313e0afb645adf10d2fb464f4abf222"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LF__min30_max0.npz",
+      "bytes": 53780,
+      "sha256": "d9ee99311dd59a66fef1b9a9a8b170b8c8661866f888f5cb5bd4704fbae4f06e"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BFL__min0_max0.npz",
+      "bytes": 126362,
+      "sha256": "09ea40b3f218c90d597fa60345f3241928629b4a035b3d6ec5c2c4a6bcc4c733"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BFL__min30_max0.npz",
+      "bytes": 53224,
+      "sha256": "266b28d079020ceb3d57f3df47701c4229b091e87d78247cb6432a36037bce40"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BF__min0_max0.npz",
+      "bytes": 135968,
+      "sha256": "bdef3cab07775a2a5f72acffe483a06e74729d94874a1ea0e077255b466dfdbe"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BF__min30_max0.npz",
+      "bytes": 51740,
+      "sha256": "fcd5a6d5b1f071379eef49bf7b19abea0658b71bf12a64fbd267d6ade838697e"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-CP__min0_max0.npz",
+      "bytes": 96122,
+      "sha256": "3af93db081990d8ddbb43de48cf1f015659480060cb872bf376eb4248012eac8"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-CP__min30_max0.npz",
+      "bytes": 39119,
+      "sha256": "975bb1cb667cd4dfdd611f57237cf456e8a7ab94cb0986c54c9ca800a22b5814"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-LF__min0_max0.npz",
+      "bytes": 110296,
+      "sha256": "405204b69b3ab38debf296fee59a319aecaea349feb27a5bf270b625aaf48f50"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-LF__min30_max0.npz",
+      "bytes": 47534,
+      "sha256": "15b749ccf18c59edd79acb5e100a85433c178b403f5ebe24eced3af230f8ed10"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BFL__min0_max0.npz",
+      "bytes": 123706,
+      "sha256": "d39bcd9cd38786f10244699061b81cb8ab5b4fe3305215b8c1cf0fae463323e8"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BFL__min30_max0.npz",
+      "bytes": 52501,
+      "sha256": "d1d9aea2c58892261df276faed7e1771d2d9cf6e8aad54076b13dcc62fedc9db"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BF__min0_max0.npz",
+      "bytes": 131202,
+      "sha256": "89d592d6b4a29ae8398697f5ca7bc06870fe987f3578dd6481d90430bf5fca1e"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BF__min30_max0.npz",
+      "bytes": 52242,
+      "sha256": "565e60145feb5b2e0b7f229e60fb80a3a55e2e54277c0bdf4c8d181530e6b5a9"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-CP__min0_max0.npz",
+      "bytes": 105314,
+      "sha256": "70967768ff5f23415a51cee1b6f5dc5c19a4eab98c39571a0dfedfa8247a8646"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-CP__min30_max0.npz",
+      "bytes": 42423,
+      "sha256": "a2967a785e29b4564f6184a87153f1c3224ccd17e4f1fbbc52388937ca56fe82"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LFRv__min0_max0.npz",
+      "bytes": 115381,
+      "sha256": "e3122200cb384e85af93c5f26ae521ca523adb7c3c33e61d30ec63241a73c558"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LFRv__min30_max0.npz",
+      "bytes": 48481,
+      "sha256": "412972d46e96820581121e65d414fa49e4c32529f4f104285edd7e5944cd5272"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LF__min0_max0.npz",
+      "bytes": 115285,
+      "sha256": "71d1294a61379dea7cf7bd48ec237097ea43f569cc40f1c8a91799c7f0b22aee"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LF__min30_max0.npz",
+      "bytes": 48454,
+      "sha256": "89a1590db47d0fdf336e86bda29a132016de5694452c3452be97a40723661f43"
+    },
+    {
+      "path": "raw/audit/BF_cam_black.csv",
+      "bytes": 2836,
+      "sha256": "6f4104d6bfe84bf5ef86c0414c627851993647ec6ac5c28ce47fb99e8d3c3060"
+    },
+    {
+      "path": "raw/audit/BF_cam_featzero.csv",
+      "bytes": 3242,
+      "sha256": "7bdf1938eb4d4bacfe1be9222cb3b07f227c59bff44a0bddeab813bca5a947ae"
+    },
+    {
+      "path": "raw/audit/BF_lidar_none.csv",
+      "bytes": 3096,
+      "sha256": "dfa846b17f88a4bf38791bf02771156874036c163c7d3599619969c4151aa757"
+    },
+    {
+      "path": "raw/audit/BF_sw1.csv",
+      "bytes": 3326,
+      "sha256": "6146649ff2b841a8074f5dcbb74f3f5edb3c57bc8e7d4f540b6dfbe28503a7b1"
+    },
+    {
+      "path": "raw/audit/BF_thin25.csv",
+      "bytes": 3398,
+      "sha256": "0442220c68bb199590b261f6e68a62af649e6d350f7178fdbe0f909fe1daefca"
+    },
+    {
+      "path": "raw/audit/BF_thin_pilot.csv",
+      "bytes": 3497,
+      "sha256": "4bf9cefe14370a5b0b2435475bc28e72da89abf571cda7686263d849429a1a85"
+    },
+    {
+      "path": "raw/audit/CP_thin25.csv",
+      "bytes": 2320,
+      "sha256": "319d461537b22af62d54a2846f4f372961d21e6b264ea7d39fab8fb65de3c625"
+    },
+    {
+      "path": "raw/replicates/blob01__min0_max0.npz",
+      "bytes": 35066,
+      "sha256": "c4308a9fed7fc991d4d86669e2694bc45b7296fcaf53d3f7964fadfb7b8a3c1b"
+    },
+    {
+      "path": "raw/replicates/blob01__min30_max0.npz",
+      "bytes": 31138,
+      "sha256": "ef578a2e901fea895de71b72df495c62871372da0fa970f73d13705f52097c19"
+    },
+    {
+      "path": "summary/check_against_devkit.csv",
+      "bytes": 31290,
+      "sha256": "3930cb9c5f08f64cc042ec99d260d6cd95da3a72128d1f8fc1d3e71369fbfa18"
+    },
+    {
+      "path": "summary/comparisons.csv",
+      "bytes": 1037021,
+      "sha256": "0c09fb65b9787d5ae8076ee98ae1d7b78920adef26ace9aeb4af489648ac0813"
+    },
+    {
+      "path": "summary/condition_audit.csv",
+      "bytes": 1314,
+      "sha256": "19a9fb2de68e578d567e37dd6bccbda726fa0723de1580b50eb35749efb2883c"
+    },
+    {
+      "path": "summary/detector_passes.csv",
+      "bytes": 3049,
+      "sha256": "2738c63ae83c08fe728d1f82c59089de1fe10b552233b5be323bdb5d5ea2a499"
+    },
+    {
+      "path": "summary/latency_bevfusion.csv",
+      "bytes": 816,
+      "sha256": "b14fdc9333e7604475173387483647b824ea6dfabb3aecc7733790527d28e581"
+    },
+    {
+      "path": "summary/plan.json",
+      "bytes": 11850,
+      "sha256": "e8c4ca4eb95896a198dda8007d1f6362428315013d8bfd5943a3963ae8d12e58"
+    },
+    {
+      "path": "summary/populations.csv",
+      "bytes": 574,
+      "sha256": "1727938e66c20ae588212bd8cf4548a6e9baf32541a6667f222e2dd0a3e50baf"
+    },
+    {
+      "path": "summary/systems.csv",
+      "bytes": 153750,
+      "sha256": "fd74a75667b0d4a053d040838dde56d1b26d9aeca05e2faebe251ca86cfabe85"
+    },
+    {
+      "path": "summary/two_part_test.csv",
+      "bytes": 7318,
+      "sha256": "1085f848d1d9bc1c809b48c830863b8745320126f5ac704ada8d7618f41efd1b"
+    }
+  ],
+  "status": "completed",
+  "sparse_convolution": {
+    "library": "spconv",
+    "version": "2.3.6",
+    "cumm": "0.4.11",
+    "registered_in_mmdet3d": true
+  },
+  "bevfusion_operations": {
+    "built_in_this_run": false,
+    "command": "python projects/BEVFusion/setup.py develop",
+    "toolkit": null,
+    "libraries": [
+      {
+        "name": "bev_pool_ext.cpython-311-x86_64-linux-gnu.so",
+        "bytes": 9269264,
+        "sha256": "7026807499288635407ca9f650b2fef0d39178fc3332a05c075ce8acd7035196"
+      },
+      {
+        "name": "voxel_layer.cpython-311-x86_64-linux-gnu.so",
+        "bytes": 18395480,
+        "sha256": "23750e9ff0f05517ae09779f7ff7615bbbb2409a2a5beb62d40499d9f848c41a"
+      }
+    ]
+  },
+  "result_files": {
+    "camgone/BF": {
+      "file": "camgone-BF.json",
+      "bytes": 5193969,
+      "sha256": "48da42ea7c2b0face4e083180713b99e035714984743c85cb2a6b79cf09727d6",
+      "boxes": 11165,
+      "source": "detector pass of this run"
+    },
+    "camgone/BFz": {
+      "file": "camgone-BFz.json",
+      "bytes": 3421500,
+      "sha256": "3ea015bb02589d9674c5e2888b35f88ec2b9e033fa86dfe1c950c8f5b2f42371",
+      "boxes": 7369,
+      "source": "detector pass of this run"
+    },
+    "clean/BF": {
+      "file": "clean-BF.json",
+      "bytes": 7128194,
+      "sha256": "3f0593a1b73b81db81c1bed4194693ba14658b69316c48538bc7661d5c714d5d",
+      "boxes": 15311,
+      "source": "detector pass of this run"
+    },
+    "clean/BFL": {
+      "file": "clean-BFL.json",
+      "bytes": 6527583,
+      "sha256": "fafebea2da3b5758bf28471f6494f552f13f228aa022ec70a04f6fda51f8fc8c",
+      "boxes": 14049,
+      "source": "detector pass of this run"
+    },
+    "clean/CP": {
+      "file": "clean-CP.json",
+      "bytes": 5906979,
+      "sha256": "8aa394336750ffff2372d9de3cc2afe7b7a9c048c2e84338d184b0e7ec0edcea",
+      "boxes": 12700,
+      "source": "existing late-fusion file"
+    },
+    "clean/FCOS": {
+      "file": "clean-FCOS.json",
+      "bytes": 2106208,
+      "sha256": "77aabc3d0e611bf2e3c20169e380d450ec213090f960692ff8983a580ef9f7e0",
+      "boxes": 4576,
+      "source": "existing late-fusion file"
+    },
+    "clean/LF": {
+      "file": "clean-LF.json",
+      "bytes": 6677048,
+      "sha256": "8b16999f8a30240f87eafdf659f0674f77c60ba6837dd3df40fb918055b2e894",
+      "boxes": 14373,
+      "source": "existing late-fusion file"
+    },
+    "clean/LFRv": {
+      "file": "clean-LFRv.json",
+      "bytes": 6671373,
+      "sha256": "0e2f8e460acb7c2437f8588741098cd52c522c850194ba3109302bf7cd9b0f84",
+      "boxes": 14373,
+      "source": "existing late-fusion file"
+    },
+    "lidargone/BF": {
+      "file": "lidargone-BF.json",
+      "bytes": 8143913,
+      "sha256": "5f82fe59b3f5e20d13a95ca28d72118b8f1f0817f14896b70c1e16df7f2aacd8",
+      "boxes": 17520,
+      "source": "detector pass of this run"
+    },
+    "sw1/BF": {
+      "file": "sw1-BF.json",
+      "bytes": 7622990,
+      "sha256": "f5ed3d4d2c8cf1461b8abffae726db7e812e3143c9c7f4cff878bc723585577c",
+      "boxes": 16356,
+      "source": "detector pass of this run"
+    },
+    "sw1/BFL": {
+      "file": "sw1-BFL.json",
+      "bytes": 6922543,
+      "sha256": "f7fe0bd1fa3d943cb6b8f5fdc391d65374401299930657c892040fe1f3c804cb",
+      "boxes": 14902,
+      "source": "detector pass of this run"
+    },
+    "sw1/CP": {
+      "file": "sw1-CP.json",
+      "bytes": 6303835,
+      "sha256": "07b19a95921fc6f5d4ef5b7db19366b7ce8b905020257d56d10258edaba0a84e",
+      "boxes": 13578,
+      "source": "existing late-fusion file"
+    },
+    "sw1/LF": {
+      "file": "sw1-LF.json",
+      "bytes": 7092761,
+      "sha256": "c3fca947c1a7a912478c71ed3549542e2da89389dfc34799fcf17b343f821cb2",
+      "boxes": 15292,
+      "source": "existing late-fusion file"
+    },
+    "sw1/LFRv": {
+      "file": "sw1-LFRv.json",
+      "bytes": 7081271,
+      "sha256": "8f2c2c69e22fab1c8f7faa6be4fee4661ce3262296f4991cb7439528ea7e4b7f",
+      "boxes": 15292,
+      "source": "existing late-fusion file"
+    },
+    "thin25/BF": {
+      "file": "thin25-BF.json",
+      "bytes": 7837634,
+      "sha256": "a21e45544a617a7722fa63c33dff23a31a7a02a60ccfe4e7e079ea838f08bd34",
+      "boxes": 16837,
+      "source": "detector pass of this run"
+    },
+    "thin25/BFL": {
+      "file": "thin25-BFL.json",
+      "bytes": 7090663,
+      "sha256": "ba615afb1afbc60081cc1d86e4f198a2ff245ec5602ece37c0dc45e14210401b",
+      "boxes": 15272,
+      "source": "detector pass of this run"
+    },
+    "thin25/CP": {
+      "file": "thin25-CP.json",
+      "bytes": 4950888,
+      "sha256": "4846c25333e422e730f9ffb998d1483ea3c6f1c853e11ce5c646f8272a98a6cc",
+      "boxes": 10663,
+      "source": "detector pass of this run"
+    },
+    "thinpilot/BF": {
+      "file": "thinpilot-BF.json",
+      "bytes": 7325054,
+      "sha256": "42e22992e3a0243f4733a55ebcf9a027404f6572739c2a9806632a50524a5131",
+      "boxes": 15734,
+      "source": "detector pass of this run"
+    },
+    "thinpilot/BFL": {
+      "file": "thinpilot-BFL.json",
+      "bytes": 6681910,
+      "sha256": "4b5aff07ecb3cdce09ffc6da2fce32cceab76c0dfcddc18c2fed305e22e5858b",
+      "boxes": 14382,
+      "source": "detector pass of this run"
+    },
+    "thinpilot/CP": {
+      "file": "thinpilot-CP.json",
+      "bytes": 5433694,
+      "sha256": "273081af933dc95f7e577c3b1311a670c6369a8ea934a11124841955983a67f8",
+      "boxes": 11690,
+      "source": "existing late-fusion file"
+    },
+    "thinpilot/LF": {
+      "file": "thinpilot-LF.json",
+      "bytes": 6233178,
+      "sha256": "258aee3b25f3c7dd3ad445ed43cf37cca087e92f97e5014584483136cbb50676",
+      "boxes": 13427,
+      "source": "existing late-fusion file"
+    },
+    "thinpilot/LFRv": {
+      "file": "thinpilot-LFRv.json",
+      "bytes": 6227572,
+      "sha256": "7ea921469a4ad38cc8318f5cf00c4f7ff88cf6f76f4cd31b4da575be0c820b77",
+      "boxes": 13427,
+      "source": "existing late-fusion file"
+    },
+    "camgone/LF": {
+      "file": "camgone-LF.json",
+      "bytes": 5906978,
+      "sha256": "2959a41bc3ea88d2f3a37ec7c94640790c1409927ccc46fb9aa6b6d9a8199c85",
+      "boxes": 12700,
+      "source": "merged in this run with the late fusion's rule"
+    },
+    "lidargone/LF": {
+      "file": "lidargone-LF.json",
+      "bytes": 1666118,
+      "sha256": "36d068e9ae28cbee577d2bb900de8074b25036c35ef4f6d702eeec94e0b996d4",
+      "boxes": 3617,
+      "source": "merged in this run with the late fusion's rule"
+    },
+    "thin25/LF": {
+      "file": "thin25-LF.json",
+      "bytes": 5784105,
+      "sha256": "7350a1b0f6b9b4743a8036ecd558fad1ba63e7295f1a86638b8935e335d86ad6",
+      "boxes": 12473,
+      "source": "merged in this run with the late fusion's rule"
+    }
+  },
+  "assembly": {
+    "keyframes": {
+      "detector_keyframes": 120,
+      "late_fusion_keyframes": 914,
+      "common": 120
+    },
+    "merge_reproduces_existing_file_keyframes": 120,
+    "late_fusion_without_cameras_equals_lidar_boxes_keyframes": 120
+  },
+  "checkpoint_check": {
+    "BEVFusion_L_mAP": 0.3898,
+    "CenterPoint_mAP": 0.3225,
+    "rule": "BEVFusion-L mAP at least 0.8 x CenterPoint mAP"
+  },
+  "check_against_devkit": {
+    "values": 250,
+    "largest_abs_diff": 2.220446049250313e-16,
+    "frame_counts_equal": true
+  },
+  "devkit_full_range": {
+    "camgone/BF": {
+      "mAP": 0.3562,
+      "NDS": 0.4255,
+      "mAVE": 0.5383
+    },
+    "camgone/BFz": {
+      "mAP": 0.3616,
+      "NDS": 0.4286,
+      "mAVE": 0.55
+    },
+    "camgone/LF": {
+      "mAP": 0.3225,
+      "NDS": 0.383,
+      "mAVE": 0.6172
+    },
+    "clean/BF": {
+      "mAP": 0.4338,
+      "NDS": 0.4675,
+      "mAVE": 0.537
+    },
+    "clean/BFL": {
+      "mAP": 0.3898,
+      "NDS": 0.447,
+      "mAVE": 0.5297
+    },
+    "clean/CP": {
+      "mAP": 0.3225,
+      "NDS": 0.383,
+      "mAVE": 0.6172
+    },
+    "clean/FCOS": {
+      "mAP": 0.2164,
+      "NDS": 0.2626,
+      "mAVE": 0.9791
+    },
+    "clean/LF": {
+      "mAP": 0.3226,
+      "NDS": 0.3818,
+      "mAVE": 0.6181
+    },
+    "clean/LFRv": {
+      "mAP": 0.3226,
+      "NDS": 0.3833,
+      "mAVE": 0.6031
+    },
+    "lidargone/BF": {
+      "mAP": 0.0028,
+      "NDS": 0.0425,
+      "mAVE": 1.0646
+    },
+    "lidargone/LF": {
+      "mAP": 0.2151,
+      "NDS": 0.2628,
+      "mAVE": 0.9778
+    },
+    "sw1/BF": {
+      "mAP": 0.3899,
+      "NDS": 0.3912,
+      "mAVE": 0.8583
+    },
+    "sw1/BFL": {
+      "mAP": 0.3294,
+      "NDS": 0.3561,
+      "mAVE": 0.8885
+    },
+    "sw1/CP": {
+      "mAP": 0.2772,
+      "NDS": 0.3049,
+      "mAVE": 1.0488
+    },
+    "sw1/LF": {
+      "mAP": 0.2811,
+      "NDS": 0.3078,
+      "mAVE": 1.0502
+    },
+    "sw1/LFRv": {
+      "mAP": 0.2811,
+      "NDS": 0.3394,
+      "mAVE": 0.6842
+    },
+    "thin25/BF": {
+      "mAP": 0.3762,
+      "NDS": 0.4203,
+      "mAVE": 0.6282
+    },
+    "thin25/BFL": {
+      "mAP": 0.2974,
+      "NDS": 0.3772,
+      "mAVE": 0.6007
+    },
+    "thin25/CP": {
+      "mAP": 0.2479,
+      "NDS": 0.3269,
+      "mAVE": 0.7075
+    },
+    "thin25/LF": {
+      "mAP": 0.252,
+      "NDS": 0.3276,
+      "mAVE": 0.7128
+    },
+    "thinpilot/BF": {
+      "mAP": 0.4216,
+      "NDS": 0.4559,
+      "mAVE": 0.5596
+    },
+    "thinpilot/BFL": {
+      "mAP": 0.369,
+      "NDS": 0.4286,
+      "mAVE": 0.5579
+    },
+    "thinpilot/CP": {
+      "mAP": 0.3038,
+      "NDS": 0.3671,
+      "mAVE": 0.6102
+    },
+    "thinpilot/LF": {
+      "mAP": 0.3043,
+      "NDS": 0.3668,
+      "mAVE": 0.6112
+    },
+    "thinpilot/LFRv": {
+      "mAP": 0.3043,
+      "NDS": 0.3681,
+      "mAVE": 0.5984
+    }
+  },
+  "notes": "120 keyframes, 25 result files, B = 50; estimation on frames evaluated before",
+  "finished_utc": "2026-12-08T04:23:00",
+  "duration_min": 29.8
+}
