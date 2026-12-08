@@ -140,31 +140,94 @@ def same_boxes(a, b):
     return sorted(map(key, a)) == sorted(map(key, b))
 
 
+def cuda_toolkit_for_torch(run):
+    """A CUDA compiler of the major version PyTorch was built with. The extension builder of PyTorch refuses
+    another major version, and a library built with it would load a second CUDA runtime. Looks under
+    /usr/local; if none is there, installs the compiler and the runtime's development files from the
+    distribution's CUDA repository, beside the toolkit already present. Returns (CUDA_HOME, description)."""
+    q = subprocess.run([sys.executable, "-c", "import torch; print(torch.version.cuda)"], capture_output=True, text=True)
+    want = q.stdout.strip()
+    if q.returncode != 0 or "." not in want:
+        return None, "PyTorch reports no CUDA version"
+    major, minor = (int(x) for x in want.split(".")[:2])
+
+    def found():
+        homes = []
+        for home in glob.glob(f"/usr/local/cuda-{major}.*"):
+            if os.path.exists(os.path.join(home, "bin", "nvcc")) and os.path.exists(os.path.join(home, "include", "cuda_runtime.h")):
+                homes.append((int(home.rsplit(".", 1)[-1]), home))
+        homes.sort(key=lambda h: (h[0] < minor, abs(h[0] - minor)))      # the nearest minor version at or above PyTorch's
+        return homes[0][1] if homes else None
+
+    home, installed = found(), []
+    if home is None:
+        out = subprocess.run(["apt-cache", "search", "--names-only", f"^cuda-nvcc-{major}-[0-9]+$"], capture_output=True, text=True).stdout
+        minors = sorted(int(line.split()[0].rsplit("-", 1)[-1]) for line in out.splitlines() if line.strip())
+        pick = [m for m in minors if m >= minor][:1] or minors[-1:]
+        if not pick:
+            return None, f"no CUDA {major} compiler under /usr/local and none in the package repository"
+        installed = [f"cuda-nvcc-{major}-{pick[0]}", f"cuda-cudart-dev-{major}-{pick[0]}"]
+        run.log("installing " + " ".join(installed) + " (PyTorch was built with CUDA " + want + ")")
+        r = subprocess.run(["apt-get", "install", "-y", "-qq"] + installed, capture_output=True, text=True)
+        if r.returncode != 0:
+            return None, "apt-get failed: " + (r.stderr or r.stdout).strip()[-300:]
+        home = found()
+        if home is None:
+            return None, "the CUDA compiler was installed but is not under /usr/local"
+    version = subprocess.run([os.path.join(home, "bin", "nvcc"), "--version"], capture_output=True, text=True).stdout.strip().splitlines()[-1]
+    return home, dict(cuda_home=home, nvcc=version, torch_cuda=want, packages_installed=installed)
+
+
+def host_compiler(run, newest=12, prefer=11):
+    """The C++ compiler nvcc hands the CUDA sources to. PyTorch 2.1's headers do not compile under nvcc with
+    GCC 13 (an error in ATen/core/boxing/impl/boxing.h); with GCC 11 the same sources build. Returns the path of g++-11 when the default compiler is newer than GCC 12
+    (installing it if absent), or None to keep the default."""
+    out = subprocess.run(["g++", "-dumpversion"], capture_output=True, text=True).stdout.strip()
+    major = int(out.split(".")[0]) if out[:1].isdigit() else 0
+    if major <= newest:
+        return None
+    path = shutil.which(f"g++-{prefer}")
+    if path is None:
+        run.log(f"installing g++-{prefer} (the default compiler is GCC {out})")
+        subprocess.run(["apt-get", "install", "-y", "-qq", f"g++-{prefer}"], capture_output=True, text=True)
+        path = shutil.which(f"g++-{prefer}")
+    if path is None:
+        run.log(f"g++-{prefer} could not be installed; building with GCC {out}")
+    return path
+
+
 def ensure_ops(run, mmdet3d, env):
     """BEVFusion's two compiled operations (bird's-eye-view pooling and its voxeliser)."""
     test = [sys.executable, "-c", "import projects.BEVFusion.bevfusion as m; print('BEVFusion operations import:', m.__name__)"]
     ok = subprocess.run(test, cwd=mmdet3d, env=env, capture_output=True, text=True).returncode == 0
-    built = False
+    built, toolkit = False, None
     if not ok:
-        for tool in (["nvcc", "--version"], ["gcc", "--version"]):
-            try:
-                out = subprocess.run(tool, capture_output=True, text=True)
-                lines = (out.stdout or out.stderr).strip().splitlines() or ["no output"]
-            except OSError:
-                lines = ["not found"]
-            run.log(f"{tool[0]}: " + lines[-1 if tool[0] == "nvcc" else 0])
-        quiet = lambda line: any(w in line.lower() for w in ("error", "warning: unused", "building", "copying", "finished", "installed"))
+        home, toolkit = cuda_toolkit_for_torch(run)
+        benv = dict(env)
+        if home:
+            import site
+            # headers of the CUDA libraries PyTorch itself uses (cuBLAS, cuSPARSE, cuSOLVER), from its own wheels
+            wheels = sorted(p for sp in site.getsitepackages() for p in glob.glob(os.path.join(sp, "nvidia", "*", "include")))
+            benv.update(CUDA_HOME=home, CPATH=os.pathsep.join(wheels + [benv["CPATH"]] if benv.get("CPATH") else wheels),
+                        PATH=os.path.join(home, "bin") + os.pathsep + benv.get("PATH", ""))
+        run.log(f"CUDA toolkit for the build: {toolkit}")
+        host = host_compiler(run)
+        if host:
+            benv.update(CC=host.replace("g++", "gcc"), CXX=host, NVCC_PREPEND_FLAGS="-ccbin " + host)
+        if isinstance(toolkit, dict):
+            toolkit["host_compiler"] = subprocess.run([host or "g++", "--version"], capture_output=True, text=True).stdout.strip().splitlines()[:1]
+        quiet = lambda line: any(w in line.lower() for w in ("error", "building", "copying", "finished", "installed"))
         try:
-            stream(run, [sys.executable, "projects/BEVFusion/setup.py", "develop"], cwd=mmdet3d, env=env, keep=quiet)
+            stream(run, [sys.executable, "projects/BEVFusion/setup.py", "develop"], cwd=mmdet3d, env=benv, keep=quiet)
         except RuntimeError as exc:
             run.log(f"'setup.py develop' failed ({exc}); building the extensions in place instead")
-            stream(run, [sys.executable, "projects/BEVFusion/setup.py", "build_ext", "--inplace"], cwd=mmdet3d, env=env, keep=quiet)
+            stream(run, [sys.executable, "projects/BEVFusion/setup.py", "build_ext", "--inplace"], cwd=mmdet3d, env=benv, keep=quiet)
         built = True
         chk = subprocess.run(test, cwd=mmdet3d, env=env, capture_output=True, text=True)
         if chk.returncode != 0:
             raise RuntimeError("BEVFusion's operations do not import after the build: " + chk.stderr.strip()[-600:])
     libs = sorted(glob.glob(os.path.join(mmdet3d, "projects", "BEVFusion", "bevfusion", "ops", "*", "*.so")))
-    run.set("bevfusion_operations", dict(built_in_this_run=built, command="python projects/BEVFusion/setup.py develop",
+    run.set("bevfusion_operations", dict(built_in_this_run=built, command="python projects/BEVFusion/setup.py develop", toolkit=toolkit,
                                          libraries=[dict(name=os.path.basename(p), bytes=os.path.getsize(p), sha256=sha256(p)) for p in libs]))
     run.log(f"BEVFusion operations import; built in this run: {built}; libraries: {[os.path.basename(p) for p in libs]}")
 
