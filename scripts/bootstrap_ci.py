@@ -599,18 +599,25 @@ def build_file_plan(path, matches):
       {"populations": [{"name": ..., "slices": [[0, 0], [30, 0]],
                         "systems": {"<name>": {"folder": ..., "config": ..., "check": ["<summary path with {slice}>", "<key>"]}},
                         "comparisons": [{"kind": "pair", "a": ..., "b": ..., "group": ...}, ...]}]}
-    The scenes of a population are the scenes of its first system's match table. No hypothesis is
-    primary: every comparison is exploratory."""
+    A system whose result files are split over several folders (one per blob) is given as
+      {"parts": [{"folder": ..., "config": ...}, ...]}
+    and its match tables are joined in the order listed, which is the order in which the devkit would
+    meet the keyframes in one file that holds them all. The scenes of a population are the scenes of
+    its first system's match tables. No hypothesis is primary: every comparison is exploratory."""
     plan = json.load(open(path))
     pops = []
+    parts = lambda s: s.get("parts") or [dict(folder=s["folder"], config=s["config"])]
     for p in plan["populations"]:
         first = next(iter(p["systems"].values()))
         sl0 = tuple(p["slices"][0])
-        z = np.load(os.path.join(matches, f"{first['folder']}__{first['config']}__{slice_tag(*sl0)}.npz"))
-        scenes = sorted({str(s) for s in z["scene"]})
+        scenes = set()
+        for q in parts(first):
+            z = np.load(os.path.join(matches, f"{q['folder']}__{q['config']}__{slice_tag(*sl0)}.npz"))
+            scenes |= {str(s) for s in z["scene"]}
+        scenes = sorted(scenes)
         for sl in p["slices"]:
             pops.append(dict(name=p["name"], slice=tuple(sl), scenes=scenes,
-                             systems={n: [(s["folder"], s["config"], None)] for n, s in p["systems"].items()},
+                             systems={n: [(q["folder"], q["config"], None) for q in parts(s)] for n, s in p["systems"].items()},
                              comparisons=p["comparisons"],
                              checks={n: s["check"] for n, s in p["systems"].items() if s.get("check")}))
     return pops
