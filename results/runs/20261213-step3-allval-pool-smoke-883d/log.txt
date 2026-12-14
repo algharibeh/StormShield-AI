@@ -1,0 +1,142 @@
+[2026-12-13 19:55:33Z] run 20261213-step3-allval-pool-smoke-883d started; scripts at 3e7210094211911d3f5607369b7a330e6632749d
+[2026-12-13 19:55:33Z] match tables: blobs [1, 5], 25 systems present in every blob, 974 keyframes in 25 scenes
+[2026-12-13 19:55:34Z] late fusion without cameras: match tables identical to CenterPoint's in blobs [1, 5]
+[2026-12-13 19:55:46Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_step3/20261213-step3-allval-pool-smoke-883d/poolcheck/fused_chk --out /content/runs/20261213-step3-allval-pool-smoke-883d/raw/devkit/eval_chk --min-range 0 --gt-scenes-from-results
+[2026-12-13 19:57:36Z]   slice: min0_max0_all
+[2026-12-13 19:57:36Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-13 19:57:36Z]   camgone-BF      60   0.542   0.456   0.355   0.368   0.365
+[2026-12-13 19:57:36Z]   camgone-BFz      60   0.511   0.465   0.414   0.482   0.479
+[2026-12-13 19:57:36Z]   camgone-LF      60   0.443   0.361   0.439   0.370   0.814
+[2026-12-13 19:57:36Z]   clean-BF      60   0.567   0.505   0.378   0.369   0.365
+[2026-12-13 19:57:36Z]   clean-BFL      60   0.554   0.472   0.342   0.360   0.368
+[2026-12-13 19:57:36Z]   clean-CP      60   0.443   0.361   0.439   0.370   0.814
+[2026-12-13 19:57:36Z]   clean-FCOS      60   0.343   0.238   0.786   0.623   0.522
+[2026-12-13 19:57:36Z]   clean-LF      60   0.443   0.363   0.442   0.371   0.815
+[2026-12-13 19:57:36Z]   clean-LFRv      60   0.443   0.363   0.442   0.368   0.815
+[2026-12-13 19:57:36Z]   lidargone-BF      60   0.034   0.006   1.059   1.418   1.111
+[2026-12-13 19:57:36Z]   lidargone-LF      60   0.344   0.238   0.783   0.622   0.522
+[2026-12-13 19:57:36Z]   sw1-BF        60   0.512   0.459   0.432   0.508   0.444
+[2026-12-13 19:57:36Z]   sw1-BFL       60   0.491   0.409   0.419   0.517   0.412
+[2026-12-13 19:57:36Z]   sw1-CP        60   0.368   0.279   0.508   0.628   0.688
+[2026-12-13 19:57:36Z]   sw1-LF        60   0.388   0.286   0.476   0.564   0.709
+[2026-12-13 19:57:36Z]   sw1-LFRv      60   0.396   0.286   0.476   0.482   0.709
+[2026-12-13 19:57:36Z]   thin25-BF      60   0.512   0.439   0.401   0.456   0.428
+[2026-12-13 19:57:36Z]   thin25-BFL      60   0.490   0.369   0.369   0.384   0.417
+[2026-12-13 19:57:36Z]   thin25-CP      60   0.363   0.253   0.447   0.413   1.034
+[2026-12-13 19:57:36Z]   thin25-LF      60   0.367   0.260   0.454   0.417   0.998
+[2026-12-13 19:57:36Z]   thinpilot-BF      60   0.547   0.488   0.392   0.376   0.437
+[2026-12-13 19:57:36Z]   thinpilot-BFL      60   0.537   0.454   0.341   0.368   0.439
+[2026-12-13 19:57:36Z]   thinpilot-CP      60   0.426   0.326   0.434   0.383   0.797
+[2026-12-13 19:57:36Z]   thinpilot-LF      60   0.427   0.330   0.438   0.384   0.799
+[2026-12-13 19:57:36Z]   thinpilot-LFRv      60   0.428   0.330   0.438   0.378   0.799
+[2026-12-13 19:57:43Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_step3/20261213-step3-allval-pool-smoke-883d/poolcheck/fused_chk --out /content/runs/20261213-step3-allval-pool-smoke-883d/raw/devkit/eval_chk --min-range 30 --gt-scenes-from-results
+[2026-12-13 19:59:08Z]   slice: min30_max0_all
+[2026-12-13 19:59:08Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-13 19:59:08Z]   camgone-BF      60   0.346   0.213   0.546   0.350   0.774
+[2026-12-13 19:59:08Z]   camgone-BFz      60   0.276   0.198   0.680   0.600   0.738
+[2026-12-13 19:59:08Z]   camgone-LF      60   0.307   0.200   0.617   0.361   1.036
+[2026-12-13 19:59:08Z]   clean-BF      60   0.401   0.260   0.576   0.362   0.435
+[2026-12-13 19:59:08Z]   clean-BFL      60   0.351   0.229   0.545   0.347   0.812
+[2026-12-13 19:59:08Z]   clean-CP      60   0.307   0.200   0.617   0.361   1.036
+[2026-12-13 19:59:08Z]   clean-FCOS      60   0.165   0.063   0.950   0.720   0.791
+[2026-12-13 19:59:08Z]   clean-LF      60   0.307   0.200   0.619   0.362   1.038
+[2026-12-13 19:59:08Z]   clean-LFRv      60   0.307   0.200   0.619   0.362   1.038
+[2026-12-13 19:59:08Z]   lidargone-BF      60   0.026   0.003   1.023   1.451   1.082
+[2026-12-13 19:59:08Z]   lidargone-LF      60   0.166   0.063   0.942   0.720   0.780
+[2026-12-13 19:59:08Z]   sw1-BF        60   0.307   0.208   0.677   0.494   0.843
+[2026-12-13 19:59:08Z]   sw1-BFL       60   0.283   0.167   0.637   0.499   0.903
+[2026-12-13 19:59:08Z]   sw1-CP        60   0.231   0.143   0.697   0.649   0.979
+[2026-12-13 19:59:08Z]   sw1-LF        60   0.247   0.144   0.664   0.590   1.000
+[2026-12-13 19:59:08Z]   sw1-LFRv      60   0.260   0.144   0.664   0.462   1.000
+[2026-12-13 19:59:08Z]   thin25-BF      60   0.283   0.186   0.690   0.605   0.629
+[2026-12-13 19:59:08Z]   thin25-BFL      60   0.277   0.152   0.663   0.523   0.647
+[2026-12-13 19:59:08Z]   thin25-CP      60   0.254   0.133   0.742   0.409   1.250
+[2026-12-13 19:59:08Z]   thin25-LF      60   0.253   0.134   0.747   0.419   1.210
+[2026-12-13 19:59:08Z]   thinpilot-BF      60   0.305   0.225   0.687   0.502   0.738
+[2026-12-13 19:59:08Z]   thinpilot-BFL      60   0.303   0.203   0.623   0.483   0.738
+[2026-12-13 19:59:08Z]   thinpilot-CP      60   0.282   0.173   0.723   0.373   1.099
+[2026-12-13 19:59:08Z]   thinpilot-LF      60   0.281   0.174   0.728   0.376   1.098
+[2026-12-13 19:59:08Z]   thinpilot-LFRv      60   0.281   0.174   0.728   0.375   1.098
+[2026-12-13 19:59:15Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py boot --matches /content/runs/20261213-step3-allval-pool-smoke-883d/raw/matches --out /content/runs/20261213-step3-allval-pool-smoke-883d --pilot /content/runs/20261213-step3-allval-pool-smoke-883d/raw/devkit --plan /content/runs/20261213-step3-allval-pool-smoke-883d/summary/plan.json --B 50 --seed 20261206 --workers 2 --redo
+[2026-12-13 19:59:31Z]   [1/8] val_all__min0_max0: 25 scenes, 974 frames, 25 systems, B=50, closed form vs repeated 1.2e-14, 16 s
+[2026-12-13 19:59:40Z]   [2/8] val_all__min30_max0: 25 scenes, 974 frames, 25 systems, B=50, closed form vs repeated 4.4e-15, 9 s
+[2026-12-13 19:59:49Z]   [3/8] val_not_blob01__min0_max0: 2 scenes, 60 frames, 25 systems, B=50, closed form vs repeated 1.8e-15, 9 s
+[2026-12-13 19:59:54Z]   [4/8] val_not_blob01__min30_max0: 2 scenes, 60 frames, 25 systems, B=50, closed form vs repeated 6.2e-15, 5 s
+[2026-12-13 20:00:09Z]   [5/8] blob01__min0_max0: 23 scenes, 914 frames, 25 systems, B=50, closed form vs repeated 9.3e-15, 15 s
+[2026-12-13 20:00:19Z]   [6/8] blob01__min30_max0: 23 scenes, 914 frames, 25 systems, B=50, closed form vs repeated 6.2e-15, 10 s
+[2026-12-13 20:00:27Z]   [7/8] check_blob05__min0_max0: 2 scenes, 60 frames, 25 systems, B=50, closed form vs repeated 1.8e-15, 9 s
+[2026-12-13 20:00:32Z]   [8/8] check_blob05__min30_max0: 2 scenes, 60 frames, 25 systems, B=50, closed form vs repeated 6.2e-15, 5 s
+[2026-12-13 20:00:32Z]   wrote populations.csv 8 rows
+[2026-12-13 20:00:32Z]   wrote systems.csv 6000 rows
+[2026-12-13 20:00:33Z]   wrote comparisons.csv 15600 rows
+[2026-12-13 20:00:33Z]   wrote check_against_devkit.csv 250 rows
+[2026-12-13 20:00:33Z]   check against the devkit summaries: 250 values, largest absolute difference 7.77e-16 (check_blob05 min30_max0 sw1/BF mAOE); frame counts all equal
+[2026-12-13 20:00:33Z] val_all, full range, clean/BF: mAP 0.635  NDS 0.689  mAVE 0.403
+[2026-12-13 20:00:33Z] val_all, full range, clean/BFL: mAP 0.604  NDS 0.674  mAVE 0.397
+[2026-12-13 20:00:33Z] val_all, full range, clean/CP: mAP 0.475  NDS 0.578  mAVE 0.513
+[2026-12-13 20:00:33Z] val_all, full range, clean/FCOS: mAP 0.312  NDS 0.404  mAVE 1.983
+[2026-12-13 20:00:33Z] val_all, full range, clean/LF: mAP 0.479  NDS 0.578  mAVE 0.507
+[2026-12-13 20:00:33Z] val_not_blob01, full range, clean/BF: mAP 0.505  NDS 0.567  mAVE 0.369
+[2026-12-13 20:00:33Z] val_not_blob01, full range, clean/BFL: mAP 0.472  NDS 0.554  mAVE 0.360
+[2026-12-13 20:00:33Z] val_not_blob01, full range, clean/CP: mAP 0.361  NDS 0.443  mAVE 0.370
+[2026-12-13 20:00:33Z] val_not_blob01, full range, clean/FCOS: mAP 0.238  NDS 0.343  mAVE 0.623
+[2026-12-13 20:00:33Z] val_not_blob01, full range, clean/LF: mAP 0.363  NDS 0.443  mAVE 0.371
+[2026-12-13 20:00:33Z] blob01, full range, clean/BF: mAP 0.643  NDS 0.691  mAVE 0.414
+[2026-12-13 20:00:33Z] blob01, full range, clean/BFL: mAP 0.611  NDS 0.675  mAVE 0.404
+[2026-12-13 20:00:33Z] blob01, full range, clean/CP: mAP 0.483  NDS 0.578  mAVE 0.522
+[2026-12-13 20:00:33Z] blob01, full range, clean/FCOS: mAP 0.315  NDS 0.406  mAVE 2.071
+[2026-12-13 20:00:33Z] blob01, full range, clean/LF: mAP 0.486  NDS 0.579  mAVE 0.516
+[2026-12-13 20:00:33Z] check_blob05, full range, clean/BF: mAP 0.505  NDS 0.567  mAVE 0.369
+[2026-12-13 20:00:33Z] check_blob05, full range, clean/BFL: mAP 0.472  NDS 0.554  mAVE 0.360
+[2026-12-13 20:00:33Z] check_blob05, full range, clean/CP: mAP 0.361  NDS 0.443  mAVE 0.370
+[2026-12-13 20:00:33Z] check_blob05, full range, clean/FCOS: mAP 0.238  NDS 0.343  mAVE 0.623
+[2026-12-13 20:00:33Z] check_blob05, full range, clean/LF: mAP 0.363  NDS 0.443  mAVE 0.371
+[2026-12-13 20:00:33Z] blob01, two-part test, part 1, clean/BF against clean/BFL: mAP difference +0.0326 [+0.0211, +0.0520] -> beats it
+[2026-12-13 20:00:33Z] blob01, two-part test, part 1, clean/BF against clean/CP: mAP difference +0.1603 [+0.1252, +0.2071] -> beats it
+[2026-12-13 20:00:33Z] blob01, two-part test, part 1, clean/BF against clean/FCOS: mAP difference +0.3282 [+0.2816, +0.4028] -> beats it
+[2026-12-13 20:00:33Z] blob01, two-part test, part 2, camgone/BF against clean/BFL: mAP difference -0.0141 [-0.0252, +0.0007] -> no loss shown
+[2026-12-13 20:00:33Z] blob01, two-part test, part 2, camgone/BF against clean/CP: mAP difference +0.1137 [+0.0753, +0.1520] -> better
+[2026-12-13 20:00:33Z] blob01, two-part test, part 2, camgone/BFz against clean/BFL: mAP difference -0.0343 [-0.0446, -0.0236] -> worse
+[2026-12-13 20:00:33Z] blob01, two-part test, part 2, camgone/BFz against clean/CP: mAP difference +0.0934 [+0.0558, +0.1365] -> better
+[2026-12-13 20:00:33Z] blob01, two-part test, part 2, lidargone/BF against clean/FCOS: mAP difference -0.3121 [-0.3421, -0.2792] -> worse
+[2026-12-13 20:00:33Z] blob01, two-part test, part 1, clean/LF against clean/CP: mAP difference +0.0032 [+0.0015, +0.0056] -> beats it
+[2026-12-13 20:00:33Z] blob01, two-part test, part 1, clean/LF against clean/FCOS: mAP difference +0.1710 [+0.1288, +0.2396] -> beats it
+[2026-12-13 20:00:33Z] blob01, two-part test, part 2, camgone/LF against clean/CP: mAP difference +0.0000 [+0.0000, +0.0000] -> equal by construction
+[2026-12-13 20:00:33Z] blob01, two-part test, part 2, lidargone/LF against clean/FCOS: mAP difference -0.0062 [-0.0103, -0.0033] -> worse
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 1, clean/BF against clean/BFL: mAP difference +0.0339 [+0.0134, +0.1044] -> beats it
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 1, clean/BF against clean/CP: mAP difference +0.1447 [+0.1410, +0.1523] -> beats it
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 1, clean/BF against clean/FCOS: mAP difference +0.2675 [+0.1736, +0.2737] -> beats it
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 2, camgone/BF against clean/BFL: mAP difference -0.0160 [-0.0188, -0.0145] -> worse
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 2, camgone/BF against clean/CP: mAP difference +0.0948 [+0.0333, +0.1088] -> better
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 2, camgone/BFz against clean/BFL: mAP difference -0.0067 [-0.0142, +0.0173] -> no loss shown
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 2, camgone/BFz against clean/CP: mAP difference +0.1041 [+0.0651, +0.1134] -> better
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 2, lidargone/BF against clean/FCOS: mAP difference -0.2316 [-0.2431, -0.2316] -> worse
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 1, clean/LF against clean/CP: mAP difference +0.0025 [+0.0002, +0.0030] -> beats it
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 1, clean/LF against clean/FCOS: mAP difference +0.1252 [+0.0216, +0.1357] -> beats it
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 2, camgone/LF against clean/CP: mAP difference +0.0000 [+0.0000, +0.0000] -> equal by construction
+[2026-12-13 20:00:33Z] check_blob05, two-part test, part 2, lidargone/LF against clean/FCOS: mAP difference -0.0001 [-0.0033, -0.0001] -> worse
+[2026-12-13 20:00:33Z] val_all, two-part test, part 1, clean/BF against clean/BFL: mAP difference +0.0311 [+0.0193, +0.0465] -> beats it
+[2026-12-13 20:00:33Z] val_all, two-part test, part 1, clean/BF against clean/CP: mAP difference +0.1597 [+0.1249, +0.1898] -> beats it
+[2026-12-13 20:00:33Z] val_all, two-part test, part 1, clean/BF against clean/FCOS: mAP difference +0.3231 [+0.2980, +0.3721] -> beats it
+[2026-12-13 20:00:33Z] val_all, two-part test, part 2, camgone/BF against clean/BFL: mAP difference -0.0163 [-0.0248, -0.0068] -> worse
+[2026-12-13 20:00:33Z] val_all, two-part test, part 2, camgone/BF against clean/CP: mAP difference +0.1122 [+0.0772, +0.1416] -> better
+[2026-12-13 20:00:33Z] val_all, two-part test, part 2, camgone/BFz against clean/BFL: mAP difference -0.0349 [-0.0503, -0.0249] -> worse
+[2026-12-13 20:00:33Z] val_all, two-part test, part 2, camgone/BFz against clean/CP: mAP difference +0.0936 [+0.0592, +0.1216] -> better
+[2026-12-13 20:00:33Z] val_all, two-part test, part 2, lidargone/BF against clean/FCOS: mAP difference -0.3088 [-0.3633, -0.2829] -> worse
+[2026-12-13 20:00:33Z] val_all, two-part test, part 1, clean/LF against clean/CP: mAP difference +0.0031 [+0.0018, +0.0048] -> beats it
+[2026-12-13 20:00:33Z] val_all, two-part test, part 1, clean/LF against clean/FCOS: mAP difference +0.1665 [+0.1414, +0.2018] -> beats it
+[2026-12-13 20:00:33Z] val_all, two-part test, part 2, camgone/LF against clean/CP: mAP difference +0.0000 [+0.0000, +0.0000] -> equal by construction
+[2026-12-13 20:00:33Z] val_all, two-part test, part 2, lidargone/LF against clean/FCOS: mAP difference -0.0054 [-0.0091, -0.0023] -> worse
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 1, clean/BF against clean/BFL: mAP difference +0.0339 [+0.0134, +0.1044] -> beats it
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 1, clean/BF against clean/CP: mAP difference +0.1447 [+0.1410, +0.1523] -> beats it
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 1, clean/BF against clean/FCOS: mAP difference +0.2675 [+0.1736, +0.2737] -> beats it
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 2, camgone/BF against clean/BFL: mAP difference -0.0160 [-0.0188, -0.0145] -> worse
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 2, camgone/BF against clean/CP: mAP difference +0.0948 [+0.0333, +0.1088] -> better
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 2, camgone/BFz against clean/BFL: mAP difference -0.0067 [-0.0142, +0.0173] -> no loss shown
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 2, camgone/BFz against clean/CP: mAP difference +0.1041 [+0.0651, +0.1134] -> better
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 2, lidargone/BF against clean/FCOS: mAP difference -0.2316 [-0.2431, -0.2316] -> worse
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 1, clean/LF against clean/CP: mAP difference +0.0025 [+0.0002, +0.0030] -> beats it
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 1, clean/LF against clean/FCOS: mAP difference +0.1252 [+0.0216, +0.1357] -> beats it
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 2, camgone/LF against clean/CP: mAP difference +0.0000 [+0.0000, +0.0000] -> equal by construction
+[2026-12-13 20:00:33Z] val_not_blob01, two-part test, part 2, lidargone/LF against clean/FCOS: mAP difference -0.0001 [-0.0033, -0.0001] -> worse
+[2026-12-13 20:00:33Z] run 20261213-step3-allval-pool-smoke-883d completed after 5.0 min; 119 output files

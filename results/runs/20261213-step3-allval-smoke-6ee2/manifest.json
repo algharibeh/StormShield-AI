@@ -1,0 +1,916 @@
+{
+  "run_id": "20261213-step3-allval-smoke-6ee2",
+  "started_utc": "2026-12-13T19:04:55",
+  "step": 3,
+  "gap": "Gap 1; D5b",
+  "description": "Step 3 on the validation keyframes of further blobs, one blob at a time: BEVFusion (camera + LiDAR, public checkpoint, inference only), its LiDAR-only model and CenterPoint with all sensors and under five sensor failures; the late-fusion files built with the existing merge; devkit and match tables per blob. The pooled scoring is a separate run.",
+  "notebook": "colab/step3_all_validation.ipynb",
+  "scripts": {
+    "commit": "3e7210094211911d3f5607369b7a330e6632749d",
+    "dirty": false,
+    "remote": "https://github.com/algharibeh/StormShield-AI.git"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "ram_gb": 13.3,
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "libraries": {
+      "absl-py": "2.5.1",
+      "addict": "2.4.0",
+      "annotated-types": "0.8.0",
+      "asttokens": "3.0.2",
+      "attrs": "26.1.0",
+      "black": "26.12.0",
+      "blinker": "1.9.0",
+      "cachetools": "8.0.5",
+      "ccimport": "0.4.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "comm": "0.2.3",
+      "ConfigArgParse": "1.10.2",
+      "contourpy": "1.3.3",
+      "cumm-cu120": "0.4.11",
+      "cycler": "0.12.1",
+      "dash": "4.5.2",
+      "descartes": "1.1.0",
+      "executing": "2.3.0",
+      "fastjsonschema": "2.22.3",
+      "filelock": "4.5.3",
+      "fire": "0.7.1",
+      "flake8": "7.5.0",
+      "Flask": "3.1.3",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "grpcio": "1.86.0",
+      "idna": "3.22",
+      "ImageIO": "2.38.2",
+      "importlib_metadata": "10.2.0",
+      "iniconfig": "2.3.1",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "ipywidgets": "8.1.9",
+      "itsdangerous": "2.2.0",
+      "janus": "2.1.1",
+      "jedi": "0.20.2",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyter_core": "5.9.1",
+      "jupyterlab_widgets": "3.0.17",
+      "kiwisolver": "1.5.1",
+      "lark": "1.3.1",
+      "lazy-importer": "0.1.0",
+      "lazy-loader": "0.6",
+      "llvmlite": "0.50.0",
+      "lyft-dataset-sdk": "0.0.8",
+      "Markdown": "3.11.4",
+      "markdown-it-py": "4.3.0",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "matplotlib-inline": "0.2.2",
+      "mccabe": "0.7.0",
+      "mdurl": "0.1.2",
+      "mmcv": "2.1.0",
+      "mmdet": "3.2.0",
+      "mmdet3d": "1.4.0",
+      "mmengine": "0.10.4",
+      "model-index": "0.1.11",
+      "mpmath": "1.3.0",
+      "mypy_extensions": "1.2.0",
+      "narwhals": "2.31.0",
+      "nbformat": "5.11.1",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.6.1",
+      "ninja": "1.13.2",
+      "numba": "0.68.1",
+      "numpy": "1.26.4",
+      "nuscenes-devkit": "1.2.0",
+      "nvidia-cublas-cu12": "12.1.3.1",
+      "nvidia-cuda-cupti-cu12": "12.1.105",
+      "nvidia-cuda-nvrtc-cu12": "12.1.105",
+      "nvidia-cuda-runtime-cu12": "12.1.105",
+      "nvidia-cudnn-cu12": "8.9.2.26",
+      "nvidia-cufft-cu12": "11.0.2.54",
+      "nvidia-curand-cu12": "10.3.2.106",
+      "nvidia-cusolver-cu12": "11.4.5.107",
+      "nvidia-cusparse-cu12": "12.1.0.106",
+      "nvidia-nccl-cu12": "2.18.1",
+      "nvidia-nvjitlink-cu12": "12.9.86",
+      "nvidia-nvtx-cu12": "12.1.105",
+      "open3d": "0.20.0",
+      "opencv-python": "4.11.0.86",
+      "opencv-python-headless": "4.11.0.86",
+      "opendatalab": "0.0.10",
+      "openmim": "0.3.9",
+      "openxlab": "0.0.11",
+      "ordered-set": "4.1.0",
+      "packaging": "26.4",
+      "pandas": "3.0.6",
+      "parameterized": "0.9.0",
+      "parso": "0.8.8",
+      "pathspec": "1.1.1",
+      "pccm": "0.4.16",
+      "pexpect": "4.9.0",
+      "pillow": "13.0.0",
+      "pip": "26.3.1",
+      "platformdirs": "4.14.10",
+      "plotly": "7.2.0",
+      "pluggy": "1.7.0",
+      "plyfile": "1.1.3",
+      "portalocker": "4.4.2",
+      "prompt_toolkit": "3.0.53",
+      "protobuf": "7.37.0",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pybind11": "3.1.0",
+      "pycocotools": "2.0.11",
+      "pycodestyle": "2.15.0",
+      "pycryptodome": "4.8.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyflakes": "4.1.0",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pyquaternion": "0.9.9",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pytokens": "0.4.1",
+      "PyYAML": "6.0.4",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.9.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "setuptools": "69.5.1",
+      "shapely": "2.0.7",
+      "six": "1.17.0",
+      "spconv-cu120": "2.3.6",
+      "stack-data": "0.6.3",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tensorboard": "2.22.0",
+      "tensorboard-data-server": "0.7.2",
+      "termcolor": "3.4.0",
+      "terminaltables": "3.1.10",
+      "threadpoolctl": "3.8.0",
+      "tifffile": "2026.3.3",
+      "torch": "2.1.2",
+      "torchvision": "0.16.2",
+      "tqdm": "4.70.1",
+      "traitlets": "5.16.1",
+      "trimesh": "5.2.5",
+      "triton": "2.1.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "wcwidth": "0.9.6",
+      "Werkzeug": "3.1.9",
+      "wheel": "0.48.0",
+      "widgetsnbextension": "4.0.16",
+      "yapf": "0.43.0",
+      "zipp": "4.1.2"
+    }
+  },
+  "settings": {
+    "blobs": [
+      5
+    ],
+    "frames": 60,
+    "split": "val",
+    "eval_config": "detection_cvpr_2019",
+    "conditions": {
+      "cam_black": "cameras removed: every pixel of the six images set to 0 before normalisation",
+      "cam_featzero": "cameras removed, branch-output variant: the camera bird's-eye-view map set to zero before the fusion layer",
+      "clean": "all sensors; the public test pipeline unchanged",
+      "lidar_none": "LiDAR removed: the point cloud holds no point",
+      "sw1": "LiDAR on a single sweep: sweeps_num 9 -> 1 in LoadPointsFromMultiSweeps (keyframe plus one earlier sweep)",
+      "thin25": "LiDAR thinned to 25 %: exactly a quarter of the aggregated points kept, uniformly at random",
+      "thin_pilot": "LiDAR thinned as in the earlier degradation measurement: PointSample(num_points=0.25), which keeps a random fraction between 25 % and 100 % of the points of each keyframe"
+    },
+    "systems": {
+      "BF": "BEVFusion, camera + LiDAR (feature-level fusion, public checkpoint)",
+      "BFz": "BEVFusion, camera + LiDAR, with the camera bird's-eye-view map set to zero",
+      "BFL": "BEVFusion's LiDAR-only model (public checkpoint)",
+      "CP": "CenterPoint, LiDAR only (the late fusion's LiDAR detector)",
+      "FCOS": "FCOS3D, cameras only (the late fusion's camera detector)",
+      "LF": "late fusion: CenterPoint boxes merged with FCOS3D boxes (LiDAR-primary merge)",
+      "LFRv": "late fusion with radar velocity blended into the boxes"
+    },
+    "groups": {
+      "clean": "all sensors working",
+      "camgone": "cameras removed",
+      "lidargone": "LiDAR removed",
+      "sw1": "LiDAR on a single sweep",
+      "thinpilot": "LiDAR thinned as in the earlier measurement (a random 25 to 100 % of the points per keyframe)",
+      "thin25": "LiDAR thinned to exactly 25 % of the points"
+    },
+    "passes": [
+      "BF:clean",
+      "BFL:clean",
+      "BF:cam_black",
+      "BF:cam_featzero",
+      "BF:lidar_none",
+      "BF:sw1",
+      "BFL:sw1",
+      "BF:thin_pilot",
+      "BFL:thin_pilot",
+      "BF:thin25",
+      "BFL:thin25",
+      "CP:thin25",
+      "CP:sw1",
+      "CP:thin_pilot"
+    ],
+    "late_fusion_files": "clean/LF, clean/LFRv, clean/CP and clean/FCOS from the existing archive of each blob; every other late-fusion file is built in this run",
+    "late_fusion_merge": "LiDAR-primary, fuse.nms_center, raw scores, at most 500 boxes per keyframe",
+    "radar_velocity_under_degraded_lidar": {
+      "sw1": {
+        "condition": "sw1",
+        "blend_weight": 0.8,
+        "fitted": "on the training frames of blob 01, earlier; fixed here"
+      },
+      "thinpilot": {
+        "condition": "thin_pilot",
+        "blend_weight": 0.1,
+        "fitted": "on the training frames of blob 01, earlier; fixed here"
+      }
+    },
+    "audit": "on the first blob of the run",
+    "range_slices": [
+      "min0_max0",
+      "min30_max0"
+    ],
+    "check_resamples": 20,
+    "plan": "docs/STEP3_PLAN.md",
+    "extension": "docs/STEP3_EXTENSION.md"
+  },
+  "seeds": {
+    "check_bootstrap": 20261206,
+    "detector_passes": 0
+  },
+  "nuscenes_blobs": [
+    5
+  ],
+  "inputs": [
+    {
+      "name": "StormShield-AI/docs/STEP3_PLAN.md",
+      "bytes": 10665,
+      "sha256": "8e580fa98166fae7cf9ade4f555e7d7026075386d36c42956eecc86143fd966a",
+      "note": "definitions, comparisons, verdict rules and expectations, committed before the run"
+    },
+    {
+      "name": "StormShield-AI/docs/STEP3_EXTENSION.md",
+      "bytes": 10366,
+      "sha256": "a85815da705f4e3400b79d05e210b46efb4b0fe7ed1614157bbbbb57812ef097",
+      "note": "definitions, comparisons, verdict rules and expectations, committed before the run"
+    },
+    {
+      "name": "fused_blob05.tar.xz",
+      "bytes": 8297624,
+      "sha256": "255db364a7e7db2e4eff625da82c33b697edbdd8a7753ac8cc4ac922e48abb84",
+      "note": "result files of the earlier late-fusion measurements"
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "bevfusion_lidar-cam_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-5239b1af.pth",
+      "bytes": 167113973,
+      "sha256": "e68c6c084d8971f4f879751b0ed3981f575c24ee3cf385a1e39197c26a9bb3ab",
+      "address": "https://download.openmmlab.com/mmdetection3d/v1.1.0_models/bevfusion/bevfusion_lidar-cam_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-5239b1af.pth"
+    },
+    {
+      "name": "bevfusion_lidar_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-2628f933.pth",
+      "bytes": 46332893,
+      "sha256": "2628f933277774e194932815ea1a5d66a0bd9f69ebc8d9040e8c92760bb6652e",
+      "address": "https://download.openmmlab.com/mmdetection3d/v1.1.0_models/bevfusion/bevfusion_lidar_voxel0075_second_secfpn_8xb4-cyclic-20e_nus-3d-2628f933.pth"
+    },
+    {
+      "name": "centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth",
+      "bytes": 24154629,
+      "sha256": "191a38226d2ce990f26cc3f78c454310cc562d81d29e86d8ca8fa39c0a44215d",
+      "address": "https://download.openmmlab.com/mmdetection3d/v1.0.0_models/centerpoint/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "log.txt",
+      "bytes": 56186,
+      "sha256": "43f7360992662ab3cf1c1294f712f08749b957de43cfb43cb913b10987dd3365"
+    },
+    {
+      "path": "raw/audit_rows.json",
+      "bytes": 3262,
+      "sha256": "25a74f833200a19ee0a38b65933fffc0e81f8ca1f825d99c1016cd8ff337ff5e"
+    },
+    {
+      "path": "raw/pass_rows.json",
+      "bytes": 5889,
+      "sha256": "6718c7c8b311aa99a02c6966a10c037d7809b02c0d7ad95412269bb84f4ed987"
+    },
+    {
+      "path": "raw/check/blob05/plan.json",
+      "bytes": 4470,
+      "sha256": "d089abd1fd96fc30caf879a768ac6b0cbe90133e38bc0b1d65910864281ed033"
+    },
+    {
+      "path": "raw/check/blob05/raw/replicates/blob05__min0_max0.npz",
+      "bytes": 7672,
+      "sha256": "9ae2bff9e38654e36b0f9bc4815c5c2c5247a129f9ea89406c8cc92f890a3813"
+    },
+    {
+      "path": "raw/check/blob05/raw/replicates/blob05__min30_max0.npz",
+      "bytes": 6989,
+      "sha256": "8d29b6228f70b4ccad08d707b3326b327bdf7db936728257b0caa06405d0b5d1"
+    },
+    {
+      "path": "raw/check/blob05/summary/check_against_devkit.csv",
+      "bytes": 31693,
+      "sha256": "d7c231db025cc7bdf7bf4180b20355bd91a13890ac029a4cf274f72523a3ff37"
+    },
+    {
+      "path": "raw/check/blob05/summary/populations.csv",
+      "bytes": 580,
+      "sha256": "09a14a523e29c9371ad2e6b010b42bd88647cfdc3cf58c27c7d2f7959e31153f"
+    },
+    {
+      "path": "raw/check/blob05/summary/systems.csv",
+      "bytes": 159746,
+      "sha256": "ea91e54baa5f9e0cc7d116a287827643eef0e3c8042e9fcae45ac33b13cce2de"
+    },
+    {
+      "path": "raw/audit/blob05/BF_cam_black.csv",
+      "bytes": 2836,
+      "sha256": "c6e832d16ecf01b9800ee83d8ded28d3b6ff77b056512b0b798886ad2c3c0e53"
+    },
+    {
+      "path": "raw/audit/blob05/BF_cam_featzero.csv",
+      "bytes": 3242,
+      "sha256": "4f8b13d887783fcb663e586104288f504d80b385cf883a5c51bb8112427e8138"
+    },
+    {
+      "path": "raw/audit/blob05/BF_lidar_none.csv",
+      "bytes": 3096,
+      "sha256": "2f233249e0d10f1fa3a4c1676088a06ea07238493f9be07b37ea2b7d37fea569"
+    },
+    {
+      "path": "raw/audit/blob05/BF_sw1.csv",
+      "bytes": 3321,
+      "sha256": "a55b8ad71189cefe2e1a9c9cf572aef082cb307fb0fd74b0f8cf41c835ea49f1"
+    },
+    {
+      "path": "raw/audit/blob05/BF_thin25.csv",
+      "bytes": 3394,
+      "sha256": "75da41f146d94acf462b7763f460441b2d111a5c3a2e591355d07a3e73db3d57"
+    },
+    {
+      "path": "raw/audit/blob05/BF_thin_pilot.csv",
+      "bytes": 3494,
+      "sha256": "58bbc663cd6720b46067b74fe4dcb932d83f887b98289c297037489aae0f0ebc"
+    },
+    {
+      "path": "raw/audit/blob05/CP_sw1.csv",
+      "bytes": 2391,
+      "sha256": "1eb3021954337919c13d9efce4057e2fbb105be041a80287f66f546bb21520a8"
+    },
+    {
+      "path": "raw/audit/blob05/CP_thin25.csv",
+      "bytes": 2369,
+      "sha256": "ede821ceb5ee038138fd268f6a64a3f9c0dd6acb8a7e01d63fd3bb43c3278dea"
+    },
+    {
+      "path": "raw/audit/blob05/CP_thin_pilot.csv",
+      "bytes": 2547,
+      "sha256": "d10b32b8dabce96ae96b8fa0ea19b7d9d878b348264ccbb2755f1f331a4cf0af"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BF__min0_max0.npz",
+      "bytes": 99878,
+      "sha256": "f05ee2725bf72e1ea9b39289efb485a5f9bfcb62460e35c5471e8ba364a5b1f9"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BF__min30_max0.npz",
+      "bytes": 32341,
+      "sha256": "b2f2a93ba9c95788d972ca26cf79839d943500ab161a439401ac8627fa0a515a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BFz__min0_max0.npz",
+      "bytes": 92226,
+      "sha256": "852bdbb39153b3e01c9d0d19953046d125e6ac6fc3aeaae0d1368d998d2317fa"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BFz__min30_max0.npz",
+      "bytes": 29186,
+      "sha256": "463210ed40501a47359a98526104681de4bf3b70ced9f891c652c0509b42c15a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-LF__min0_max0.npz",
+      "bytes": 104850,
+      "sha256": "1988e258a1fde0a21dd416fc3068527793606f255cef7bf154845dbdd7a79757"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-LF__min30_max0.npz",
+      "bytes": 38553,
+      "sha256": "95ad0a3271dc56865c3595c7d94652ce8b0f02940fe9c18a9b97971766ed04a3"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BFL__min0_max0.npz",
+      "bytes": 103828,
+      "sha256": "9644c8bb57da46f7092df654c14c6e5462fc349d69429071d091a94f762bfbaa"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BFL__min30_max0.npz",
+      "bytes": 36264,
+      "sha256": "3557e25531a14eef6df382f314fd4706f3bc11351adc3714c6a79481a522c65d"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BF__min0_max0.npz",
+      "bytes": 104460,
+      "sha256": "e3fe86a6719f5a99278a472872e28e4abbc5f842ac459b6a85e8e63b398aaa2b"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BF__min30_max0.npz",
+      "bytes": 35688,
+      "sha256": "d3d5256a2b916f1928a02107fdf4a0add97b0037d3aebc3e0d51d106dd666aac"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-CP__min0_max0.npz",
+      "bytes": 104851,
+      "sha256": "3dddd8570799081e50c06fd85264c6070baab9bb7a2b3f6a02314daf6ce96128"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-CP__min30_max0.npz",
+      "bytes": 38554,
+      "sha256": "a93523dd783b6c72b6f60872e38301e850a7fbbf81109562eb84b5e47916445c"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-FCOS__min0_max0.npz",
+      "bytes": 83159,
+      "sha256": "857488db0f6d51fe93619ea730fa915a0282f9cb0c6dd4ed65f85294296bb3bf"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-FCOS__min30_max0.npz",
+      "bytes": 27401,
+      "sha256": "0f72627a83963d07e83348ae64ee022844381290e8260dff5139e8804d9ad4c6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LFRv__min0_max0.npz",
+      "bytes": 117462,
+      "sha256": "64b859b52e480038651bda97cfd613881ff5e08c9fca3e84213244dde3eb2f42"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LFRv__min30_max0.npz",
+      "bytes": 45031,
+      "sha256": "abbae29c84918b8aefa9952661afc3af7dfed14312187af383a9149a926073ac"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LF__min0_max0.npz",
+      "bytes": 117197,
+      "sha256": "dd4db129b81984fbe04d22ae9287998336c26b286623c44f9c762c67631d6c93"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LF__min30_max0.npz",
+      "bytes": 45001,
+      "sha256": "bee53c38432ab1705e84bd565cd9798c8e54aa2af956ee876ef6fae7f1c54684"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-BF__min0_max0.npz",
+      "bytes": 70655,
+      "sha256": "181e4c667b3ded2c8acc41d674c883ca5be37fd5f9da6fc6084a494fc3815c8a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-BF__min30_max0.npz",
+      "bytes": 31513,
+      "sha256": "85d5670221f0feb72c53d4f5559e0e40de856df064c4bde9aeb5b21b5f78a7f2"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-LF__min0_max0.npz",
+      "bytes": 74297,
+      "sha256": "aa24094a102ea1bab064227710faf7c4a5f59e1945c8c76f2022ad8f41170a6f"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-LF__min30_max0.npz",
+      "bytes": 25286,
+      "sha256": "caf6d4fbd8195b300b23881615847d3cf3aefa644fd46730b2998faaf55c1575"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BFL__min0_max0.npz",
+      "bytes": 104107,
+      "sha256": "440c4f80c8c04f9a793b05c65987505b2d18c36488cff9bc94ea47aa31ec6d25"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BFL__min30_max0.npz",
+      "bytes": 36092,
+      "sha256": "ff3e0c385b661675e694e5ba081a5f13d2ae8658a631bdd1e37cc64a12829c32"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BF__min0_max0.npz",
+      "bytes": 104918,
+      "sha256": "7e53d8d78ce847a9e7b1a3749527c5f843b021487c9855862e6f86025213ac55"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BF__min30_max0.npz",
+      "bytes": 36294,
+      "sha256": "ef079203c6138d708c6209ecc9a8b747f37e992c75bfbc192be7e56fb43a6af3"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-CP__min0_max0.npz",
+      "bytes": 101021,
+      "sha256": "f0011e9cc90cec6a790083d20d2931f01f696b0e62e293be767c9be32cc3337d"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-CP__min30_max0.npz",
+      "bytes": 38077,
+      "sha256": "f7e91497a99e72f431f6749a7be31665db099b79a3741ee7ba44e3a89d663463"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LFRv__min0_max0.npz",
+      "bytes": 117694,
+      "sha256": "2d50502e8145c0553b080f444c20c8697487c7ce214f73cbcfc434c0f74e9b99"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LFRv__min30_max0.npz",
+      "bytes": 46062,
+      "sha256": "557394620438728650978d39c49486555e9bee3148dd77837462ba32baeda7f6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LF__min0_max0.npz",
+      "bytes": 117615,
+      "sha256": "ec5c5daca2c1ddf756050692679ac5ad5d294cbf7a63f9ae4ba49cd4c641209a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LF__min30_max0.npz",
+      "bytes": 46063,
+      "sha256": "b2cfa1854c85eb0addfc61bf3921ea987324f087a1f06b0bffdc44de79c607aa"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BFL__min0_max0.npz",
+      "bytes": 103953,
+      "sha256": "8b0f6697f63930cbfde588179b909035d8bb7d1d183c90a5e95188efd583c078"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BFL__min30_max0.npz",
+      "bytes": 35523,
+      "sha256": "2eaef3e2097ed3584c26b915acf55760cec394249ee394b28e267ef6c862831e"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BF__min0_max0.npz",
+      "bytes": 105591,
+      "sha256": "4cefdcc89c20d9bf73a709e76c3c11f6fb05571bbafe8d465710bf8bd0631b67"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BF__min30_max0.npz",
+      "bytes": 35773,
+      "sha256": "f9bae35b6e5c205fb9f171b477b5974944a9b7ba9c535dfac2bd5ca54eb1d3dd"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-CP__min0_max0.npz",
+      "bytes": 94986,
+      "sha256": "f27af4a250d85b7a3d744b532057dd8d4825172b1c453bf0c3a929b7fe8d9fb6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-CP__min30_max0.npz",
+      "bytes": 34410,
+      "sha256": "0bd94bf975f90301aa40ed7e3b378e224e55593a71ddb3fa5a801b21945519fb"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-LF__min0_max0.npz",
+      "bytes": 111739,
+      "sha256": "d4607c7696150292dead0737a5fd69e006964f4b6204840e170c7837de737bf3"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-LF__min30_max0.npz",
+      "bytes": 42684,
+      "sha256": "5dbe86680be7fbcfe01e489ec8cd94e09c4880f7f0f6c07f36fbb408cb13440f"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BFL__min0_max0.npz",
+      "bytes": 104891,
+      "sha256": "e0771a9ad73aa0804e2a81f3bcd7c8683a374d5792a82bddb3cd296bd6c5ec78"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BFL__min30_max0.npz",
+      "bytes": 36158,
+      "sha256": "689fc1ae60bc44f87c02133617e7ab52a68516d892a7b2e8de1332981a277b19"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BF__min0_max0.npz",
+      "bytes": 105123,
+      "sha256": "6f35cb6f5d366e3ae985de32c0bbac502f27fbc4548dbe0507cbeb105e05ee83"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BF__min30_max0.npz",
+      "bytes": 35799,
+      "sha256": "47509dc93c0879f17d2bb8d4a3c0617839daaf0e61acb4bf829fdc9bc3dedf9a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-CP__min0_max0.npz",
+      "bytes": 100837,
+      "sha256": "b91a75b24c4c4ea3f44eb998ebe1fc2758ecc4e95bccab053ac5dc7d635ce6d4"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-CP__min30_max0.npz",
+      "bytes": 36683,
+      "sha256": "b48714334a949fbbe7a30f48fb58f0135602c926fa2bc39312dc66d5e08fd6e6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LFRv__min0_max0.npz",
+      "bytes": 115905,
+      "sha256": "039eedd6e3851df7c5c32ac24accfc1d9748d92b039ed1f33702a55c69dc494b"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LFRv__min30_max0.npz",
+      "bytes": 44419,
+      "sha256": "03aafe5c150ba97ddf2ed9fbf09b3e7f916ea8629750e29a2665e5b4f5fcd4b9"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LF__min0_max0.npz",
+      "bytes": 115664,
+      "sha256": "526176a1d3143df2ba524d38ad5d3d0e76d412f9e2bc46287fc2cb02d8087fcc"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LF__min30_max0.npz",
+      "bytes": 44389,
+      "sha256": "539aff4e35adc6699bcf89b1de8a57c2cc685506c62d2867a5eed945f08ca94d"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_clean.info.json",
+      "bytes": 518,
+      "sha256": "d481cd52c50cfa94beebc8d5598e843e087f00f90abb0cf65da6c5520504eae0"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_clean.json.gz",
+      "bytes": 1141541,
+      "sha256": "ae08108f1690646b4398545eaf07c8911ceb06e5dc125eba83b72354875473ea"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_sw1.info.json",
+      "bytes": 574,
+      "sha256": "7c9d7bbf796a1869cbc7b005b11cd09d662fbc2abb234de27a4e359b4ffecfcf"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_sw1.json.gz",
+      "bytes": 1188477,
+      "sha256": "b4a96d99a323813eb7c53a821376d06102086bbc6884cdb3bef3f5caf736f940"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_thin25.info.json",
+      "bytes": 581,
+      "sha256": "f74284b66c105a3aef87dc77bb7e670c65719836c264aa18dd1f33e6e8eb384e"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_thin25.json.gz",
+      "bytes": 1227992,
+      "sha256": "a0b528b7408c58f98a76bf3313b76106a331edea3434df21d51efd73c7779ba4"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_thin_pilot.info.json",
+      "bytes": 663,
+      "sha256": "dc8f83f307f93a305cab73572ef943a1e9f01d3d852a060f8fa43ca683da7a42"
+    },
+    {
+      "path": "raw/detections/blob05/BFL_thin_pilot.json.gz",
+      "bytes": 1180835,
+      "sha256": "ceffe7af82d83328bb498ada3ec48bde448b42bdbb9f3eeb1f0ec85ba32e82c4"
+    },
+    {
+      "path": "raw/detections/blob05/BF_cam_black.info.json",
+      "bytes": 628,
+      "sha256": "853ea848af3ba09bc2d1e9620d705e0a4ae34ab44929d787db877ccb742089f8"
+    },
+    {
+      "path": "raw/detections/blob05/BF_cam_black.json.gz",
+      "bytes": 1059463,
+      "sha256": "74d6f9e543e12cbf484f8789583f05296ff37ded0eda8df34a5305d39d5e95a3"
+    },
+    {
+      "path": "raw/detections/blob05/BF_cam_featzero.info.json",
+      "bytes": 656,
+      "sha256": "7da1aea2bc4bb229d3f2f5fb8e6f45c3b4853a4050f06b8824380f11c5acfcfe"
+    },
+    {
+      "path": "raw/detections/blob05/BF_cam_featzero.json.gz",
+      "bytes": 879959,
+      "sha256": "07b6dd9927579979a28d686c2899b746077271f9de7e1ec5c5b04398105a4f3b"
+    },
+    {
+      "path": "raw/detections/blob05/BF_clean.info.json",
+      "bytes": 577,
+      "sha256": "2ff181cf411343946f5fc82446ff3bda128cd847a84cadc9f89e6e0ef8a1ae9a"
+    },
+    {
+      "path": "raw/detections/blob05/BF_clean.json.gz",
+      "bytes": 1143357,
+      "sha256": "a5cde53b87cae9070dbf0e314eabb617c76f2da67f02058625f4652c467a4c5f"
+    },
+    {
+      "path": "raw/detections/blob05/BF_lidar_none.info.json",
+      "bytes": 611,
+      "sha256": "2f6355cc0308d2cfc31560faaba0ae2c7b78c4c89228c4b9bc9a62735e2c5800"
+    },
+    {
+      "path": "raw/detections/blob05/BF_lidar_none.json.gz",
+      "bytes": 1393481,
+      "sha256": "0c46505d35cd694807f51e0c94f9a60146d2308d914bb4c7a06d76be25d4da53"
+    },
+    {
+      "path": "raw/detections/blob05/BF_sw1.info.json",
+      "bytes": 634,
+      "sha256": "71520f150f8f8d5166f2054ad8ee098a49e84f08dc059c60dfd16f4b32b97531"
+    },
+    {
+      "path": "raw/detections/blob05/BF_sw1.json.gz",
+      "bytes": 1171564,
+      "sha256": "25210615a284dadbd79f90a5e0d885abdc190ff4335e0099e4a12bb0e227fa42"
+    },
+    {
+      "path": "raw/detections/blob05/BF_thin25.info.json",
+      "bytes": 641,
+      "sha256": "1aa67d1daa336981c6cdfb843ff5bd209efdede3eb31b3f0605ee3617dff1d55"
+    },
+    {
+      "path": "raw/detections/blob05/BF_thin25.json.gz",
+      "bytes": 1217028,
+      "sha256": "4303591ce7457d55de296a335e0e7f0e9f7fd039a22847c436607f18aa1af970"
+    },
+    {
+      "path": "raw/detections/blob05/BF_thin_pilot.info.json",
+      "bytes": 723,
+      "sha256": "79ccc8aec6e2edc0fc9485ff11b9c8c2e79eb0d405c215ccf0fbc16c895a0869"
+    },
+    {
+      "path": "raw/detections/blob05/BF_thin_pilot.json.gz",
+      "bytes": 1173345,
+      "sha256": "e80f57445fabd10caecba1cc9225f40ceb56bc91750371392fea7089153957e7"
+    },
+    {
+      "path": "raw/detections/blob05/CP_sw1.info.json",
+      "bytes": 605,
+      "sha256": "c890d597bf9f154c5e541db98ef7cd05c52660880fe421fb0aa48b6639648883"
+    },
+    {
+      "path": "raw/detections/blob05/CP_sw1.json.gz",
+      "bytes": 1272808,
+      "sha256": "7a4988fc29bdefd02b0f3c96aeca6a700962c220d58b0dc390169b259f3fd1a5"
+    },
+    {
+      "path": "raw/detections/blob05/CP_thin25.info.json",
+      "bytes": 612,
+      "sha256": "9b42a5b371370d9af744ebbc1e3bba99d22aa2cce3f2c039d1ee472e657a37ef"
+    },
+    {
+      "path": "raw/detections/blob05/CP_thin25.json.gz",
+      "bytes": 1114816,
+      "sha256": "268a6b3bbe87e22e4fd800924e095556aef90684483b6aee3e7820c306743c54"
+    },
+    {
+      "path": "raw/detections/blob05/CP_thin_pilot.info.json",
+      "bytes": 694,
+      "sha256": "bb147dc16bd1ef6683de8a5e57cb07d1f4ae6bc5d68f11f0e7a5f6123a6cfd8b"
+    },
+    {
+      "path": "raw/detections/blob05/CP_thin_pilot.json.gz",
+      "bytes": 1175146,
+      "sha256": "1afa7b6e5e1f30ef61170633e1fa7175a4ef67daca3170709db2829437b37a30"
+    },
+    {
+      "path": "raw/detections/blob05/LFRv_sw1.json.gz",
+      "bytes": 1631034,
+      "sha256": "eba4c80a85868c79d35d5eea0b9447dda4b91fdca510adfc1717d962b32d6f6f"
+    },
+    {
+      "path": "raw/detections/blob05/LFRv_thin_pilot.json.gz",
+      "bytes": 1536912,
+      "sha256": "60514c444284873fa61eb4f15edc4081a28eb3e11f0aae6f1ff0d0e45db0bda8"
+    },
+    {
+      "path": "raw/devkit/eval_s3b05/summary_min0_max0_all.json",
+      "bytes": 66452,
+      "sha256": "545c2c336ffdae7d312eafedded5f7a8df6b0e635b093f6cf31086a937cd4588"
+    },
+    {
+      "path": "raw/devkit/eval_s3b05/summary_min30_max0_all.json",
+      "bytes": 62980,
+      "sha256": "31b882eac919e4857c4e03930eb1e8a683ab189084cd6f90acbe7386b2e25694"
+    },
+    {
+      "path": "raw/devkit/gate_blob05/summary_min0_max0_all.json",
+      "bytes": 5335,
+      "sha256": "b939742f4e285a10e4f58deac453d24d3dfc23feea30811667fad20a2c592ad1"
+    },
+    {
+      "path": "raw/blobs/blob05.json",
+      "bytes": 9171,
+      "sha256": "da24c83942a18377d1a1c6a0f43f4461ff8ac505e659d961ddde1c4e1a400461"
+    },
+    {
+      "path": "summary/blobs.csv",
+      "bytes": 452,
+      "sha256": "49ceb8da1acf240637c04cdb7609c1edbf5bdb41b1d88b5e9fd64b14382e607a"
+    },
+    {
+      "path": "summary/check_against_devkit.csv",
+      "bytes": 31693,
+      "sha256": "d7c231db025cc7bdf7bf4180b20355bd91a13890ac029a4cf274f72523a3ff37"
+    },
+    {
+      "path": "summary/condition_audit.csv",
+      "bytes": 1780,
+      "sha256": "d74fa258e62e79f8fb1b65fe560bd11af3cf7f31c67ababc7bbf0070f6bd76e8"
+    },
+    {
+      "path": "summary/detector_passes.csv",
+      "bytes": 3500,
+      "sha256": "fa5e81c86151223b0d51e79f07b00df74d5d77706e6cbe63e5ef6b6a3766adab"
+    },
+    {
+      "path": "summary/devkit_full_range.csv",
+      "bytes": 1821,
+      "sha256": "394b0567315a217b27cff2645973c2ea0e5f61b6b435759bfcddc9c4241ca054"
+    }
+  ],
+  "status": "completed",
+  "sparse_convolution": {
+    "library": "spconv",
+    "version": "2.3.6",
+    "cumm": "0.4.11",
+    "registered_in_mmdet3d": true
+  },
+  "bevfusion_operations": {
+    "built_in_this_run": true,
+    "command": "python projects/BEVFusion/setup.py develop",
+    "toolkit": {
+      "cuda_home": "/usr/local/cuda-12.5",
+      "nvcc": "Build cuda_12.5.r12.5/compiler.34385749_0",
+      "torch_cuda": "12.1",
+      "packages_installed": [
+        "cuda-nvcc-12-5",
+        "cuda-cudart-dev-12-5"
+      ],
+      "host_compiler": [
+        "g++-11 (Ubuntu 11.5.0-1ubuntu1~24.04.1) 11.5.0"
+      ]
+    },
+    "libraries": [
+      {
+        "name": "bev_pool_ext.cpython-311-x86_64-linux-gnu.so",
+        "bytes": 9269264,
+        "sha256": "6046c7beba30540edb1a0d076f656c2df116fd55aec73c5275456c951049f94f"
+      },
+      {
+        "name": "voxel_layer.cpython-311-x86_64-linux-gnu.so",
+        "bytes": 18395480,
+        "sha256": "bf9f46ebc6381ba11fa9b28aa71ae47b4e7abbe43919f1956cefed58547c71b4"
+      }
+    ]
+  },
+  "blobs_scored": {
+    "blob05": {
+      "keyframes": 60,
+      "scenes": 2,
+      "assembly": {
+        "keyframes": {
+          "detector_keyframes": 60,
+          "late_fusion_file_keyframes": 243,
+          "common": 60
+        },
+        "merge_reproduces_existing_file_keyframes": 60,
+        "late_fusion_without_cameras_equals_lidar_boxes_keyframes": 60,
+        "radar_file_holds_the_merged_boxes_keyframes": {
+          "sw1": 60,
+          "thin_pilot": 60
+        }
+      },
+      "checkpoint_check": {
+        "BEVFusion_L_mAP": 0.4716,
+        "CenterPoint_mAP": 0.3608,
+        "rule": "BEVFusion-L mAP at least 0.8 x CenterPoint mAP"
+      },
+      "check_against_devkit": {
+        "values": 250,
+        "largest_abs_diff": 7.771561172376096e-16,
+        "frame_counts_equal": true
+      },
+      "seconds": {
+        "fetch": 531.1,
+        "infos": 271.9,
+        "passes": 835.5,
+        "radar_fusion": 156.7,
+        "scoring": 505.1
+      }
+    }
+  },
+  "notes": "blobs 05: 60 keyframes, 14 detector passes per blob, 250 point estimates equal the devkit's; match tables for the pooled run; no interval is computed here",
+  "finished_utc": "2026-12-13T19:51:27",
+  "duration_min": 46.5
+}

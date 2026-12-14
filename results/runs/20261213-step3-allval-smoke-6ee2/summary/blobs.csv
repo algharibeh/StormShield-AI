@@ -1,0 +1,2 @@
+blob,keyframes,scenes,result_files,merge_reproduces_existing_file_keyframes,late_fusion_without_cameras_equals_lidar_boxes_keyframes,radar_file_holds_the_merged_boxes_keyframes,BEVFusion_L_mAP,CenterPoint_mAP,devkit_values_checked,largest_abs_diff,seconds_fetch,seconds_infos,seconds_passes,seconds_radar_fusion,seconds_scoring
+5,60,2,25,60,60,"{""sw1"": 60, ""thin_pilot"": 60}",0.4716,0.3608,250,7.771561172376096e-16,531.1,271.9,835.5,156.7,505.1

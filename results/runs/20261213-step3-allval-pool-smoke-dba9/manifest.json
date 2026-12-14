@@ -1,0 +1,1249 @@
+{
+  "run_id": "20261213-step3-allval-pool-smoke-dba9",
+  "started_utc": "2026-12-13T19:53:40",
+  "step": 3,
+  "gap": "Gap 1; D5b",
+  "description": "Step 3 pooled over validation blobs: scene bootstrap of BEVFusion and the late fusion with all sensors and under five sensor failures, from the match tables of the per-blob runs; two-part test of fusion against single sensors for all validation scenes, for the scenes outside blob 01 and for blob 01. Estimation.",
+  "notebook": "colab/step3_all_validation.ipynb",
+  "scripts": {
+    "commit": "3e7210094211911d3f5607369b7a330e6632749d",
+    "dirty": false,
+    "remote": "https://github.com/algharibeh/StormShield-AI.git"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "ram_gb": 13.3,
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "libraries": {
+      "absl-py": "2.5.1",
+      "addict": "2.4.0",
+      "annotated-types": "0.8.0",
+      "asttokens": "3.0.2",
+      "attrs": "26.1.0",
+      "bev_pool": "0.0.0",
+      "black": "26.12.0",
+      "blinker": "1.9.0",
+      "cachetools": "8.0.5",
+      "ccimport": "0.4.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "comm": "0.2.3",
+      "ConfigArgParse": "1.10.2",
+      "contourpy": "1.3.3",
+      "cumm-cu120": "0.4.11",
+      "cycler": "0.12.1",
+      "dash": "4.5.2",
+      "descartes": "1.1.0",
+      "executing": "2.3.0",
+      "fastjsonschema": "2.22.3",
+      "filelock": "4.5.3",
+      "fire": "0.7.1",
+      "flake8": "7.5.0",
+      "Flask": "3.1.3",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "grpcio": "1.86.0",
+      "idna": "3.22",
+      "ImageIO": "2.38.2",
+      "importlib_metadata": "10.2.0",
+      "iniconfig": "2.3.1",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "ipywidgets": "8.1.9",
+      "itsdangerous": "2.2.0",
+      "janus": "2.1.1",
+      "jedi": "0.20.2",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyter_core": "5.9.1",
+      "jupyterlab_widgets": "3.0.17",
+      "kiwisolver": "1.5.1",
+      "lark": "1.3.1",
+      "lazy-importer": "0.1.0",
+      "lazy-loader": "0.6",
+      "llvmlite": "0.50.0",
+      "lyft-dataset-sdk": "0.0.8",
+      "Markdown": "3.11.4",
+      "markdown-it-py": "4.3.0",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "matplotlib-inline": "0.2.2",
+      "mccabe": "0.7.0",
+      "mdurl": "0.1.2",
+      "mmcv": "2.1.0",
+      "mmdet": "3.2.0",
+      "mmdet3d": "1.4.0",
+      "mmengine": "0.10.4",
+      "model-index": "0.1.11",
+      "mpmath": "1.3.0",
+      "mypy_extensions": "1.2.0",
+      "narwhals": "2.31.0",
+      "nbformat": "5.11.1",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.6.1",
+      "ninja": "1.13.2",
+      "numba": "0.68.1",
+      "numpy": "1.26.4",
+      "nuscenes-devkit": "1.2.0",
+      "nvidia-cublas-cu12": "12.1.3.1",
+      "nvidia-cuda-cupti-cu12": "12.1.105",
+      "nvidia-cuda-nvrtc-cu12": "12.1.105",
+      "nvidia-cuda-runtime-cu12": "12.1.105",
+      "nvidia-cudnn-cu12": "8.9.2.26",
+      "nvidia-cufft-cu12": "11.0.2.54",
+      "nvidia-curand-cu12": "10.3.2.106",
+      "nvidia-cusolver-cu12": "11.4.5.107",
+      "nvidia-cusparse-cu12": "12.1.0.106",
+      "nvidia-nccl-cu12": "2.18.1",
+      "nvidia-nvjitlink-cu12": "12.9.86",
+      "nvidia-nvtx-cu12": "12.1.105",
+      "open3d": "0.20.0",
+      "opencv-python": "4.11.0.86",
+      "opencv-python-headless": "4.11.0.86",
+      "opendatalab": "0.0.10",
+      "openmim": "0.3.9",
+      "openxlab": "0.0.11",
+      "ordered-set": "4.1.0",
+      "packaging": "26.4",
+      "pandas": "3.0.6",
+      "parameterized": "0.9.0",
+      "parso": "0.8.8",
+      "pathspec": "1.1.1",
+      "pccm": "0.4.16",
+      "pexpect": "4.9.0",
+      "pillow": "13.0.0",
+      "pip": "26.3.1",
+      "platformdirs": "4.14.10",
+      "plotly": "7.2.0",
+      "pluggy": "1.7.0",
+      "plyfile": "1.1.3",
+      "portalocker": "4.4.2",
+      "prompt_toolkit": "3.0.53",
+      "protobuf": "7.37.0",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pybind11": "3.1.0",
+      "pycocotools": "2.0.11",
+      "pycodestyle": "2.15.0",
+      "pycryptodome": "4.8.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyflakes": "4.1.0",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pyquaternion": "0.9.9",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pytokens": "0.4.1",
+      "PyYAML": "6.0.4",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.9.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "setuptools": "69.5.1",
+      "shapely": "2.0.7",
+      "six": "1.17.0",
+      "spconv-cu120": "2.3.6",
+      "stack-data": "0.6.3",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tensorboard": "2.22.0",
+      "tensorboard-data-server": "0.7.2",
+      "termcolor": "3.4.0",
+      "terminaltables": "3.1.10",
+      "threadpoolctl": "3.8.0",
+      "tifffile": "2026.3.3",
+      "torch": "2.1.2",
+      "torchvision": "0.16.2",
+      "tqdm": "4.70.1",
+      "traitlets": "5.16.1",
+      "trimesh": "5.2.5",
+      "triton": "2.1.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "wcwidth": "0.9.6",
+      "Werkzeug": "3.1.9",
+      "wheel": "0.48.0",
+      "widgetsnbextension": "4.0.16",
+      "yapf": "0.43.0",
+      "zipp": "4.1.2"
+    }
+  },
+  "settings": {
+    "eval_config": "detection_cvpr_2019",
+    "systems": {
+      "BF": "BEVFusion, camera + LiDAR (feature-level fusion, public checkpoint)",
+      "BFz": "BEVFusion, camera + LiDAR, with the camera bird's-eye-view map set to zero",
+      "BFL": "BEVFusion's LiDAR-only model (public checkpoint)",
+      "CP": "CenterPoint, LiDAR only (the late fusion's LiDAR detector)",
+      "FCOS": "FCOS3D, cameras only (the late fusion's camera detector)",
+      "LF": "late fusion: CenterPoint boxes merged with FCOS3D boxes (LiDAR-primary merge)",
+      "LFRv": "late fusion with radar velocity blended into the boxes"
+    },
+    "groups": {
+      "clean": "all sensors working",
+      "camgone": "cameras removed",
+      "lidargone": "LiDAR removed",
+      "sw1": "LiDAR on a single sweep",
+      "thinpilot": "LiDAR thinned as in the earlier measurement (a random 25 to 100 % of the points per keyframe)",
+      "thin25": "LiDAR thinned to exactly 25 % of the points"
+    },
+    "B": 50,
+    "resampling_unit": "scene",
+    "interval": "95 % percentile",
+    "test": "two-sided paired bootstrap, centred",
+    "exploratory_adjustment": "Benjamini-Hochberg",
+    "primary_hypotheses": "none: every comparison is estimation",
+    "range_slices": [
+      "min0_max0",
+      "min30_max0"
+    ],
+    "pooling": "the match tables of the blobs are joined system by system, in ascending blob number; scenes are resampled over the whole population, not within blobs",
+    "two_part_rule": "part 1 met when the interval of (fusion minus single sensor) lies above zero; part 2 failed when the interval of (fusion with a sensor gone minus the remaining sensor) lies below zero",
+    "plan": "docs/STEP3_PLAN.md",
+    "extension": "docs/STEP3_EXTENSION.md"
+  },
+  "seeds": {
+    "bootstrap": 20261206
+  },
+  "nuscenes_blobs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+  ],
+  "inputs": [
+    {
+      "name": "StormShield-AI/docs/STEP3_PLAN.md",
+      "bytes": 10665,
+      "sha256": "8e580fa98166fae7cf9ade4f555e7d7026075386d36c42956eecc86143fd966a",
+      "note": "definitions, comparisons, verdict rules and expectations, committed before the run"
+    },
+    {
+      "name": "StormShield-AI/docs/STEP3_EXTENSION.md",
+      "bytes": 10366,
+      "sha256": "a85815da705f4e3400b79d05e210b46efb4b0fe7ed1614157bbbbb57812ef097",
+      "note": "definitions, comparisons, verdict rules and expectations, committed before the run"
+    },
+    {
+      "name": "20261213-step3-allval-smoke-6ee2/raw/matches",
+      "files": 50,
+      "sha256_of_listing": "6ec9e861f6ee66507bf5d31d4e2966fc18fff235c1e93150b46d0b3f9e0dff60",
+      "note": "match tables of a passes run on this machine"
+    },
+    {
+      "name": "matches_blob01.zip",
+      "bytes": 38941033,
+      "sha256": "c3b8b9af868fa4caae9f372fb31e7ce276c1a530fa3015a776f0c06e27a55586",
+      "note": "archive of match tables"
+    }
+  ],
+  "checkpoints": [],
+  "outputs": [
+    {
+      "path": "log.txt",
+      "bytes": 8136,
+      "sha256": "1d6ab213da9be53392255825846745134ad4307f7fc2e228bb04704b1b2fd1db"
+    },
+    {
+      "path": "raw/replicates/_tables.sha256",
+      "bytes": 64,
+      "sha256": "005d3db2e217c964b36ce72a4f26f74f9ab619985e4d2219e6cdf9bcedea50e6"
+    },
+    {
+      "path": "raw/replicates/blob01__min0_max0.npz",
+      "bytes": 105974,
+      "sha256": "248a027137e2b9fa359b6058fb52a7869720ace94fc8e7374598a168643edf5e"
+    },
+    {
+      "path": "raw/replicates/blob01__min30_max0.npz",
+      "bytes": 103952,
+      "sha256": "baee295cd5f1c20c6daadcb5637dc35f125939e680168b9dc5888597fee510d4"
+    },
+    {
+      "path": "raw/replicates/val_all__min0_max0.npz",
+      "bytes": 105641,
+      "sha256": "bd2d6af12f6f038d0cf1822db50db2326d473d705df702883b67954bf87bd4b0"
+    },
+    {
+      "path": "raw/replicates/val_all__min30_max0.npz",
+      "bytes": 101586,
+      "sha256": "bc4cf8c134a3892cffee4e1034d6b4f9d5258fcb64df11ee77ed05545df36c11"
+    },
+    {
+      "path": "raw/replicates/val_not_blob01__min0_max0.npz",
+      "bytes": 8595,
+      "sha256": "8ae982481dd3f3fa3a90586cf0c44e04a6ce9cf6f45c8a7d071a1938cb48eeec"
+    },
+    {
+      "path": "raw/replicates/val_not_blob01__min30_max0.npz",
+      "bytes": 10775,
+      "sha256": "d8cc1af247dde5100d5717a8695fa991aa6835ac952f95b45cc669b2172c79ec"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BF__min0_max0.npz",
+      "bytes": 1190171,
+      "sha256": "881bd21a41865f9cf2c61bdb71782cb11917d155daa559b5babfa6cbc2b4a474"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BF__min30_max0.npz",
+      "bytes": 322234,
+      "sha256": "e0c93b171f879ec2c6c8654050ff41ace10b36867de120af3dc4b65991026fcd"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BFz__min0_max0.npz",
+      "bytes": 1064157,
+      "sha256": "0cdefe818fc3db46e012761457c74d875d30c34da1224b2b4f49f3991ae9dcc9"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-BFz__min30_max0.npz",
+      "bytes": 269182,
+      "sha256": "c0573673699280458421c74febf90ecb89ef65c61989e428ff7fb51475c20560"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-LF__min0_max0.npz",
+      "bytes": 1169230,
+      "sha256": "7814bbdf664910d831e861cad978afa642929c8e9dc11dfc1bb2d7d9d1a2be3b"
+    },
+    {
+      "path": "raw/matches/fused_s3__camgone-LF__min30_max0.npz",
+      "bytes": 342924,
+      "sha256": "e7b3bd3011d732b130c9c9b8b0bbaf5aebf439e5d2c4a18985a8ad63924b5082"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BFL__min0_max0.npz",
+      "bytes": 1254212,
+      "sha256": "5b02d40e22a4e78b797ea20a0302ba73396c02f56725e86ac99e979e06e44308"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BFL__min30_max0.npz",
+      "bytes": 377057,
+      "sha256": "59a73b7e419da460b1f28163ae36955c9407430964e8d0f3652304522f0df869"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BF__min0_max0.npz",
+      "bytes": 1259109,
+      "sha256": "74d523e97dc2e75e5e60d1d3278c06f061d04a7601976a2e0b6950020358d95c"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-BF__min30_max0.npz",
+      "bytes": 368033,
+      "sha256": "9e199f0a65c1dd73115fac80e6861fc7afcd3bdf869bdc7f3e24044e62421e05"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-CP__min0_max0.npz",
+      "bytes": 1169227,
+      "sha256": "12f13ad7e10ea3d9b36afa5ab9f8cba33061e44d470aaeafaa7e1584eb8e804a"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-CP__min30_max0.npz",
+      "bytes": 342920,
+      "sha256": "2a4974efe97f648460439e1550334101cecf536b9c9ad22aae446115c8524748"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-FCOS__min0_max0.npz",
+      "bytes": 975592,
+      "sha256": "335847eeeabc7c6132451c2165f488366dd35496b520519e24e267a5d84ad654"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-FCOS__min30_max0.npz",
+      "bytes": 250771,
+      "sha256": "781abda323afd23894051aa5ae1e5b6403a7996b79d5dc6f2206426642c1d0c6"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LFRv__min0_max0.npz",
+      "bytes": 1308313,
+      "sha256": "ed7a4cac96493038207d96917255f33865cd4760d6cd1ccb37686bd0e381e967"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LFRv__min30_max0.npz",
+      "bytes": 406510,
+      "sha256": "744d171305d97e6e8e5ed6c7bca7edce9d23a4c4919446527a519b9b45e4a4a2"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LF__min0_max0.npz",
+      "bytes": 1298615,
+      "sha256": "024e59168b37acdb321881d5eb97e1e6e6b85b0c72b1f3d1ef3a6e9aef3e863c"
+    },
+    {
+      "path": "raw/matches/fused_s3__clean-LF__min30_max0.npz",
+      "bytes": 405849,
+      "sha256": "027670902dffdeee9c314bd39c4a2a19c654a73070d2628b9882c42356da3951"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-BF__min0_max0.npz",
+      "bytes": 840850,
+      "sha256": "8d2c73fd79d640cc24a2848c55064f31b904b7f754660d6344e77357e4ea4a15"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-BF__min30_max0.npz",
+      "bytes": 243735,
+      "sha256": "44844f46ab5d1888273cc46e559ca81c0bbac6f19139c11c744db9e3d0310992"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-LF__min0_max0.npz",
+      "bytes": 859294,
+      "sha256": "273e8778bc8fe49a44b9826a059bd0b67b9e287aa7ae4ae9c0ea56c5a86d3220"
+    },
+    {
+      "path": "raw/matches/fused_s3__lidargone-LF__min30_max0.npz",
+      "bytes": 234551,
+      "sha256": "541030cb8909e1d7b317ee960d7b7f7088262a31a0bb7d2d623efc3345791418"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BFL__min0_max0.npz",
+      "bytes": 1275140,
+      "sha256": "69ed8ab8c01bdcc2e3fc3076c02dc8638aa28f1a854680ef022265689de1a89b"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BFL__min30_max0.npz",
+      "bytes": 376604,
+      "sha256": "f6dfa0af326383c590da83a5be9d48a23f30e8b242d7728163744a2fbe720e9d"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BF__min0_max0.npz",
+      "bytes": 1273282,
+      "sha256": "182aca9ee3def096b3521b8970f619593ceaaa674e15ed0939f7ccc8c355cedf"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-BF__min30_max0.npz",
+      "bytes": 371173,
+      "sha256": "e37a4ebb349824eabec730a540818f970fa85cbcd78fa7de9a9425dd97ad0bfa"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-CP__min0_max0.npz",
+      "bytes": 1208202,
+      "sha256": "35f5a43ee93afdee1d4bf87abedc4e97723df65166dc6a810e4bf90e02b998be"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-CP__min30_max0.npz",
+      "bytes": 367351,
+      "sha256": "9180fb0972b4a85fc97560f627e8d09f45f59ecd518c7b5d0a86c0ac90d0b36b"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LFRv__min0_max0.npz",
+      "bytes": 1360476,
+      "sha256": "2b2ccc5f3463ef8afed94a45a7d40f066f804a9520f58d4d20a6c39060f4bf56"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LFRv__min30_max0.npz",
+      "bytes": 437742,
+      "sha256": "c56daf37a75401ed4a1aecdb1cdc3e39a3a6e17c5a7d94c1efe122cb64e61ce1"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LF__min0_max0.npz",
+      "bytes": 1352401,
+      "sha256": "3a84d0a87ee006f3dc33239f301b582f30ab960afecd63c9ca544d09e6a7101f"
+    },
+    {
+      "path": "raw/matches/fused_s3__sw1-LF__min30_max0.npz",
+      "bytes": 437424,
+      "sha256": "0407d92a9514e2b95f3c4a825c626cff9b57e95baa3308d12f3cc320ddee2484"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BFL__min0_max0.npz",
+      "bytes": 1289530,
+      "sha256": "31f700d1a237be86fc362df581fd8236f4f9b3ef6677fb675750577884a77132"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BFL__min30_max0.npz",
+      "bytes": 377875,
+      "sha256": "7d5f70aae0009751c09bfdc47f6d653cca08fde3aa82f37a08efb50ed3b0b446"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BF__min0_max0.npz",
+      "bytes": 1289677,
+      "sha256": "a7891942c20addb0e7e043f6c32e89f0c0c8f9ace66794a281327dd4c3b6c3b8"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-BF__min30_max0.npz",
+      "bytes": 368541,
+      "sha256": "b9115cb21f49a95ef35ecfff38f178fbe1841e90a166a8a01328f121a115598c"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-CP__min0_max0.npz",
+      "bytes": 1077238,
+      "sha256": "a6e130dc9ea17832bb4d3471f816e272f80906578c012d846736330308379aaf"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-CP__min30_max0.npz",
+      "bytes": 306808,
+      "sha256": "198e6144b1c5ec4b94b3c79736ca9bbd3326f90aea590febb62c09b3444209ba"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-LF__min0_max0.npz",
+      "bytes": 1261282,
+      "sha256": "0aeff80f5701afe43d7c25deb9a9a2df16150e5df2c6d5ae5cd76bc9ac71ae57"
+    },
+    {
+      "path": "raw/matches/fused_s3__thin25-LF__min30_max0.npz",
+      "bytes": 392473,
+      "sha256": "0cfcd5a573fefd7a4bd942e5be97ec3ba79196de88b4f1ec6dbc69f38b35f5d5"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BFL__min0_max0.npz",
+      "bytes": 1270424,
+      "sha256": "f5abdfce42ad0d70bf1c69689dcf80fc69b33e2182ce065acee06ae1d763565f"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BFL__min30_max0.npz",
+      "bytes": 380088,
+      "sha256": "e22fa15ee78129a98df5c7f5a575cde158637ebb749f89c42a01e6107bbb07eb"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BF__min0_max0.npz",
+      "bytes": 1270421,
+      "sha256": "faa0bf5f451116067afe49da128846f1a13db6eaacb476a226c23287a43d2804"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-BF__min30_max0.npz",
+      "bytes": 369689,
+      "sha256": "f082ceda614826cf27c2f277b6a5158c360419c0969fa13c0570ba960a0e05a1"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-CP__min0_max0.npz",
+      "bytes": 1145928,
+      "sha256": "6158a4140fc56aa58287adc0009e7a376f08da9b3bba6eb32452cb156154a6db"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-CP__min30_max0.npz",
+      "bytes": 334925,
+      "sha256": "4103ecdf9af70eed8ea7906761dadcd6ab0cbbab002552a0c2609d1d3f08b411"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LFRv__min0_max0.npz",
+      "bytes": 1295029,
+      "sha256": "574b3b536d2d206ba92dcb31dc5465f9c9d88d4d3d6454e5563ca862c3866278"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LFRv__min30_max0.npz",
+      "bytes": 403330,
+      "sha256": "52b3ae3fe351c833f4d1ae45ab3f6ee6209d599c5b641d1a2546d107c6f13d8e"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LF__min0_max0.npz",
+      "bytes": 1285361,
+      "sha256": "63c7637a807b661da8b42c11aef1d21bfb04411cd751c9eb86a02b398063e8ff"
+    },
+    {
+      "path": "raw/matches/fused_s3__thinpilot-LF__min30_max0.npz",
+      "bytes": 402747,
+      "sha256": "60b2325e4404e0c6e241fff78304f6f1cc2bf0bd56eb4bb04fc90e5452dc9d79"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BF__min0_max0.npz",
+      "bytes": 99878,
+      "sha256": "f05ee2725bf72e1ea9b39289efb485a5f9bfcb62460e35c5471e8ba364a5b1f9"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BF__min30_max0.npz",
+      "bytes": 32341,
+      "sha256": "b2f2a93ba9c95788d972ca26cf79839d943500ab161a439401ac8627fa0a515a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BFz__min0_max0.npz",
+      "bytes": 92226,
+      "sha256": "852bdbb39153b3e01c9d0d19953046d125e6ac6fc3aeaae0d1368d998d2317fa"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-BFz__min30_max0.npz",
+      "bytes": 29186,
+      "sha256": "463210ed40501a47359a98526104681de4bf3b70ced9f891c652c0509b42c15a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-LF__min0_max0.npz",
+      "bytes": 104850,
+      "sha256": "1988e258a1fde0a21dd416fc3068527793606f255cef7bf154845dbdd7a79757"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__camgone-LF__min30_max0.npz",
+      "bytes": 38553,
+      "sha256": "95ad0a3271dc56865c3595c7d94652ce8b0f02940fe9c18a9b97971766ed04a3"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BFL__min0_max0.npz",
+      "bytes": 103828,
+      "sha256": "9644c8bb57da46f7092df654c14c6e5462fc349d69429071d091a94f762bfbaa"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BFL__min30_max0.npz",
+      "bytes": 36264,
+      "sha256": "3557e25531a14eef6df382f314fd4706f3bc11351adc3714c6a79481a522c65d"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BF__min0_max0.npz",
+      "bytes": 104460,
+      "sha256": "e3fe86a6719f5a99278a472872e28e4abbc5f842ac459b6a85e8e63b398aaa2b"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-BF__min30_max0.npz",
+      "bytes": 35688,
+      "sha256": "d3d5256a2b916f1928a02107fdf4a0add97b0037d3aebc3e0d51d106dd666aac"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-CP__min0_max0.npz",
+      "bytes": 104851,
+      "sha256": "3dddd8570799081e50c06fd85264c6070baab9bb7a2b3f6a02314daf6ce96128"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-CP__min30_max0.npz",
+      "bytes": 38554,
+      "sha256": "a93523dd783b6c72b6f60872e38301e850a7fbbf81109562eb84b5e47916445c"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-FCOS__min0_max0.npz",
+      "bytes": 83159,
+      "sha256": "857488db0f6d51fe93619ea730fa915a0282f9cb0c6dd4ed65f85294296bb3bf"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-FCOS__min30_max0.npz",
+      "bytes": 27401,
+      "sha256": "0f72627a83963d07e83348ae64ee022844381290e8260dff5139e8804d9ad4c6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LFRv__min0_max0.npz",
+      "bytes": 117462,
+      "sha256": "64b859b52e480038651bda97cfd613881ff5e08c9fca3e84213244dde3eb2f42"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LFRv__min30_max0.npz",
+      "bytes": 45031,
+      "sha256": "abbae29c84918b8aefa9952661afc3af7dfed14312187af383a9149a926073ac"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LF__min0_max0.npz",
+      "bytes": 117197,
+      "sha256": "dd4db129b81984fbe04d22ae9287998336c26b286623c44f9c762c67631d6c93"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__clean-LF__min30_max0.npz",
+      "bytes": 45001,
+      "sha256": "bee53c38432ab1705e84bd565cd9798c8e54aa2af956ee876ef6fae7f1c54684"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-BF__min0_max0.npz",
+      "bytes": 70655,
+      "sha256": "181e4c667b3ded2c8acc41d674c883ca5be37fd5f9da6fc6084a494fc3815c8a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-BF__min30_max0.npz",
+      "bytes": 31513,
+      "sha256": "85d5670221f0feb72c53d4f5559e0e40de856df064c4bde9aeb5b21b5f78a7f2"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-LF__min0_max0.npz",
+      "bytes": 74297,
+      "sha256": "aa24094a102ea1bab064227710faf7c4a5f59e1945c8c76f2022ad8f41170a6f"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__lidargone-LF__min30_max0.npz",
+      "bytes": 25286,
+      "sha256": "caf6d4fbd8195b300b23881615847d3cf3aefa644fd46730b2998faaf55c1575"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BFL__min0_max0.npz",
+      "bytes": 104107,
+      "sha256": "440c4f80c8c04f9a793b05c65987505b2d18c36488cff9bc94ea47aa31ec6d25"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BFL__min30_max0.npz",
+      "bytes": 36092,
+      "sha256": "ff3e0c385b661675e694e5ba081a5f13d2ae8658a631bdd1e37cc64a12829c32"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BF__min0_max0.npz",
+      "bytes": 104918,
+      "sha256": "7e53d8d78ce847a9e7b1a3749527c5f843b021487c9855862e6f86025213ac55"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-BF__min30_max0.npz",
+      "bytes": 36294,
+      "sha256": "ef079203c6138d708c6209ecc9a8b747f37e992c75bfbc192be7e56fb43a6af3"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-CP__min0_max0.npz",
+      "bytes": 101021,
+      "sha256": "f0011e9cc90cec6a790083d20d2931f01f696b0e62e293be767c9be32cc3337d"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-CP__min30_max0.npz",
+      "bytes": 38077,
+      "sha256": "f7e91497a99e72f431f6749a7be31665db099b79a3741ee7ba44e3a89d663463"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LFRv__min0_max0.npz",
+      "bytes": 117694,
+      "sha256": "2d50502e8145c0553b080f444c20c8697487c7ce214f73cbcfc434c0f74e9b99"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LFRv__min30_max0.npz",
+      "bytes": 46062,
+      "sha256": "557394620438728650978d39c49486555e9bee3148dd77837462ba32baeda7f6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LF__min0_max0.npz",
+      "bytes": 117615,
+      "sha256": "ec5c5daca2c1ddf756050692679ac5ad5d294cbf7a63f9ae4ba49cd4c641209a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__sw1-LF__min30_max0.npz",
+      "bytes": 46063,
+      "sha256": "b2cfa1854c85eb0addfc61bf3921ea987324f087a1f06b0bffdc44de79c607aa"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BFL__min0_max0.npz",
+      "bytes": 103953,
+      "sha256": "8b0f6697f63930cbfde588179b909035d8bb7d1d183c90a5e95188efd583c078"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BFL__min30_max0.npz",
+      "bytes": 35523,
+      "sha256": "2eaef3e2097ed3584c26b915acf55760cec394249ee394b28e267ef6c862831e"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BF__min0_max0.npz",
+      "bytes": 105591,
+      "sha256": "4cefdcc89c20d9bf73a709e76c3c11f6fb05571bbafe8d465710bf8bd0631b67"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-BF__min30_max0.npz",
+      "bytes": 35773,
+      "sha256": "f9bae35b6e5c205fb9f171b477b5974944a9b7ba9c535dfac2bd5ca54eb1d3dd"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-CP__min0_max0.npz",
+      "bytes": 94986,
+      "sha256": "f27af4a250d85b7a3d744b532057dd8d4825172b1c453bf0c3a929b7fe8d9fb6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-CP__min30_max0.npz",
+      "bytes": 34410,
+      "sha256": "0bd94bf975f90301aa40ed7e3b378e224e55593a71ddb3fa5a801b21945519fb"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-LF__min0_max0.npz",
+      "bytes": 111739,
+      "sha256": "d4607c7696150292dead0737a5fd69e006964f4b6204840e170c7837de737bf3"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thin25-LF__min30_max0.npz",
+      "bytes": 42684,
+      "sha256": "5dbe86680be7fbcfe01e489ec8cd94e09c4880f7f0f6c07f36fbb408cb13440f"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BFL__min0_max0.npz",
+      "bytes": 104891,
+      "sha256": "e0771a9ad73aa0804e2a81f3bcd7c8683a374d5792a82bddb3cd296bd6c5ec78"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BFL__min30_max0.npz",
+      "bytes": 36158,
+      "sha256": "689fc1ae60bc44f87c02133617e7ab52a68516d892a7b2e8de1332981a277b19"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BF__min0_max0.npz",
+      "bytes": 105123,
+      "sha256": "6f35cb6f5d366e3ae985de32c0bbac502f27fbc4548dbe0507cbeb105e05ee83"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-BF__min30_max0.npz",
+      "bytes": 35799,
+      "sha256": "47509dc93c0879f17d2bb8d4a3c0617839daaf0e61acb4bf829fdc9bc3dedf9a"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-CP__min0_max0.npz",
+      "bytes": 100837,
+      "sha256": "b91a75b24c4c4ea3f44eb998ebe1fc2758ecc4e95bccab053ac5dc7d635ce6d4"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-CP__min30_max0.npz",
+      "bytes": 36683,
+      "sha256": "b48714334a949fbbe7a30f48fb58f0135602c926fa2bc39312dc66d5e08fd6e6"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LFRv__min0_max0.npz",
+      "bytes": 115905,
+      "sha256": "039eedd6e3851df7c5c32ac24accfc1d9748d92b039ed1f33702a55c69dc494b"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LFRv__min30_max0.npz",
+      "bytes": 44419,
+      "sha256": "03aafe5c150ba97ddf2ed9fbf09b3e7f916ea8629750e29a2665e5b4f5fcd4b9"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LF__min0_max0.npz",
+      "bytes": 115664,
+      "sha256": "526176a1d3143df2ba524d38ad5d3d0e76d412f9e2bc46287fc2cb02d8087fcc"
+    },
+    {
+      "path": "raw/matches/fused_s3b05__thinpilot-LF__min30_max0.npz",
+      "bytes": 44389,
+      "sha256": "539aff4e35adc6699bcf89b1de8a57c2cc685506c62d2867a5eed945f08ca94d"
+    },
+    {
+      "path": "summary/comparisons.csv",
+      "bytes": 3413697,
+      "sha256": "0319629c3f78bdef8989165a03ba3495928a8ad41d31baaf8966b7d0f4ef8bfa"
+    },
+    {
+      "path": "summary/match_tables.csv",
+      "bytes": 12581,
+      "sha256": "1be948c757427fd3e0ee6867e150bdf4367a8897a96a64956f06a4a30792cb61"
+    },
+    {
+      "path": "summary/plan.json",
+      "bytes": 34431,
+      "sha256": "4aabe99b15af3652ed08380f96a888e28e46429f1e37a25e277322176b82c3cb"
+    },
+    {
+      "path": "summary/populations.csv",
+      "bytes": 1444,
+      "sha256": "880a8f80c2878b7f18a3fa7e59259caf87898ef7bc1a507fbd458951a8d67fdf"
+    },
+    {
+      "path": "summary/systems.csv",
+      "bytes": 530112,
+      "sha256": "3a936309556ae33d5dc9648065b7c0a7ecd5f8311da76a16e224103816a3e0a5"
+    },
+    {
+      "path": "summary/two_part_test.csv",
+      "bytes": 22806,
+      "sha256": "ed6eaf42728253807e93c131de7243b90dbc400252c692d0817ed2d757aa4f91"
+    }
+  ],
+  "status": "completed",
+  "populations": {
+    "val_all": {
+      "blobs": [
+        1,
+        5
+      ],
+      "keyframes": 974,
+      "scenes": 25
+    },
+    "val_not_blob01": {
+      "blobs": [
+        5
+      ],
+      "keyframes": 60,
+      "scenes": 2
+    },
+    "blob01": {
+      "blobs": [
+        1
+      ],
+      "keyframes": 914,
+      "scenes": 23
+    }
+  },
+  "late_fusion_without_cameras_identical_to_lidar_detector_blobs": [
+    1,
+    5
+  ],
+  "full_range_estimates": {
+    "val_all": {
+      "camgone/BF": {
+        "mAP": 0.5877,
+        "NDS": 0.6634,
+        "mAVE": 0.4121
+      },
+      "camgone/BFz": {
+        "mAP": 0.5691,
+        "NDS": 0.6562,
+        "mAVE": 0.3922
+      },
+      "camgone/LF": {
+        "mAP": 0.4755,
+        "NDS": 0.5776,
+        "mAVE": 0.5135
+      },
+      "clean/BF": {
+        "mAP": 0.6352,
+        "NDS": 0.6891,
+        "mAVE": 0.4033
+      },
+      "clean/BFL": {
+        "mAP": 0.604,
+        "NDS": 0.6737,
+        "mAVE": 0.3974
+      },
+      "clean/CP": {
+        "mAP": 0.4755,
+        "NDS": 0.5776,
+        "mAVE": 0.5135
+      },
+      "clean/FCOS": {
+        "mAP": 0.3121,
+        "NDS": 0.4037,
+        "mAVE": 1.9834
+      },
+      "clean/LF": {
+        "mAP": 0.4786,
+        "NDS": 0.5784,
+        "mAVE": 0.5069
+      },
+      "clean/LFRv": {
+        "mAP": 0.4786,
+        "NDS": 0.5785,
+        "mAVE": 0.5064
+      },
+      "lidargone/BF": {
+        "mAP": 0.0033,
+        "NDS": 0.0428,
+        "mAVE": 1.5034
+      },
+      "lidargone/LF": {
+        "mAP": 0.3067,
+        "NDS": 0.4013,
+        "mAVE": 1.9879
+      },
+      "sw1/BF": {
+        "mAP": 0.5872,
+        "NDS": 0.5912,
+        "mAVE": 1.5496
+      },
+      "sw1/BFL": {
+        "mAP": 0.5235,
+        "NDS": 0.5579,
+        "mAVE": 1.6408
+      },
+      "sw1/CP": {
+        "mAP": 0.3954,
+        "NDS": 0.4731,
+        "mAVE": 1.2718
+      },
+      "sw1/LF": {
+        "mAP": 0.4014,
+        "NDS": 0.4739,
+        "mAVE": 1.2526
+      },
+      "sw1/LFRv": {
+        "mAP": 0.4014,
+        "NDS": 0.4739,
+        "mAVE": 1.0679
+      },
+      "thin25/BF": {
+        "mAP": 0.5655,
+        "NDS": 0.6284,
+        "mAVE": 0.5359
+      },
+      "thin25/BFL": {
+        "mAP": 0.4853,
+        "NDS": 0.5917,
+        "mAVE": 0.4892
+      },
+      "thin25/CP": {
+        "mAP": 0.3617,
+        "NDS": 0.5041,
+        "mAVE": 0.5566
+      },
+      "thin25/LF": {
+        "mAP": 0.3695,
+        "NDS": 0.5037,
+        "mAVE": 0.5668
+      },
+      "thinpilot/BF": {
+        "mAP": 0.6135,
+        "NDS": 0.6713,
+        "mAVE": 0.4266
+      },
+      "thinpilot/BFL": {
+        "mAP": 0.5738,
+        "NDS": 0.6503,
+        "mAVE": 0.4407
+      },
+      "thinpilot/CP": {
+        "mAP": 0.4379,
+        "NDS": 0.5606,
+        "mAVE": 0.4743
+      },
+      "thinpilot/LF": {
+        "mAP": 0.4419,
+        "NDS": 0.5608,
+        "mAVE": 0.4733
+      },
+      "thinpilot/LFRv": {
+        "mAP": 0.4419,
+        "NDS": 0.5608,
+        "mAVE": 0.4731
+      }
+    },
+    "val_not_blob01": {
+      "camgone/BF": {
+        "mAP": 0.4556,
+        "NDS": 0.5424,
+        "mAVE": 0.3677
+      },
+      "camgone/BFz": {
+        "mAP": 0.4648,
+        "NDS": 0.5107,
+        "mAVE": 0.4816
+      },
+      "camgone/LF": {
+        "mAP": 0.3608,
+        "NDS": 0.4425,
+        "mAVE": 0.3699
+      },
+      "clean/BF": {
+        "mAP": 0.5055,
+        "NDS": 0.5665,
+        "mAVE": 0.3694
+      },
+      "clean/BFL": {
+        "mAP": 0.4716,
+        "NDS": 0.5537,
+        "mAVE": 0.3596
+      },
+      "clean/CP": {
+        "mAP": 0.3608,
+        "NDS": 0.4425,
+        "mAVE": 0.3699
+      },
+      "clean/FCOS": {
+        "mAP": 0.238,
+        "NDS": 0.3434,
+        "mAVE": 0.6233
+      },
+      "clean/LF": {
+        "mAP": 0.3632,
+        "NDS": 0.4432,
+        "mAVE": 0.3707
+      },
+      "clean/LFRv": {
+        "mAP": 0.3632,
+        "NDS": 0.4435,
+        "mAVE": 0.3678
+      },
+      "lidargone/BF": {
+        "mAP": 0.0065,
+        "NDS": 0.0335,
+        "mAVE": 1.4181
+      },
+      "lidargone/LF": {
+        "mAP": 0.238,
+        "NDS": 0.3438,
+        "mAVE": 0.6224
+      },
+      "sw1/BF": {
+        "mAP": 0.4588,
+        "NDS": 0.5125,
+        "mAVE": 0.5081
+      },
+      "sw1/BFL": {
+        "mAP": 0.4087,
+        "NDS": 0.4909,
+        "mAVE": 0.5168
+      },
+      "sw1/CP": {
+        "mAP": 0.2789,
+        "NDS": 0.3683,
+        "mAVE": 0.6279
+      },
+      "sw1/LF": {
+        "mAP": 0.2862,
+        "NDS": 0.3878,
+        "mAVE": 0.5642
+      },
+      "sw1/LFRv": {
+        "mAP": 0.2862,
+        "NDS": 0.396,
+        "mAVE": 0.4819
+      },
+      "thin25/BF": {
+        "mAP": 0.4388,
+        "NDS": 0.5124,
+        "mAVE": 0.4563
+      },
+      "thin25/BFL": {
+        "mAP": 0.3687,
+        "NDS": 0.4902,
+        "mAVE": 0.3837
+      },
+      "thin25/CP": {
+        "mAP": 0.2526,
+        "NDS": 0.3631,
+        "mAVE": 0.4126
+      },
+      "thin25/LF": {
+        "mAP": 0.2603,
+        "NDS": 0.3667,
+        "mAVE": 0.4173
+      },
+      "thinpilot/BF": {
+        "mAP": 0.4879,
+        "NDS": 0.5467,
+        "mAVE": 0.3764
+      },
+      "thinpilot/BFL": {
+        "mAP": 0.4539,
+        "NDS": 0.5368,
+        "mAVE": 0.368
+      },
+      "thinpilot/CP": {
+        "mAP": 0.3264,
+        "NDS": 0.426,
+        "mAVE": 0.3831
+      },
+      "thinpilot/LF": {
+        "mAP": 0.3298,
+        "NDS": 0.4271,
+        "mAVE": 0.3836
+      },
+      "thinpilot/LFRv": {
+        "mAP": 0.3298,
+        "NDS": 0.4277,
+        "mAVE": 0.3779
+      }
+    },
+    "blob01": {
+      "camgone/BF": {
+        "mAP": 0.5968,
+        "NDS": 0.6658,
+        "mAVE": 0.4241
+      },
+      "camgone/BFz": {
+        "mAP": 0.5766,
+        "NDS": 0.6578,
+        "mAVE": 0.3984
+      },
+      "camgone/LF": {
+        "mAP": 0.4832,
+        "NDS": 0.5782,
+        "mAVE": 0.5219
+      },
+      "clean/BF": {
+        "mAP": 0.6435,
+        "NDS": 0.6913,
+        "mAVE": 0.4137
+      },
+      "clean/BFL": {
+        "mAP": 0.6109,
+        "NDS": 0.6746,
+        "mAVE": 0.4042
+      },
+      "clean/CP": {
+        "mAP": 0.4832,
+        "NDS": 0.5782,
+        "mAVE": 0.5219
+      },
+      "clean/FCOS": {
+        "mAP": 0.3154,
+        "NDS": 0.406,
+        "mAVE": 2.0708
+      },
+      "clean/LF": {
+        "mAP": 0.4864,
+        "NDS": 0.579,
+        "mAVE": 0.5156
+      },
+      "clean/LFRv": {
+        "mAP": 0.4864,
+        "NDS": 0.579,
+        "mAVE": 0.5163
+      },
+      "lidargone/BF": {
+        "mAP": 0.0032,
+        "NDS": 0.0429,
+        "mAVE": 1.5318
+      },
+      "lidargone/LF": {
+        "mAP": 0.3092,
+        "NDS": 0.4033,
+        "mAVE": 2.0763
+      },
+      "sw1/BF": {
+        "mAP": 0.5958,
+        "NDS": 0.5948,
+        "mAVE": 1.6364
+      },
+      "sw1/BFL": {
+        "mAP": 0.5311,
+        "NDS": 0.5604,
+        "mAVE": 1.7232
+      },
+      "sw1/CP": {
+        "mAP": 0.4024,
+        "NDS": 0.4752,
+        "mAVE": 1.292
+      },
+      "sw1/LF": {
+        "mAP": 0.4084,
+        "NDS": 0.4766,
+        "mAVE": 1.2659
+      },
+      "sw1/LFRv": {
+        "mAP": 0.4084,
+        "NDS": 0.4766,
+        "mAVE": 1.0842
+      },
+      "thin25/BF": {
+        "mAP": 0.5742,
+        "NDS": 0.6303,
+        "mAVE": 0.5458
+      },
+      "thin25/BFL": {
+        "mAP": 0.494,
+        "NDS": 0.5931,
+        "mAVE": 0.499
+      },
+      "thin25/CP": {
+        "mAP": 0.3692,
+        "NDS": 0.5064,
+        "mAVE": 0.5644
+      },
+      "thin25/LF": {
+        "mAP": 0.3773,
+        "NDS": 0.5061,
+        "mAVE": 0.5765
+      },
+      "thinpilot/BF": {
+        "mAP": 0.6217,
+        "NDS": 0.6729,
+        "mAVE": 0.4408
+      },
+      "thinpilot/BFL": {
+        "mAP": 0.5812,
+        "NDS": 0.6509,
+        "mAVE": 0.4541
+      },
+      "thinpilot/CP": {
+        "mAP": 0.4454,
+        "NDS": 0.5618,
+        "mAVE": 0.4762
+      },
+      "thinpilot/LF": {
+        "mAP": 0.4498,
+        "NDS": 0.5619,
+        "mAVE": 0.4761
+      },
+      "thinpilot/LFRv": {
+        "mAP": 0.4498,
+        "NDS": 0.5617,
+        "mAVE": 0.4782
+      }
+    }
+  },
+  "notes": "974 keyframes in 25 scenes of blobs 01 05, 25 systems, B = 50; estimation",
+  "finished_utc": "2026-12-13T19:54:43",
+  "duration_min": 1.1
+}
