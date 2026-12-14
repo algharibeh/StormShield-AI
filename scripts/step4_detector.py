@@ -256,6 +256,8 @@ def cmd_train(args):
     cfg.resume = True                                                 # from the last saved epoch of the folder, if there is one
     os.makedirs(args.work_dir, exist_ok=True)
     cfg.dump(os.path.join(args.work_dir, "config_used.py"))
+    import step4_radar_mm                                             # registers the two transforms in this process
+    assert step4_radar_mm.TRANSFORMS is not None, "MMDetection3D could not be imported"
     runner = Runner.from_cfg(cfg)
     params = int(sum(p.numel() for p in runner.model.parameters()))
     start_epoch = int(runner.epoch)
@@ -308,6 +310,8 @@ def cmd_infer(args):
     cfg.load_from = args.ckpt
     cfg.train_dataloader = cfg.train_cfg = cfg.optim_wrapper = cfg.param_scheduler = None
     os.makedirs(args.work_dir, exist_ok=True)
+    import step4_radar_mm                                             # registers the two transforms in this process
+    assert step4_radar_mm.TRANSFORMS is not None, "MMDetection3D could not be imported"
     runner = Runner.from_cfg(cfg)
     t0 = time.time()
     runner.test()
