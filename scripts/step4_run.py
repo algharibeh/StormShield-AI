@@ -207,6 +207,8 @@ def gz_copy(src, dst):
 def cmd_train(args):
     seeds = [int(s) for s in args.seeds]
     timing = args.mode == "time"
+    if timing:
+        seeds = seeds[:1]                                # the timing epoch is trained once
     epochs = 1 if timing else args.epochs
     run = Run(args.run_root, step=4, slug=args.slug, gap=GAP,
               description=("Step 4, timing: one epoch of the radar-only detector on the training split, to fix the budget before the seeds start."
