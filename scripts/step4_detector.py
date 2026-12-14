@@ -14,6 +14,7 @@ import glob
 import json
 import os
 import pickle
+import re
 import shutil
 import sys
 import time
@@ -269,7 +270,11 @@ def cmd_train(args):
     assert step4_radar_mm.TRANSFORMS is not None, "MMDetection3D could not be imported"
     runner = Runner.from_cfg(cfg)
     params = int(sum(p.numel() for p in runner.model.parameters()))
-    start_epoch = int(runner.epoch)
+    start_epoch = 0                                                   # the epoch of the folder's last checkpoint: training resumes after it
+    pointer = os.path.join(args.work_dir, "last_checkpoint")
+    if os.path.exists(pointer):
+        found = re.search(r"epoch_(\d+)\.pth", open(pointer).read())
+        start_epoch = int(found.group(1)) if found else 0
     t0 = time.time()
     runner.train()
     seconds = time.time() - t0
