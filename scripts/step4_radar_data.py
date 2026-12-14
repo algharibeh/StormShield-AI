@@ -48,6 +48,10 @@ PCD_FIELDS = "x y z dyn_prop id rcs vx vy vx_comp vy_comp is_quality_valid ambig
 PCD_SIZES = "4 4 4 1 2 4 4 4 4 4 1 1 1 1 1 1 1 1"
 
 
+FLOAT_FIELDS = [k for k in PCD_DTYPE.names if PCD_DTYPE[k].kind == "f"]
+STATS = {"marked_empty": 0}                                              # files read in this process that were marked as holding no return
+
+
 def read_radar(path):
     """All returns of one radar file as a structured array, without any filter."""
     with open(path, "rb") as fh:
@@ -63,7 +67,11 @@ def read_radar(path):
     n = int(head["POINTS"])
     if len(raw) - end < n * PCD_DTYPE.itemsize:
         raise ValueError(f"{path}: {len(raw) - end} data bytes for {n} points")
-    return np.frombuffer(raw, dtype=PCD_DTYPE, count=n, offset=end)      # some files carry bytes after the last point; the devkit ignores them too
+    p = np.frombuffer(raw, dtype=PCD_DTYPE, count=n, offset=end)         # some files carry bytes after the last point; the devkit ignores them too
+    if n and any(np.isnan(p[k][0]) for k in FLOAT_FIELDS):               # the devkit's rule: a NaN in the first point marks a file with no return
+        STATS["marked_empty"] += 1
+        return p[:0]
+    return p
 
 
 def default_flag(p):
@@ -124,7 +132,13 @@ def _bin_one(job):
     nusc = _N["nusc"]
     sample = nusc.get("sample", token)
     name = os.path.basename(nusc.get("sample_data", sample["data"]["LIDAR_TOP"])["filename"])
+    marked = STATS["marked_empty"]
     arr, read, missing = accumulate(token, sweeps)
+    marked = STATS["marked_empty"] - marked
+    finite = np.isfinite(arr).all(1)                         # a return with a value that is not a number is not an input
+    dropped = int((~finite).sum())
+    if dropped:
+        arr = arr[finite]
     n, ok = len(arr), int(arr[:, 7].sum()) if len(arr) else 0
     now = int((np.abs(arr[:, 6]) < 0.05).sum()) if n else 0
     if n == 0:
@@ -134,7 +148,7 @@ def _bin_one(job):
     os.replace(path + ".part", path)
     return dict(token=token, scene=nusc.get("scene", sample["scene_token"])["name"], file=name, returns=n,
                 returns_passing_default_filters=ok, returns_of_the_keyframe_sweep=now, sweep_files_read=read,
-                sweep_files_missing=missing, empty=int(n == 0))
+                sweep_files_missing=missing, sweep_files_marked_empty=marked, returns_dropped_not_finite=dropped, empty=int(n == 0))
 
 
 def keyframes_with_radar(nusc, root, scenes=None):
@@ -186,7 +200,9 @@ def cmd_bins(args):
                 share_passing_default_filters=float(sum(r["returns_passing_default_filters"] for r in rows) / max(1, ret.sum())),
                 empty_keyframes=int(sum(r["empty"] for r in rows)),
                 sweep_files_read=int(sum(r["sweep_files_read"] for r in rows)),
-                sweep_files_missing=int(sum(r["sweep_files_missing"] for r in rows)), seconds=round(time.time() - t0, 1))
+                sweep_files_missing=int(sum(r["sweep_files_missing"] for r in rows)),
+                sweep_files_marked_empty=int(sum(r["sweep_files_marked_empty"] for r in rows)),
+                returns_dropped_not_finite=int(sum(r["returns_dropped_not_finite"] for r in rows)), seconds=round(time.time() - t0, 1))
     if args.summary:
         json.dump(info, open(args.summary, "w"), indent=1)
     print("STEP4_BINS " + json.dumps(info), flush=True)
