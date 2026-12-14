@@ -231,6 +231,8 @@ def make_cfg(args, epochs=20):
         dict(type="CosineAnnealingMomentum", T_max=up, eta_min=0.85 / 0.95, begin=0, end=up, by_epoch=True, convert_to_iter_based=True),
         dict(type="CosineAnnealingMomentum", T_max=epochs - up, eta_min=1, begin=up, end=epochs, by_epoch=True, convert_to_iter_based=True),
     ]
+    if epochs == up:                                                 # a one-epoch run (timing) has only the rising phase
+        cfg.param_scheduler = [s for s in cfg.param_scheduler if s["begin"] == 0]
     cfg.train_cfg = dict(by_epoch=True, max_epochs=epochs, val_interval=epochs + 1)
     cfg.default_hooks.checkpoint = dict(type="CheckpointHook", interval=1, max_keep_ckpts=2)
     cfg.default_hooks.logger = dict(type="LoggerHook", interval=50)
