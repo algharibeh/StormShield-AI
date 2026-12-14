@@ -181,6 +181,13 @@ def make_cfg(args, epochs=20):
     m.pts_backbone.update(in_channels=w, out_channels=[w, 2 * w, 4 * w], layer_strides=[1, 2, 2])
     m.pts_neck.update(in_channels=[w, 2 * w, 4 * w], out_channels=[2 * w, 2 * w, 2 * w], upsample_strides=[1, 2, 4])
     m.pts_bbox_head.in_channels = 6 * w
+    m.pts_bbox_head.type = "RadarCenterHead"                         # the same head; its loss stays in single precision
+    amp = not getattr(args, "no_amp", False)
+    if amp:                                                           # half precision in the network (the T4 is about twice as fast with it)
+        cfg.optim_wrapper.type = "AmpOptimWrapper"
+        cfg.optim_wrapper.loss_scale = "dynamic"
+    cfg.env_cfg.cudnn_benchmark = True                                # every input has the same shape
+    cfg.custom_hooks = list(cfg.get("custom_hooks") or []) + [dict(type="RadarTrainHook")]
     m.pts_bbox_head.bbox_coder.update(out_size_factor=1, voxel_size=PILLAR[:2], score_threshold=args.score, pc_range=RANGE[:2])
     m.train_cfg.pts.update(grid_size=[GRID, GRID, 1], voxel_size=PILLAR, out_size_factor=1, point_cloud_range=RANGE)
     m.test_cfg.pts.update(out_size_factor=1, voxel_size=PILLAR[:2], score_threshold=args.score, pc_range=RANGE[:2], nms_type="circle")
@@ -243,7 +250,7 @@ def scalars(work_dir):
                 r = json.loads(line)
             except ValueError:
                 continue
-            if "loss" in r:
+            if "loss" in r and "step" in r:
                 rows.append(r)
     rows.sort(key=lambda r: r.get("step", r.get("iter", 0)))
     return rows
@@ -270,12 +277,16 @@ def cmd_train(args):
     rows = scalars(args.work_dir)
     loss = [r["loss"] for r in rows]
     k = max(1, len(loss) // 20)
+    mem = [r["memory"] for r in rows if "memory" in r]
+    its = [r["time"] for r in rows if "time" in r]
     info = dict(seed=args.seed, epochs=args.epochs, started_at_epoch=start_epoch, batch=args.batch, half_width=bool(args.half_width),
+                half_precision=not args.no_amp, heatmap_bias=float(runner.model.pts_bbox_head.task_heads[0].init_bias),
+                seconds_per_iteration_logged_median=float(np.median(its)) if its else None,
                 keyframes=len(runner.train_dataloader.dataset), iterations_per_epoch=len(runner.train_dataloader), parameters=params,
                 seconds_this_call=round(seconds, 1), epochs_this_call=args.epochs - start_epoch,
                 seconds_per_epoch=round(seconds / max(1, args.epochs - start_epoch), 1),
                 gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none",
-                peak_gpu_memory_mb=round(torch.cuda.max_memory_allocated() / 2 ** 20, 1) if torch.cuda.is_available() else None,
+                peak_gpu_memory_mb=float(max(mem)) if mem else None,
                 loss_first=float(np.mean(loss[:k])) if loss else None, loss_last=float(np.mean(loss[-k:])) if loss else None,
                 loss_points_logged=len(loss), weights=os.path.basename(args.out))
     json.dump(info, open(os.path.splitext(args.out)[0] + ".train.json", "w"), indent=1)
@@ -294,6 +305,8 @@ def assumed_heights(results, infos, means):
         inv = np.linalg.inv(m)
         for b in boxes:
             c = inv @ np.array([*b["translation"], 1.0])
+            if b["detection_name"] not in means:                    # a class without a training annotation (tests on part of the data)
+                continue
             c[2] = means[b["detection_name"]]["z"]
             b["translation"] = [float(x) for x in (m @ c)[:3]]
             b["size"] = [float(b["size"][0]), float(b["size"][1]), float(means[b["detection_name"]]["h"])]
@@ -354,6 +367,7 @@ def main():
     ap.add_argument("--frames", type=int, default=0, help="use only the first N keyframes of the info file (tests)")
     ap.add_argument("--score", type=float, default=0.01, help="lowest box score kept")
     ap.add_argument("--half-width", action="store_true", help="halve the backbone widths (budget rule of the plan)")
+    ap.add_argument("--no-amp", action="store_true", help="train in single precision throughout")
     args = ap.parse_args()
     {"infos": cmd_infos, "unit": cmd_unit, "train": cmd_train, "infer": cmd_infer}[args.cmd](args)
 

@@ -44,7 +44,8 @@ RULES = {"P": "priority", "W": "wbf"}
 
 def stream(run, args, cwd=None, env=None, keep=None):
     run.log("$ " + " ".join(args))
-    proc = subprocess.Popen(args, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    proc = subprocess.Popen(args, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+                            encoding="utf-8", errors="replace")
     tail = []
     for line in proc.stdout:
         line = line.rstrip().rsplit(chr(13), 1)[-1]
@@ -214,6 +215,8 @@ def cmd_train(args):
                            "the training split for each seed, then run once on the validation keyframes and on a sample of training scenes."),
               notebook=args.notebook, repo_dir=REPO, seeds={"training": seeds}, run_id=args.run_id,
               settings=dict(mode=args.mode, epochs=epochs, batch=args.batch, half_width=bool(args.half_width), frames=args.frames or "all",
+                            half_precision="network in half precision, loss in single precision" if not args.no_amp else "none",
+                            heatmap_bias="-2.19, set before the first iteration (the framework's initialisation does not reach it)",
                             score_threshold=0.01, pillar_m=0.8, grid="128 x 128", features=8, targets="annotated boxes with at least one radar return",
                             weights="after the last epoch; no selection on validation data", data_run=os.path.basename(os.path.normpath(args.data_run)), plan=PLAN))
     try:
@@ -229,11 +232,12 @@ def cmd_train(args):
             os.makedirs(d, exist_ok=True)
         common = ["--bins", args.bins, "--infos", infos, "--batch", str(args.batch), "--workers", str(args.workers)]
         common += (["--half-width"] if args.half_width else []) + (["--frames", str(args.frames)] if args.frames else [])
+        common += ["--no-amp"] if args.no_amp else []
         quiet = lambda l: ("STEP4_" in l or "Epoch(train)" in l and "][" in l and l.split("][")[1].split("/")[0].strip().endswith(("500", "000"))
                            or "Traceback" in l or "Error" in l or "Saving checkpoint" in l)
         for s in seeds:
             weights = os.path.join(wdir, f"rd_seed{s}.pth")
-            work = os.path.join(args.work, f"seed{s}" + ("_time" if timing else ""))
+            work = os.path.join(args.work, run.run_id, f"seed{s}")      # training resumes only inside the same run
             if not os.path.exists(weights):
                 stream(run, [sys.executable, os.path.join(HERE, "step4_detector.py"), "train", "--seed", str(s), "--epochs", str(epochs),
                              "--work-dir", work, "--out", weights] + common, cwd=args.mmdet3d, env=env, keep=quiet)
@@ -246,7 +250,7 @@ def cmd_train(args):
                 if not pickle.load(open(os.path.join(infos, f"radar_infos_{split}.pkl"), "rb"))["data_list"]:
                     run.log(f"seed {s}: the {split} info file holds no keyframe; skipped")      # a test on part of the data
                     continue
-                out = os.path.join(args.work, "det", f"RD_seed{s}_{split}.json")
+                out = os.path.join(args.work, run.run_id, "det", f"RD_seed{s}_{split}.json")
                 stream(run, [sys.executable, os.path.join(HERE, "step4_detector.py"), "infer", "--seed", str(s), "--ckpt", weights, "--split", split,
                              "--work-dir", os.path.join(work, "infer_" + split), "--out", out] + common, cwd=args.mmdet3d, env=env, keep=quiet)
                 shutil.copyfile(os.path.splitext(out)[0] + ".info.json", os.path.join(ddir, f"RD_seed{s}_{split}.info.json"))
@@ -569,6 +573,7 @@ def main():
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--half-width", action="store_true")
+    ap.add_argument("--no-amp", action="store_true", help="train: single precision throughout")
     ap.add_argument("--frames", type=int, default=0, help="train: first N keyframes of each info file; score: first N validation keyframes of each blob")
     ap.add_argument("--B", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=20261206, help="seed of the resampling")

@@ -80,3 +80,36 @@ if TRANSFORMS is not None:
             if pts.tensor.shape[0] == 0:
                 pts.tensor = torch.zeros((1, pts.tensor.shape[1]), dtype=pts.tensor.dtype)
             return results
+
+    from mmengine.hooks import Hook
+    from mmdet3d.models.dense_heads.centerpoint_head import CenterHead
+    from mmdet3d.registry import HOOKS, MODELS
+
+    @MODELS.register_module()
+    class RadarCenterHead(CenterHead):
+        """CenterHead whose loss is computed in single precision, also when the network runs in half precision
+        (in half precision a confident score rounds to 1 and the logarithm in the heatmap loss is no longer finite)."""
+
+        def loss_by_feat(self, preds_dicts, batch_gt_instances_3d, *args, **kwargs):
+            preds_dicts = tuple([{k: v.float() for k, v in d.items()} for d in level] for level in preds_dicts)
+            with torch.autocast("cuda", enabled=False):
+                return super().loss_by_feat(preds_dicts, batch_gt_instances_3d, *args, **kwargs)
+
+    @HOOKS.register_module()
+    class RadarTrainHook(Hook):
+        """Sets the heatmap bias the head is designed to start from, and stops a run whose loss is no longer finite.
+
+        MMDetection3D keeps the class-group heads in a plain module list, so its weight initialisation never reaches them
+        and the bias of the heatmap layers stays near zero instead of the head's init_bias (-2.19)."""
+
+        def before_train(self, runner):
+            if runner.iter == 0:
+                model = runner.model.module if hasattr(runner.model, "module") else runner.model
+                for t in model.pts_bbox_head.task_heads:
+                    t.heatmap[-1].bias.data.fill_(t.init_bias)
+                runner.logger.info("heatmap bias of %d class groups set to %s" % (len(model.pts_bbox_head.task_heads), model.pts_bbox_head.task_heads[0].init_bias))
+
+        def after_train_iter(self, runner, batch_idx, data_batch=None, outputs=None):
+            loss = (outputs or {}).get("loss")
+            if loss is not None and not bool(torch.isfinite(loss).all()):
+                raise RuntimeError(f"the loss is not finite at iteration {runner.iter}")
