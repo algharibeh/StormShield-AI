@@ -90,6 +90,13 @@ if TRANSFORMS is not None:
         """CenterHead whose loss is computed in single precision, also when the network runs in half precision
         (in half precision a confident score rounds to 1 and the logarithm in the heatmap loss is no longer finite)."""
 
+        def get_targets(self, batch_gt_instances_3d):
+            """The same targets, computed on the processor: the many small operations per box cost several times
+            more on the graphics card than the arithmetic itself."""
+            dev = batch_gt_instances_3d[0].labels_3d.device
+            out = super().get_targets([g.to("cpu") for g in batch_gt_instances_3d])
+            return tuple([t.to(dev) for t in group] for group in out)
+
         def loss_by_feat(self, preds_dicts, batch_gt_instances_3d, *args, **kwargs):
             preds_dicts = tuple([{k: v.float() for k, v in d.items()} for d in level] for level in preds_dicts)
             with torch.autocast("cuda", enabled=False):
