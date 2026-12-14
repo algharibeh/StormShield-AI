@@ -603,17 +603,20 @@ def build_file_plan(path, matches):
       {"parts": [{"folder": ..., "config": ...}, ...]}
     and its match tables are joined in the order listed, which is the order in which the devkit would
     meet the keyframes in one file that holds them all. The scenes of a population are the scenes of
-    its first system's match tables. No hypothesis is primary: every comparison is exploratory."""
+    its first system's match tables, or with "description_has": "<word>" those of them whose scene
+    description holds the word. No hypothesis is primary: every comparison is exploratory."""
     plan = json.load(open(path))
     pops = []
     parts = lambda s: s.get("parts") or [dict(folder=s["folder"], config=s["config"])]
     for p in plan["populations"]:
         first = next(iter(p["systems"].values()))
         sl0 = tuple(p["slices"][0])
-        scenes = set()
+        scenes = {}
         for q in parts(first):
             z = np.load(os.path.join(matches, f"{q['folder']}__{q['config']}__{slice_tag(*sl0)}.npz"))
-            scenes |= {str(s) for s in z["scene"]}
+            scenes.update({str(s): str(d) for s, d in zip(z["scene"], z["desc"])})
+        if p.get("description_has"):      # only the scenes whose description holds this word (night, rain)
+            scenes = {s: d for s, d in scenes.items() if p["description_has"] in d}
         scenes = sorted(scenes)
         for sl in p["slices"]:
             pops.append(dict(name=p["name"], slice=tuple(sl), scenes=scenes,

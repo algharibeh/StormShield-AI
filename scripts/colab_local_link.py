@@ -65,10 +65,12 @@ def publish(paths, outbox):
         print(f"in the outbox: {os.path.basename(dst)}  {os.path.getsize(dst) / 1e6:.1f} MB", flush=True)
 
 
-def run_and_bundle(cmd, watch_dir, outbox=None, every=600):
+def run_and_bundle(cmd, watch_dir, outbox=None, every=600, remember=None):
     """Run a command and print its output. With an outbox, every new or changed file under
     watch_dir is also put there as numbered zip bundles (relative paths kept), every `every`
-    seconds and once more at the end, so the local computer holds the run while it is in progress."""
+    seconds and once more at the end, so the local computer holds the run while it is in progress.
+    remember: a file that keeps the list of what has been sent, so that a later call on the same
+    runtime does not send unchanged files again."""
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
 
     def reader():
@@ -80,6 +82,8 @@ def run_and_bundle(cmd, watch_dir, outbox=None, every=600):
     th = threading.Thread(target=reader, daemon=True)
     th.start()
     sent, count = {}, [0]
+    if remember and os.path.exists(remember):
+        sent = {k: tuple(v) for k, v in json.load(open(remember)).items()}
 
     def sweep():
         new = []
@@ -103,6 +107,10 @@ def run_and_bundle(cmd, watch_dir, outbox=None, every=600):
         for p, key in new:
             sent[p] = key
         count[0] += 1
+        if remember:
+            with open(remember + ".part", "w") as fh:
+                json.dump(sent, fh)
+            os.replace(remember + ".part", remember)
 
     last = time.time()
     while proc.poll() is None:
