@@ -242,7 +242,7 @@ def cmd_train(args):
                 stream(run, [sys.executable, os.path.join(HERE, "step4_detector.py"), "train", "--seed", str(s), "--epochs", str(epochs),
                              "--work-dir", work, "--out", weights] + common, cwd=args.mmdet3d, env=env, keep=quiet)
                 shutil.copyfile(os.path.join(work, "config_used.py"), os.path.join(wdir, f"rd_seed{s}.config.py"))
-            for split in (["trainsub"] if timing else ["val", "trainsub"]):
+            for split in (["trainsub"] if timing or args.skip_val else ["val", "trainsub"]):
                 gz = os.path.join(ddir, f"RD_seed{s}_{split}.json.gz")
                 if os.path.exists(gz):
                     continue
@@ -256,7 +256,26 @@ def cmd_train(args):
                 shutil.copyfile(os.path.splitext(out)[0] + ".info.json", os.path.join(ddir, f"RD_seed{s}_{split}.info.json"))
                 gz_copy(out, gz)
                 os.remove(out)
+            # the learning check: the boxes on the sample of training scenes against their ground truth (no validation keyframe)
+            lc = os.path.join(run.raw, "learning_check", f"seed{s}")
+            gz = os.path.join(ddir, f"RD_seed{s}_trainsub.json.gz")
+            if os.path.exists(gz) and not os.path.exists(os.path.join(lc, "summary_min0_max0_all.json")):
+                tmp = os.path.join(args.work, run.run_id, "det", f"RD_seed{s}_trainsub.json")
+                with gzip.open(gz, "rb") as fi, open(tmp, "wb") as fo:
+                    shutil.copyfileobj(fi, fo, 1 << 22)
+                stream(run, [sys.executable, os.path.join(HERE, "evaluate.py"), "--dataroot", args.dataroot, "--results", tmp, "--eval-set", "train",
+                             "--gt-scenes-from-results", "--out", lc], env=env, keep=lambda l: l.startswith(("RD_seed", "config ", "slice")))
+                os.remove(tmp)
         tr = [json.load(open(os.path.join(wdir, f"rd_seed{s}.train.json"))) for s in seeds]
+        lrows = []
+        for s in seeds:
+            p = os.path.join(run.raw, "learning_check", f"seed{s}", "summary_min0_max0_all.json")
+            if os.path.exists(p):
+                for name, r in json.load(open(p)).items():
+                    lrows.append(dict(seed=s, file=name, population="sample of training scenes", **{k: v for k, v in r.items() if not isinstance(v, (dict, list))},
+                                      **{"AP_" + c: v for c, v in (r.get("per_class_ap") or {}).items()}))
+        if lrows:
+            write_csv(os.path.join(run.summary, "learning_check.csv"), lrows)
         write_csv(os.path.join(run.summary, "training.csv"), tr)
         write_csv(os.path.join(run.summary, "detector_passes.csv"),
                   [dict(json.load(open(p)), file=os.path.basename(p).replace(".info.json", ".json.gz")) for p in sorted(glob.glob(os.path.join(ddir, "*.info.json")))])
@@ -578,6 +597,7 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--half-width", action="store_true")
     ap.add_argument("--no-amp", action="store_true", help="train: single precision throughout")
+    ap.add_argument("--skip-val", action="store_true", help="train: a development run that reads no validation keyframe")
     ap.add_argument("--frames", type=int, default=0, help="train: first N keyframes of each info file; score: first N validation keyframes of each blob")
     ap.add_argument("--B", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=20261206, help="seed of the resampling")
