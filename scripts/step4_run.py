@@ -262,7 +262,11 @@ def cmd_train(args):
                   [dict(json.load(open(p)), file=os.path.basename(p).replace(".info.json", ".json.gz")) for p in sorted(glob.glob(os.path.join(ddir, "*.info.json")))])
         per_epoch = sum(t["seconds_per_epoch"] for t in tr) / len(tr)
         if timing:
+            fit = int(5 * 3600 // per_epoch)
             json.dump(dict(seconds_per_epoch=per_epoch, hours_for_20_epochs=per_epoch * 20 / 3600, hours_for_12_epochs=per_epoch * 12 / 3600,
+                           epochs_that_fit_in_five_hours=fit,
+                           by_the_rule=("20 epochs, the design stands" if fit >= 20 else f"{fit} epochs" if fit >= 12 else "12 epochs do not fit: the backbone widths are halved and one epoch is timed again"),
+                           half_precision=not args.no_amp,
                            budget_rule="20 epochs within five hours of one T4 per seed; otherwise fewer epochs, not below 12; then half widths",
                            gpu=tr[0]["gpu"], batch=args.batch, half_width=bool(args.half_width), iterations_per_epoch=tr[0]["iterations_per_epoch"]),
                       open(os.path.join(run.summary, "timing.json"), "w"), indent=1)

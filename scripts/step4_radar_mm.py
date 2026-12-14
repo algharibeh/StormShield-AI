@@ -117,6 +117,9 @@ if TRANSFORMS is not None:
                 runner.logger.info("heatmap bias of %d class groups set to %s" % (len(model.pts_bbox_head.task_heads), model.pts_bbox_head.task_heads[0].init_bias))
 
         def after_train_iter(self, runner, batch_idx, data_batch=None, outputs=None):
+            scaler = getattr(runner.optim_wrapper, "loss_scaler", None)
+            if scaler is not None:                                   # the half-precision loss scale, logged with the loss
+                runner.message_hub.update_scalar("train/amp_scale", float(scaler.get_scale()))
             loss = (outputs or {}).get("loss")
             if loss is not None and not bool(torch.isfinite(loss).all()):
                 raise RuntimeError(f"the loss is not finite at iteration {runner.iter}")

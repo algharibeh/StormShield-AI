@@ -290,7 +290,13 @@ def cmd_train(args):
                 loss_first=float(np.mean(loss[:k])) if loss else None, loss_last=float(np.mean(loss[-k:])) if loss else None,
                 loss_points_logged=len(loss), weights=os.path.basename(args.out))
     json.dump(info, open(os.path.splitext(args.out)[0] + ".train.json", "w"), indent=1)
-    json.dump([dict(step=r.get("step"), epoch=r.get("epoch"), loss=r["loss"], lr=r.get("lr")) for r in rows],
+    fin = lambda v: v if isinstance(v, (int, float)) and np.isfinite(v) else None
+    info["logged_points_with_a_non_finite_gradient_norm"] = int(sum(1 for r in rows if "grad_norm" in r and fin(r["grad_norm"]) is None))
+    info["loss_scale_last"] = fin(rows[-1].get("amp_scale")) if rows else None
+    json.dump(info, open(os.path.splitext(args.out)[0] + ".train.json", "w"), indent=1)
+    json.dump([dict(step=r.get("step"), epoch=r.get("epoch"), loss=r["loss"], lr=r.get("lr"), grad_norm=fin(r.get("grad_norm")),
+                    loss_scale=fin(r.get("amp_scale")), seconds_per_iteration=r.get("time"),
+                    **{k: r[k] for k in r if k.startswith("task")}) for r in rows],
               open(os.path.splitext(args.out)[0] + ".loss.json", "w"))
     print("STEP4_TRAIN " + json.dumps(info), flush=True)
 
