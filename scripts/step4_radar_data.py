@@ -61,10 +61,9 @@ def read_radar(path):
     if head.get("FIELDS") != PCD_FIELDS or head.get("SIZE") != PCD_SIZES:
         raise ValueError(f"{path}: unexpected radar file layout")
     n = int(head["POINTS"])
-    pts = np.frombuffer(raw, dtype=PCD_DTYPE, count=n, offset=end)
-    if len(raw) - end != n * PCD_DTYPE.itemsize:
+    if len(raw) - end < n * PCD_DTYPE.itemsize:
         raise ValueError(f"{path}: {len(raw) - end} data bytes for {n} points")
-    return pts
+    return np.frombuffer(raw, dtype=PCD_DTYPE, count=n, offset=end)      # some files carry bytes after the last point; the devkit ignores them too
 
 
 def default_flag(p):
