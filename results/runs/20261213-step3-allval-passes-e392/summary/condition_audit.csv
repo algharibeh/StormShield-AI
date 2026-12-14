@@ -1,0 +1,10 @@
+blob,model,condition,definition,keyframes,points_kept_min,points_kept_mean,points_kept_max,points_clean_mean,image_max_under_failure
+5,BF,cam_black,cameras removed: every pixel of the six images set to 0 before normalisation,20,1.0,1.0,1.0,230318.65,0.0
+5,BF,cam_featzero,"cameras removed, branch-output variant: the camera bird's-eye-view map set to zero before the fusion layer",20,1.0,1.0,1.0,230318.65,255.0
+5,BF,lidar_none,LiDAR removed: the point cloud holds no point,20,0.0,0.0,0.0,230318.65,255.0
+5,BF,sw1,LiDAR on a single sweep: sweeps_num 9 -> 1 in LoadPointsFromMultiSweeps (keyframe plus one earlier sweep),20,0.2324924360980699,0.2368814004317223,0.239943589789218,230318.65,255.0
+5,BF,thin25,"LiDAR thinned to 25 %: exactly a quarter of the aggregated points kept, uniformly at random",20,0.2494992859574581,0.25000807617231885,0.2503981401012004,230318.65,255.0
+5,BF,thin_pilot,"LiDAR thinned as in the earlier degradation measurement: PointSample(num_points=0.25), which keeps a random fraction between 25 % and 100 % of the points of each keyframe",20,0.27118092292667045,0.5722722526884979,0.9185304290592325,230318.65,255.0
+5,CP,sw1,LiDAR on a single sweep: sweeps_num 9 -> 1 in LoadPointsFromMultiSweeps (keyframe plus one earlier sweep),20,0.2295477004941087,0.23380828470186527,0.23659932360988917,252084.45,
+5,CP,thin25,"LiDAR thinned to 25 %: exactly a quarter of the aggregated points kept, uniformly at random",20,0.24999798212974098,0.24999955180338357,0.2500019998240155,252084.45,
+5,CP,thin_pilot,"LiDAR thinned as in the earlier degradation measurement: PointSample(num_points=0.25), which keeps a random fraction between 25 % and 100 % of the points of each keyframe",20,0.27121709344384026,0.57231845189849,0.9186194448199362,252084.45,
