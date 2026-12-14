@@ -242,6 +242,10 @@ def cmd_train(args):
                 gz = os.path.join(ddir, f"RD_seed{s}_{split}.json.gz")
                 if os.path.exists(gz):
                     continue
+                import pickle
+                if not pickle.load(open(os.path.join(infos, f"radar_infos_{split}.pkl"), "rb"))["data_list"]:
+                    run.log(f"seed {s}: the {split} info file holds no keyframe; skipped")      # a test on part of the data
+                    continue
                 out = os.path.join(args.work, "det", f"RD_seed{s}_{split}.json")
                 stream(run, [sys.executable, os.path.join(HERE, "step4_detector.py"), "infer", "--seed", str(s), "--ckpt", weights, "--split", split,
                              "--work-dir", os.path.join(work, "infer_" + split), "--out", out] + common, cwd=args.mmdet3d, env=env, keep=quiet)
