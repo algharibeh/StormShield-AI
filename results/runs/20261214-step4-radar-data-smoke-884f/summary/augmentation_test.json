@@ -1,0 +1,6 @@
+{
+ "cases": 200,
+ "largest_difference_point_to_box_position": 0.0,
+ "largest_difference_point_to_box_velocity": 0.0,
+ "largest_difference_to_mmdet3d_box_operations": 9.709490242926222e-06
+}

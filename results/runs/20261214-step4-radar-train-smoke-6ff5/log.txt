@@ -1,0 +1,51 @@
+[2026-12-14 15:19:18Z] run 20261214-step4-radar-train-smoke-6ff5 started; scripts at 8b1448532df27745484f7607bf6f6c308988e865
+[2026-12-14 15:19:18Z] GPU: Tesla T4, 15360 MiB; seeds [0, 1]; 2 epochs; batch 16
+[2026-12-14 15:19:18Z] $ /content/venv/bin/python /content/repo2/scripts/step4_detector.py train --seed 0 --epochs 2 --work-dir /content/work_step4/seed0 --out /content/runs/20261214-step4-radar-train-smoke-6ff5/raw/weights/rd_seed0.pth --bins /content/radar_input --infos /content/runs/20261214-step4-radar-data-smoke-884f/raw/infos --batch 16 --workers 2 --frames 300
+[2026-12-14 15:20:05Z]   12/14 15:20:05 - mmengine - INFO - Saving checkpoint at 1 epochs
+[2026-12-14 15:20:25Z]   12/14 15:20:25 - mmengine - INFO - Saving checkpoint at 2 epochs
+[2026-12-14 15:20:27Z]   STEP4_TRAIN {"seed": 0, "epochs": 2, "started_at_epoch": 0, "batch": 16, "half_width": false, "keyframes": 150, "iterations_per_epoch": 10, "parameters": 6400838, "seconds_this_call": 44.9, "epochs_this_call": 2, "seconds_per_epoch": 22.4, "gpu": "Tesla T4", "peak_gpu_memory_mb": 91.0, "loss_first": 123127.092578125, "loss_last": 64702.20354614258, "loss_points_logged": 2, "weights": "rd_seed0.pth"}
+[2026-12-14 15:20:29Z] seed 0: the val info file holds no keyframe; skipped
+[2026-12-14 15:20:29Z] $ /content/venv/bin/python /content/repo2/scripts/step4_detector.py infer --seed 0 --ckpt /content/runs/20261214-step4-radar-train-smoke-6ff5/raw/weights/rd_seed0.pth --split trainsub --work-dir /content/work_step4/seed0/infer_trainsub --out /content/work_step4/det/RD_seed0_trainsub.json --bins /content/radar_input --infos /content/runs/20261214-step4-radar-data-smoke-884f/raw/infos --batch 16 --workers 2 --frames 300
+[2026-12-14 15:21:23Z]   Traceback (most recent call last):
+[2026-12-14 15:21:23Z]   KeyError: 'trailer'
+[2026-12-14 15:21:26Z]   | 12/14 15:20:48 - mmengine - INFO - ------------------------------
+[2026-12-14 15:21:26Z]   | 12/14 15:20:48 - mmengine - INFO - The length of test dataset: 150
+[2026-12-14 15:21:26Z]   | 12/14 15:20:48 - mmengine - INFO - The number of instances per category in the dataset:
+[2026-12-14 15:21:26Z]   | +----------------------+--------+
+[2026-12-14 15:21:26Z]   | | category             | number |
+[2026-12-14 15:21:26Z]   | +----------------------+--------+
+[2026-12-14 15:21:26Z]   | | car                  | 585    |
+[2026-12-14 15:21:26Z]   | | truck                | 30     |
+[2026-12-14 15:21:26Z]   | | construction_vehicle | 12     |
+[2026-12-14 15:21:26Z]   | | bus                  | 128    |
+[2026-12-14 15:21:26Z]   | | trailer              | 0      |
+[2026-12-14 15:21:26Z]   | | barrier              | 20     |
+[2026-12-14 15:21:26Z]   | | motorcycle           | 12     |
+[2026-12-14 15:21:26Z]   | | bicycle              | 1      |
+[2026-12-14 15:21:26Z]   | | pedestrian           | 233    |
+[2026-12-14 15:21:26Z]   | | traffic_cone         | 0      |
+[2026-12-14 15:21:26Z]   | +----------------------+--------+
+[2026-12-14 15:21:26Z]   | Loads checkpoint by local backend from path: /content/runs/20261214-step4-radar-train-smoke-6ff5/raw/weights/rd_seed0.pth
+[2026-12-14 15:21:26Z]   | 12/14 15:20:49 - mmengine - INFO - Load checkpoint from /content/runs/20261214-step4-radar-train-smoke-6ff5/raw/weights/rd_seed0.pth
+[2026-12-14 15:21:26Z]   | /content/mmdetection3d/mmdet3d/models/task_modules/coders/centerpoint_bbox_coders.py:207: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+[2026-12-14 15:21:26Z]   |   self.post_center_range = torch.tensor(
+[2026-12-14 15:21:26Z]   | /content/mmdetection3d/mmdet3d/models/task_modules/coders/centerpoint_bbox_coders.py:207: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+[2026-12-14 15:21:26Z]   |   self.post_center_range = torch.tensor(
+[2026-12-14 15:21:26Z]   | Formating bboxes of pred_instances_3d
+[2026-12-14 15:21:26Z]   | Start to convert detection format...
+[2026-12-14 15:21:26Z]   | Results writes to /content/work_step4/seed0/infer_trainsub/format/pred_instances_3d/results_nusc.json
+[2026-12-14 15:21:26Z]   | 12/14 15:21:23 - mmengine - INFO - results are saved in format
+[2026-12-14 15:21:26Z]   | 12/14 15:21:23 - mmengine - INFO - Epoch(test) [38/38]    data_time: 0.0125  time: 0.4163
+[2026-12-14 15:21:26Z]   | Traceback (most recent call last):
+[2026-12-14 15:21:26Z]   |   File "/content/repo2/scripts/step4_detector.py", line 362, in <module>
+[2026-12-14 15:21:26Z]   |     main()
+[2026-12-14 15:21:26Z]   |   File "/content/repo2/scripts/step4_detector.py", line 358, in main
+[2026-12-14 15:21:26Z]   |     {"infos": cmd_infos, "unit": cmd_unit, "train": cmd_train, "infer": cmd_infer}[args.cmd](args)
+[2026-12-14 15:21:26Z]   |   File "/content/repo2/scripts/step4_detector.py", line 325, in cmd_infer
+[2026-12-14 15:21:26Z]   |     d["results"] = assumed_heights(d["results"], infos, means)
+[2026-12-14 15:21:26Z]   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:21:26Z]   |   File "/content/repo2/scripts/step4_detector.py", line 297, in assumed_heights
+[2026-12-14 15:21:26Z]   |     c[2] = means[b["detection_name"]]["z"]
+[2026-12-14 15:21:26Z]   |            ~~~~~^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:21:26Z]   | KeyError: 'trailer'
+[2026-12-14 15:21:26Z] run 20261214-step4-radar-train-smoke-6ff5 failed after 2.1 min; 5 output files

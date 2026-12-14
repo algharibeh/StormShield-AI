@@ -1,0 +1,13 @@
+{
+ "keyframes": 400,
+ "sweeps": 6,
+ "annotated_boxes": 12692,
+ "share_with_a_return_in_the_annotation": 0.44098644815631893,
+ "share_with_a_return_one_sweep": 0.6002994011976048,
+ "share_with_a_return_all_sweeps": 0.7674913331232273,
+ "returns_in_moving_boxes": 5588,
+ "velocity_error_median_rotated": 0.2094961556505214,
+ "velocity_error_median_not_rotated": 8.935432425829443,
+ "velocity_error_p90_rotated": 1.1204334452194014,
+ "files_compared_with_the_devkit_reader": 50
+}

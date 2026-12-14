@@ -1,0 +1,47 @@
+[2026-12-14 19:14:45Z] run 20261214-step4-radar-time-ec30 started; scripts at 63db10929c1aba669d1b5d1afb46f08efa870def
+[2026-12-14 19:14:45Z] GPU: Tesla T4, 15360 MiB; seeds [0, 1, 2, 3, 4]; 1 epochs; batch 16
+[2026-12-14 19:14:45Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/step4_detector.py train --seed 0 --epochs 1 --work-dir /content/work_step4/20261214-step4-radar-time-ec30/seed0 --out /content/runs/20261214-step4-radar-time-ec30/raw/weights/rd_seed0.pth --bins /content/radar_input --infos /content/runs/20261214-step4-radar-data-432e/raw/infos --batch 16 --workers 2
+[2026-12-14 19:15:22Z]   Traceback (most recent call last):
+[2026-12-14 19:15:22Z]       raise ValueError('end should be larger than begin, but got'
+[2026-12-14 19:15:22Z]   ValueError: end should be larger than begin, but got begin=1759, end=1759
+[2026-12-14 19:15:25Z]   | | construction_vehicle | 7105   |
+[2026-12-14 19:15:25Z]   | | bus                  | 8278   |
+[2026-12-14 19:15:25Z]   | | trailer              | 13555  |
+[2026-12-14 19:15:25Z]   | | barrier              | 21559  |
+[2026-12-14 19:15:25Z]   | | motorcycle           | 3292   |
+[2026-12-14 19:15:25Z]   | | bicycle              | 2373   |
+[2026-12-14 19:15:25Z]   | | pedestrian           | 22431  |
+[2026-12-14 19:15:25Z]   | | traffic_cone         | 7186   |
+[2026-12-14 19:15:25Z]   | +----------------------+--------+
+[2026-12-14 19:15:25Z]   | Traceback (most recent call last):
+[2026-12-14 19:15:25Z]   |   File "/content/StormShield-AI/scripts/step4_detector.py", line 382, in <module>
+[2026-12-14 19:15:25Z]   |     main()
+[2026-12-14 19:15:25Z]   |   File "/content/StormShield-AI/scripts/step4_detector.py", line 378, in main
+[2026-12-14 19:15:25Z]   |     {"infos": cmd_infos, "unit": cmd_unit, "train": cmd_train, "infer": cmd_infer}[args.cmd](args)
+[2026-12-14 19:15:25Z]   |   File "/content/StormShield-AI/scripts/step4_detector.py", line 272, in cmd_train
+[2026-12-14 19:15:25Z]   |     runner.train()
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/runner.py", line 1738, in train
+[2026-12-14 19:15:25Z]   |     self.param_schedulers = self.build_param_scheduler(  # type: ignore
+[2026-12-14 19:15:25Z]   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/runner.py", line 1262, in build_param_scheduler
+[2026-12-14 19:15:25Z]   |     param_schedulers = self._build_param_scheduler(
+[2026-12-14 19:15:25Z]   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/runner.py", line 1179, in _build_param_scheduler
+[2026-12-14 19:15:25Z]   |     PARAM_SCHEDULERS.build(
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/registry/registry.py", line 570, in build
+[2026-12-14 19:15:25Z]   |     return self.build_func(cfg, *args, **kwargs, registry=self)
+[2026-12-14 19:15:25Z]   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/registry/build_functions.py", line 294, in build_scheduler_from_cfg
+[2026-12-14 19:15:25Z]   |     return scheduler_cls.build_iter_from_epoch(  # type: ignore
+[2026-12-14 19:15:25Z]   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/optim/scheduler/param_scheduler.py", line 672, in build_iter_from_epoch
+[2026-12-14 19:15:25Z]   |     return cls(
+[2026-12-14 19:15:25Z]   |            ^^^^
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/optim/scheduler/lr_scheduler.py", line 20, in __init__
+[2026-12-14 19:15:25Z]   |     super().__init__(optimizer, 'lr', *args, **kwargs)
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/optim/scheduler/param_scheduler.py", line 641, in __init__
+[2026-12-14 19:15:25Z]   |     super().__init__(
+[2026-12-14 19:15:25Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/optim/scheduler/param_scheduler.py", line 68, in __init__
+[2026-12-14 19:15:25Z]   |     raise ValueError('end should be larger than begin, but got'
+[2026-12-14 19:15:25Z]   | ValueError: end should be larger than begin, but got begin=1759, end=1759
+[2026-12-14 19:15:25Z] run 20261214-step4-radar-time-ec30 failed after 0.7 min; 1 output files

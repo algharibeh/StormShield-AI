@@ -1,0 +1,47 @@
+[2026-12-14 15:18:01Z] run 20261214-step4-radar-train-smoke-d61a started; scripts at 0f565ce37e1a19dbe6717130130c9e982163383b
+[2026-12-14 15:18:01Z] GPU: Tesla T4, 15360 MiB; seeds [0, 1]; 2 epochs; batch 16
+[2026-12-14 15:18:01Z] $ /content/venv/bin/python /content/repo2/scripts/step4_detector.py train --seed 0 --epochs 2 --work-dir /content/work_step4/seed0 --out /content/runs/20261214-step4-radar-train-smoke-d61a/raw/weights/rd_seed0.pth --bins /content/radar_input --infos /content/runs/20261214-step4-radar-data-smoke-884f/raw/infos --batch 16 --workers 2 --frames 300
+[2026-12-14 15:18:34Z]   Traceback (most recent call last):
+[2026-12-14 15:18:34Z]       raise KeyError(
+[2026-12-14 15:18:34Z]   KeyError: 'RadarAugment is not in the mmdet3d::transform registry. Please check whether the value of `RadarAugment` is correct or it was registered as expected. More details can be found at https://mmengine.readthedocs.io/en/latest/advanced_tutorials/config.html#import-the-custom-module'
+[2026-12-14 15:18:39Z]   |                       ^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/runner.py", line 532, in epoch
+[2026-12-14 15:18:39Z]   |     if isinstance(self.train_loop, BaseLoop):
+[2026-12-14 15:18:39Z]   |                   ^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/runner.py", line 591, in train_loop
+[2026-12-14 15:18:39Z]   |     self._train_loop = self.build_train_loop(self._train_loop)
+[2026-12-14 15:18:39Z]   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/runner.py", line 1527, in build_train_loop
+[2026-12-14 15:18:39Z]   |     loop = EpochBasedTrainLoop(
+[2026-12-14 15:18:39Z]   |            ^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/loops.py", line 44, in __init__
+[2026-12-14 15:18:39Z]   |     super().__init__(runner, dataloader)
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/base_loop.py", line 26, in __init__
+[2026-12-14 15:18:39Z]   |     self.dataloader = runner.build_dataloader(
+[2026-12-14 15:18:39Z]   |                       ^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/runner/runner.py", line 1370, in build_dataloader
+[2026-12-14 15:18:39Z]   |     dataset = DATASETS.build(dataset_cfg)
+[2026-12-14 15:18:39Z]   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/registry/registry.py", line 570, in build
+[2026-12-14 15:18:39Z]   |     return self.build_func(cfg, *args, **kwargs, registry=self)
+[2026-12-14 15:18:39Z]   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/registry/build_functions.py", line 121, in build_from_cfg
+[2026-12-14 15:18:39Z]   |     obj = obj_cls(**args)  # type: ignore
+[2026-12-14 15:18:39Z]   |           ^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/mmdetection3d/mmdet3d/datasets/nuscenes_dataset.py", line 102, in __init__
+[2026-12-14 15:18:39Z]   |     super().__init__(
+[2026-12-14 15:18:39Z]   |   File "/content/mmdetection3d/mmdet3d/datasets/det3d_dataset.py", line 126, in __init__
+[2026-12-14 15:18:39Z]   |     super().__init__(
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/dataset/base_dataset.py", line 244, in __init__
+[2026-12-14 15:18:39Z]   |     self.pipeline = Compose(pipeline)
+[2026-12-14 15:18:39Z]   |                     ^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/dataset/base_dataset.py", line 38, in __init__
+[2026-12-14 15:18:39Z]   |     transform = TRANSFORMS.build(transform)
+[2026-12-14 15:18:39Z]   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/registry/registry.py", line 570, in build
+[2026-12-14 15:18:39Z]   |     return self.build_func(cfg, *args, **kwargs, registry=self)
+[2026-12-14 15:18:39Z]   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-14 15:18:39Z]   |   File "/content/venv/lib/python3.11/site-packages/mmengine/registry/build_functions.py", line 100, in build_from_cfg
+[2026-12-14 15:18:39Z]   |     raise KeyError(
+[2026-12-14 15:18:39Z]   | KeyError: 'RadarAugment is not in the mmdet3d::transform registry. Please check whether the value of `RadarAugment` is correct or it was registered as expected. More details can be found at https://mmengine.readthedocs.io/en/latest/advanced_tutorials/config.html#import-the-custom-module'
+[2026-12-14 15:18:39Z] run 20261214-step4-radar-train-smoke-d61a failed after 0.7 min; 1 output files

@@ -1,0 +1,382 @@
+{
+  "run_id": "20261214-step4-radar-data-28ca",
+  "started_utc": "2026-12-14T15:13:14",
+  "step": 4,
+  "gap": "Gap 1; D2",
+  "description": "Step 4, the radar input: the radar files of the listed blobs are fetched, the returns of each keyframe and of the sweeps before it are moved into the keyframe's LiDAR frame and stored, the info files of the training and validation keyframes are written from the nuScenes tables, and the input is checked.",
+  "notebook": "colab/step4_radar_detector.ipynb",
+  "scripts": {
+    "commit": "763e6a8bd4b1b2bbc68c97f07aab917aaf4ad9f1",
+    "dirty": false,
+    "remote": "https://github.com/algharibeh/StormShield-AI.git"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "ram_gb": 13.3,
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "libraries": {
+      "absl-py": "2.5.1",
+      "addict": "2.4.0",
+      "annotated-types": "0.8.0",
+      "asttokens": "3.0.2",
+      "attrs": "26.1.0",
+      "black": "26.12.0",
+      "blinker": "1.9.0",
+      "cachetools": "8.0.5",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "comm": "0.2.3",
+      "ConfigArgParse": "1.10.2",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "dash": "4.5.2",
+      "descartes": "1.1.0",
+      "executing": "2.3.0",
+      "fastjsonschema": "2.22.3",
+      "filelock": "4.5.3",
+      "fire": "0.7.1",
+      "flake8": "7.5.0",
+      "Flask": "3.1.3",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "grpcio": "1.86.0",
+      "idna": "3.22",
+      "ImageIO": "2.38.2",
+      "importlib_metadata": "10.2.0",
+      "iniconfig": "2.3.1",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "ipywidgets": "8.1.9",
+      "itsdangerous": "2.2.0",
+      "janus": "2.1.1",
+      "jedi": "0.20.2",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyter_core": "5.9.1",
+      "jupyterlab_widgets": "3.0.17",
+      "kiwisolver": "1.5.1",
+      "lazy-importer": "0.1.0",
+      "lazy-loader": "0.6",
+      "llvmlite": "0.50.0",
+      "lyft-dataset-sdk": "0.0.8",
+      "Markdown": "3.11.4",
+      "markdown-it-py": "4.3.0",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "matplotlib-inline": "0.2.2",
+      "mccabe": "0.7.0",
+      "mdurl": "0.1.2",
+      "mmcv": "2.1.0",
+      "mmdet": "3.2.0",
+      "mmdet3d": "1.4.0",
+      "mmengine": "0.10.4",
+      "model-index": "0.1.11",
+      "mpmath": "1.3.0",
+      "mypy_extensions": "1.2.0",
+      "narwhals": "2.31.0",
+      "nbformat": "5.11.1",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.6.1",
+      "numba": "0.68.1",
+      "numpy": "1.26.4",
+      "nuscenes-devkit": "1.2.0",
+      "nvidia-cublas-cu12": "12.1.3.1",
+      "nvidia-cuda-cupti-cu12": "12.1.105",
+      "nvidia-cuda-nvrtc-cu12": "12.1.105",
+      "nvidia-cuda-runtime-cu12": "12.1.105",
+      "nvidia-cudnn-cu12": "8.9.2.26",
+      "nvidia-cufft-cu12": "11.0.2.54",
+      "nvidia-curand-cu12": "10.3.2.106",
+      "nvidia-cusolver-cu12": "11.4.5.107",
+      "nvidia-cusparse-cu12": "12.1.0.106",
+      "nvidia-nccl-cu12": "2.18.1",
+      "nvidia-nvjitlink-cu12": "12.9.86",
+      "nvidia-nvtx-cu12": "12.1.105",
+      "open3d": "0.20.0",
+      "opencv-python": "4.11.0.86",
+      "opencv-python-headless": "4.11.0.86",
+      "opendatalab": "0.0.10",
+      "openmim": "0.3.9",
+      "openxlab": "0.0.11",
+      "ordered-set": "4.1.0",
+      "packaging": "26.4",
+      "pandas": "3.0.6",
+      "parameterized": "0.9.0",
+      "parso": "0.8.8",
+      "pathspec": "1.1.1",
+      "pexpect": "4.9.0",
+      "pillow": "13.0.0",
+      "pip": "26.3.1",
+      "platformdirs": "4.14.10",
+      "plotly": "7.2.0",
+      "pluggy": "1.7.0",
+      "plyfile": "1.1.3",
+      "prompt_toolkit": "3.0.53",
+      "protobuf": "7.37.0",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pycocotools": "2.0.11",
+      "pycodestyle": "2.15.0",
+      "pycryptodome": "4.8.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyflakes": "4.1.0",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pyquaternion": "0.9.9",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pytokens": "0.4.1",
+      "PyYAML": "6.0.4",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "retrying": "1.4.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.9.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "setuptools": "69.5.1",
+      "shapely": "2.0.7",
+      "six": "1.17.0",
+      "stack-data": "0.6.3",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tensorboard": "2.22.0",
+      "tensorboard-data-server": "0.7.2",
+      "termcolor": "3.4.0",
+      "terminaltables": "3.1.10",
+      "threadpoolctl": "3.8.0",
+      "tifffile": "2026.3.3",
+      "torch": "2.1.2",
+      "torchvision": "0.16.2",
+      "tqdm": "4.70.1",
+      "traitlets": "5.16.1",
+      "trimesh": "5.2.5",
+      "triton": "2.1.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "wcwidth": "0.9.6",
+      "Werkzeug": "3.1.9",
+      "wheel": "0.48.0",
+      "widgetsnbextension": "4.0.16",
+      "yapf": "0.43.0",
+      "zipp": "4.1.2"
+    }
+  },
+  "settings": {
+    "sweeps": 6,
+    "columns": "x y z rcs vx vy age flag",
+    "returns": "all; the default filters are a flag",
+    "frame": "LiDAR frame of the keyframe",
+    "limit_per_blob": "none",
+    "plan": "docs/STEP4_PLAN.md"
+  },
+  "seeds": {},
+  "nuscenes_blobs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "inputs": [
+    {
+      "name": "StormShield-AI/docs/STEP4_PLAN.md",
+      "bytes": 16975,
+      "sha256": "a16f92a528ae13452522bbe7647627837660ec30233185d8e5788bbda69322c4",
+      "note": "what is trained, the merge rules, the comparisons, the expectations and the verdict rules, committed before any training"
+    }
+  ],
+  "checkpoints": [],
+  "outputs": [
+    {
+      "path": "log.txt",
+      "bytes": 11400,
+      "sha256": "ef4e272e9f9335352885ee4af06533c8bac87f33e26256741dea73c60977b39e"
+    },
+    {
+      "path": "raw/keyframes/blob01.csv",
+      "bytes": 448585,
+      "sha256": "20be2c9b677dc10fc3d5766d094f52386d5f5b13efd2f2511edaf1e384c59193"
+    },
+    {
+      "path": "raw/keyframes/blob01.json",
+      "bytes": 437,
+      "sha256": "5c69d3f33ccd21ff2a2282634bf9db446e0db0693ef3916d10480d6ef8e02bb0"
+    },
+    {
+      "path": "raw/keyframes/blob02.csv",
+      "bytes": 447113,
+      "sha256": "788fbd3d312802ad207a8ae299ae88c34adcff07f0f7c2995d50b5e682d02ca2"
+    },
+    {
+      "path": "raw/keyframes/blob02.json",
+      "bytes": 437,
+      "sha256": "9d62791a29969571eca10e69984240169a9021a1e81471c7240761f5ca0bafbf"
+    },
+    {
+      "path": "raw/keyframes/blob03.csv",
+      "bytes": 448389,
+      "sha256": "1b140e127a50c4d9db93e522e7e7a14936a9d1c9cb232bff1b6c78c59978ff7b"
+    },
+    {
+      "path": "raw/keyframes/blob03.json",
+      "bytes": 450,
+      "sha256": "5c8e150d2e53d625191fb54343e5d3d4f4d77cf39b975a72032fb6ba595c2c48"
+    },
+    {
+      "path": "raw/keyframes/blob04.csv",
+      "bytes": 452631,
+      "sha256": "cd818e423f58fc5fc82515af1f12d0ebdfac4c29986193e05161f78df7540e23"
+    },
+    {
+      "path": "raw/keyframes/blob04.json",
+      "bytes": 438,
+      "sha256": "34ae9fc6518d6b8f8c857e851ea6bc69300acdbbe761f3ed48a87c456d735ad2"
+    },
+    {
+      "path": "raw/keyframes/blob05.csv",
+      "bytes": 457622,
+      "sha256": "c011bf01630edd4db524bd2dbdbfc45d63a537465819c4a7e8d2b94075ca3d5e"
+    },
+    {
+      "path": "raw/keyframes/blob05.json",
+      "bytes": 450,
+      "sha256": "064deebc0ecaf1e2f438f85c43c3aaab055c4eb3a55810f1606797d893eec49a"
+    },
+    {
+      "path": "raw/keyframes/blob06.csv",
+      "bytes": 456937,
+      "sha256": "4a189fc90080e4a0c66e9b4a54121ec1a267973278ac4015745244ff672f5407"
+    },
+    {
+      "path": "raw/keyframes/blob06.json",
+      "bytes": 438,
+      "sha256": "e7c83ba31ff06ea725cc1d940962f27fa042f5a84d964767aca8c0c0177ccb46"
+    },
+    {
+      "path": "raw/keyframes/blob07.csv",
+      "bytes": 456294,
+      "sha256": "fb5a5459145745064bd5caf4e70a69df658f50f1edf40cdc2693093a6f65c089"
+    },
+    {
+      "path": "raw/keyframes/blob07.json",
+      "bytes": 438,
+      "sha256": "0228ec67eb4956fd3b5b18db3f47941f2942cf05553db55716657dbd58f38b85"
+    },
+    {
+      "path": "raw/keyframes/blob08.csv",
+      "bytes": 455340,
+      "sha256": "f69135a58bb22bf549fc231628a198e7afd9ecafcf46a7438a1bebb98cc2e173"
+    },
+    {
+      "path": "raw/keyframes/blob08.json",
+      "bytes": 450,
+      "sha256": "6b60c96622cfdec7a4851150f8e5cffa95844e94c1f06651d265e98587f12c18"
+    },
+    {
+      "path": "raw/keyframes/blob09.csv",
+      "bytes": 456156,
+      "sha256": "6c922f695c7b1409890193510e430bcce03d239ea7fb6828130d1d7c22188768"
+    },
+    {
+      "path": "raw/keyframes/blob09.json",
+      "bytes": 437,
+      "sha256": "d18bd0a8d190cbac5c7d684de4cfbb8e65d6d6119b31c1b4588d7a216a3db44b"
+    },
+    {
+      "path": "raw/keyframes/blob10.csv",
+      "bytes": 453609,
+      "sha256": "d931b1199eb219c4097140f19594fbe13d78a6d0d7178c8576f382681d1e52cf"
+    },
+    {
+      "path": "raw/keyframes/blob10.json",
+      "bytes": 438,
+      "sha256": "5c7efcb716d0e09ec16e5274efbe56e201fc9cf1bc558b2e3812f9861526c9cd"
+    },
+    {
+      "path": "raw/radar_input/blob01.tar.gz",
+      "bytes": 219290225,
+      "sha256": "c8ec8e7470d3329c063753488f8d922ce509c5bb2d9a42c87924e5e7d8b9a16e"
+    },
+    {
+      "path": "raw/radar_input/blob02.tar.gz",
+      "bytes": 211162126,
+      "sha256": "c58e580d296331e7f198e3be25a1265e0f22e3579e058b6f2b2d4be42b6f3641"
+    },
+    {
+      "path": "raw/radar_input/blob03.tar.gz",
+      "bytes": 205736373,
+      "sha256": "ca2b785c7385c9a10abff7da1a9752d046f8606ecc9e91cb84e432c02cfd2552"
+    },
+    {
+      "path": "raw/radar_input/blob04.tar.gz",
+      "bytes": 208764993,
+      "sha256": "e4e7c8d4c4b7cd76c6626f1e3477e6bf1bfe684fbac0a87ae6bd0a363f8c761a"
+    },
+    {
+      "path": "raw/radar_input/blob05.tar.gz",
+      "bytes": 209904650,
+      "sha256": "7fc0c179535701004431494dade88ce10924f148e87cb7ea6c8d6661dcdcbfc5"
+    },
+    {
+      "path": "raw/radar_input/blob06.tar.gz",
+      "bytes": 196664919,
+      "sha256": "7acf692614536b5a092ea6948dc7acd7e357464df0cd32ed970f10165e641394"
+    },
+    {
+      "path": "raw/radar_input/blob07.tar.gz",
+      "bytes": 188221672,
+      "sha256": "34a227dfc987353395e111fdc98a9d18d718efd6b6d35315411102508db69d13"
+    },
+    {
+      "path": "raw/radar_input/blob08.tar.gz",
+      "bytes": 194044516,
+      "sha256": "052dd657a83d3cc7cb4ab921e8b8703e3b40ab893fae8ed29e4647d9d0046fe1"
+    },
+    {
+      "path": "raw/radar_input/blob09.tar.gz",
+      "bytes": 202822230,
+      "sha256": "cb8019fd2f55cbbaee52b0eba3ee244d33f294eaae537013afd9f5ff06fa3321"
+    },
+    {
+      "path": "raw/radar_input/blob10.tar.gz",
+      "bytes": 181267375,
+      "sha256": "ce3027f831dbfa4935352eb66b350c8321be86563dacb9abc99d5107696c650a"
+    },
+    {
+      "path": "summary/radar_input_by_blob.csv",
+      "bytes": 1563,
+      "sha256": "6f908a45a17b025c94676f59ec7743e5d4bd3ed40d8f32589bb2962caa13a26e"
+    },
+    {
+      "path": "summary/radar_keyframes.csv",
+      "bytes": 4603220,
+      "sha256": "75dc0ac5cb2a4195e4eecc03f8fad5148a80330ccb4aec8583ad07f0f7be8d81"
+    }
+  ],
+  "status": "failed",
+  "resumed_utc": [
+    "2026-12-14T16:27:21"
+  ],
+  "notes": "command failed with exit code 1: /content/venv/bin/python /content/StormShield-AI/scripts/step4_radar_data.py check --dataroot /content/data/nuscenes --sweeps 6 --keyframes 400 --out /content/runs/20261214-step4-radar-data-28ca/summary/radar_check.json",
+  "finished_utc": "2026-12-14T18:14:07",
+  "duration_min": 106.8
+}

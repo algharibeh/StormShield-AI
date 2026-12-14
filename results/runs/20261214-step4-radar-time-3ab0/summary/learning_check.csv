@@ -1,0 +1,2 @@
+seed,file,population,samples,NDS,mAP,mATE,mAVE,mAOE,AP_car,AP_truck,AP_bus,AP_trailer,AP_construction_vehicle,AP_pedestrian,AP_motorcycle,AP_bicycle,AP_traffic_cone,AP_barrier
+0,RD_seed0_trainsub,sample of training scenes,1196,0.12441731823022124,0.007980579868766848,0.881025320814393,1.0249278912318052,1.1645965307219197,0.06799862595450229,0.00926030850442822,0.002546864228737982,0.0,0.0,0.0,0.0,0.0,0.0,0.0

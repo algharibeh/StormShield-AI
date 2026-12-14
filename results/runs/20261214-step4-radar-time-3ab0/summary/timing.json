@@ -1,0 +1,13 @@
+{
+ "seconds_per_epoch": 1358.5,
+ "hours_for_20_epochs": 7.5472222222222225,
+ "hours_for_12_epochs": 4.528333333333333,
+ "epochs_that_fit_in_five_hours": 13,
+ "by_the_rule": "13 epochs",
+ "half_precision": true,
+ "budget_rule": "20 epochs within five hours of one T4 per seed; otherwise fewer epochs, not below 12; then half widths",
+ "gpu": "Tesla T4",
+ "batch": 16,
+ "half_width": false,
+ "iterations_per_epoch": 1759
+}

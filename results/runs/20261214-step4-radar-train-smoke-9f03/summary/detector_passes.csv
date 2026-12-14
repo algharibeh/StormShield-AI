@@ -1,0 +1,3 @@
+split,checkpoint,seed,keyframes,boxes,boxes_per_keyframe_median,boxes_per_keyframe_max,score_threshold,test_loop_seconds,seconds_per_keyframe,file
+trainsub,rd_seed0.pth,0,150,5412,22.0,131,0.01,53.3,0.3553,RD_seed0_trainsub.json.gz
+trainsub,rd_seed1.pth,1,150,8737,56.0,144,0.01,65.1,0.4341,RD_seed1_trainsub.json.gz

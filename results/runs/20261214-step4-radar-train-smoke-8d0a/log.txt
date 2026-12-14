@@ -1,0 +1,14 @@
+[2026-12-14 15:36:31Z] run 20261214-step4-radar-train-smoke-8d0a started; scripts at 48c3a710a6391e63a2ff8a0e6356b8d2c5e5881e
+[2026-12-14 15:36:31Z] GPU: Tesla T4, 15360 MiB; seeds [0]; 6 epochs; batch 16
+[2026-12-14 15:36:31Z] $ /content/venv/bin/python /content/repo2/scripts/step4_detector.py train --seed 0 --epochs 6 --work-dir /content/work_step4/20261214-step4-radar-train-smoke-8d0a/seed0 --out /content/runs/20261214-step4-radar-train-smoke-8d0a/raw/weights/rd_seed0.pth --bins /content/radar_input --infos /content/runs/20261214-step4-radar-data-smoke-884f/raw/infos --batch 16 --workers 2 --frames 300
+[2026-12-14 15:37:12Z]   12/14 15:37:12 - mmengine - INFO - Saving checkpoint at 1 epochs
+[2026-12-14 15:37:22Z]   12/14 15:37:22 - mmengine - INFO - Saving checkpoint at 2 epochs
+[2026-12-14 15:37:35Z]   12/14 15:37:35 - mmengine - INFO - Saving checkpoint at 3 epochs
+[2026-12-14 15:37:44Z]   12/14 15:37:44 - mmengine - INFO - Saving checkpoint at 4 epochs
+[2026-12-14 15:37:57Z]   12/14 15:37:57 - mmengine - INFO - Saving checkpoint at 5 epochs
+[2026-12-14 15:38:07Z]   12/14 15:38:07 - mmengine - INFO - Saving checkpoint at 6 epochs
+[2026-12-14 15:38:11Z]   STEP4_TRAIN {"seed": 0, "epochs": 6, "started_at_epoch": 0, "batch": 16, "half_width": false, "half_precision": true, "heatmap_bias": -2.19, "seconds_per_iteration_logged_median": 1.0784994572401048, "keyframes": 150, "iterations_per_epoch": 10, "parameters": 6400838, "seconds_this_call": 75.5, "epochs_this_call": 6, "seconds_per_epoch": 12.6, "gpu": "Tesla T4", "peak_gpu_memory_mb": 14087.0, "loss_first": 3935.2713012695312, "loss_last": 300.56016693115237, "loss_points_logged": 6, "weights": "rd_seed0.pth", "logged_points_with_a_non_finite_gradient_norm": 6, "loss_scale_last": 16.0}
+[2026-12-14 15:38:15Z] seed 0: the val info file holds no keyframe; skipped
+[2026-12-14 15:38:15Z] $ /content/venv/bin/python /content/repo2/scripts/step4_detector.py infer --seed 0 --ckpt /content/runs/20261214-step4-radar-train-smoke-8d0a/raw/weights/rd_seed0.pth --split trainsub --work-dir /content/work_step4/20261214-step4-radar-train-smoke-8d0a/seed0/infer_trainsub --out /content/work_step4/20261214-step4-radar-train-smoke-8d0a/det/RD_seed0_trainsub.json --bins /content/radar_input --infos /content/runs/20261214-step4-radar-data-smoke-884f/raw/infos --batch 16 --workers 2 --frames 300
+[2026-12-14 15:39:45Z]   STEP4_INFER {"split": "trainsub", "checkpoint": "rd_seed0.pth", "seed": 0, "keyframes": 150, "boxes": 11488, "boxes_per_keyframe_median": 73.0, "boxes_per_keyframe_max": 226, "score_threshold": 0.01, "test_loop_seconds": 68.3, "seconds_per_keyframe": 0.4553}
+[2026-12-14 15:39:51Z] run 20261214-step4-radar-train-smoke-8d0a completed after 3.3 min; 9 output files

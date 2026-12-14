@@ -1,0 +1,2 @@
+seed,epochs,started_at_epoch,batch,half_width,half_precision,heatmap_bias,seconds_per_iteration_logged_median,keyframes,iterations_per_epoch,parameters,seconds_this_call,epochs_this_call,seconds_per_epoch,gpu,peak_gpu_memory_mb,loss_first,loss_last,loss_points_logged,weights,logged_points_with_a_non_finite_gradient_norm,loss_scale_last
+0,1,0,16,False,True,-2.19,0.7716870594024658,28130,1759,6400838,1358.5,1,1358.5,Tesla T4,13985.0,878.5541563415527,20.683193740844725,35,rd_seed0.pth,1,8.0

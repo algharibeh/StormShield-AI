@@ -1,0 +1,62 @@
+{
+ "1": {
+  "keyframes": 3376,
+  "returns": 9453906,
+  "keyframes_with_a_non_finite_return": 216,
+  "non_finite_returns": 625
+ },
+ "2": {
+  "keyframes": 3367,
+  "returns": 9103143,
+  "keyframes_with_a_non_finite_return": 119,
+  "non_finite_returns": 335
+ },
+ "3": {
+  "keyframes": 3377,
+  "returns": 8871080,
+  "keyframes_with_a_non_finite_return": 60,
+  "non_finite_returns": 136
+ },
+ "4": {
+  "keyframes": 3409,
+  "returns": 8998369,
+  "keyframes_with_a_non_finite_return": 216,
+  "non_finite_returns": 607
+ },
+ "5": {
+  "keyframes": 3445,
+  "returns": 9042253,
+  "keyframes_with_a_non_finite_return": 120,
+  "non_finite_returns": 308
+ },
+ "6": {
+  "keyframes": 3444,
+  "returns": 8472071,
+  "keyframes_with_a_non_finite_return": 174,
+  "non_finite_returns": 434
+ },
+ "7": {
+  "keyframes": 3441,
+  "returns": 8114207,
+  "keyframes_with_a_non_finite_return": 34,
+  "non_finite_returns": 67
+ },
+ "8": {
+  "keyframes": 3432,
+  "returns": 8379286,
+  "keyframes_with_a_non_finite_return": 193,
+  "non_finite_returns": 575
+ },
+ "9": {
+  "keyframes": 3438,
+  "returns": 8727110,
+  "keyframes_with_a_non_finite_return": 313,
+  "non_finite_returns": 962
+ },
+ "10": {
+  "keyframes": 3420,
+  "returns": 7827437,
+  "keyframes_with_a_non_finite_return": 422,
+  "non_finite_returns": 1302
+ }
+}
