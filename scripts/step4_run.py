@@ -40,6 +40,9 @@ PLAN = "docs/STEP4_PLAN.md"
 SLICES = [[0, 0], [30, 0]]
 CASES = {"clean": "all sensors", "sw1": "LiDAR on a single sweep", "thin25": "LiDAR thinned to exactly 25 % of the points"}
 RULES = {"P": "priority", "W": "wbf"}
+# a set of result files with more keyframes than this is matched by one process: two workers each hold a blob's boxes beside the
+# tables, and on a runtime with 12.7 GB of memory that left too little room for the largest blobs
+ONE_WORKER_ABOVE = 1000
 
 
 def stream(run, args, cwd=None, env=None, keep=None):
@@ -504,7 +507,8 @@ def cmd_score(args):
             for old in glob.glob(os.path.join(match_dir, f"{folder}__*.npz")):
                 os.remove(old)
             stream(run, [sys.executable, os.path.join(HERE, "bootstrap_ci.py"), "match", "--dataroot", args.dataroot, "--results-root", res_root,
-                         "--out", match_dir, "--only", folder, "--gt-scenes-from-results", "--workers", str(args.workers)],
+                         "--out", match_dir, "--only", folder, "--gt-scenes-from-results",
+                         "--workers", str(args.workers if len(toks) <= ONE_WORKER_ABOVE else 1)],
                    keep=lambda l: "already" not in l and "frames," not in l)
             shutil.rmtree(out_dir)
             open(done, "w").close()
@@ -525,7 +529,7 @@ def cmd_score(args):
             for old in glob.glob(os.path.join(match_dir, f"{tfolder}__*.npz")):
                 os.remove(old)
             stream(run, [sys.executable, os.path.join(HERE, "bootstrap_ci.py"), "match", "--dataroot", args.dataroot, "--results-root", res_root,
-                         "--out", match_dir, "--only", tfolder, "--eval-set", "train", "--gt-scenes-from-results", "--workers", str(args.workers)],
+                         "--out", match_dir, "--only", tfolder, "--eval-set", "train", "--gt-scenes-from-results", "--workers", "1"],
                    keep=lambda l: "already" not in l)
             shutil.rmtree(out_dir)
             open(os.path.join(match_dir, f".{tfolder}.done"), "w").close()
