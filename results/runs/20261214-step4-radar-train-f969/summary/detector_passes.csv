@@ -1,0 +1,11 @@
+split,checkpoint,seed,keyframes,boxes,boxes_per_keyframe_median,boxes_per_keyframe_max,score_threshold,test_loop_seconds,seconds_per_keyframe,file
+trainsub,rd_seed0.pth,0,1196,417300,352.0,433,0.01,312.0,0.2609,RD_seed0_trainsub.json.gz
+val,rd_seed0.pth,0,6019,2068787,346.0,413,0.01,1565.5,0.2601,RD_seed0_val.json.gz
+trainsub,rd_seed1.pth,1,1196,415112,349.5,412,0.01,300.8,0.2515,RD_seed1_trainsub.json.gz
+val,rd_seed1.pth,1,6019,2050102,343.0,417,0.01,1505.8,0.2502,RD_seed1_val.json.gz
+trainsub,rd_seed2.pth,2,1196,416294,352.0,418,0.01,316.3,0.2644,RD_seed2_trainsub.json.gz
+val,rd_seed2.pth,2,6019,2057837,345.0,415,0.01,1577.2,0.262,RD_seed2_val.json.gz
+trainsub,rd_seed3.pth,3,1196,413940,348.0,415,0.01,268.4,0.2244,RD_seed3_trainsub.json.gz
+val,rd_seed3.pth,3,6019,2049647,343.0,413,0.01,1317.4,0.2189,RD_seed3_val.json.gz
+trainsub,rd_seed4.pth,4,1196,415134,350.0,422,0.01,271.1,0.2267,RD_seed4_trainsub.json.gz
+val,rd_seed4.pth,4,6019,2052654,344.0,419,0.01,1378.9,0.2291,RD_seed4_val.json.gz

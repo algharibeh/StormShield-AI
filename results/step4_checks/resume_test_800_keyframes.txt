@@ -1,0 +1,62 @@
+== first call, stopped after 170 s
+resume = True
+Did not find last_checkpoint to be resumed.
+12/15 12:33:54 - mmengine - INFO - Auto resumed from the latest checkpoint None.
+12/15 12:34:33 - mmengine - INFO - Epoch(train) [1][50/50]  lr: 5.3587e-04  eta: 0:03:14  time: 0.7773  data_time: 0.0338  memory: 14028  grad_norm: nan  loss: 421.3409  task0.loss_heatmap: 9.2123  task0.loss_bbox: 1.3675  task1.loss_heatmap: 20.9639  task1.loss_bbox: 1.4579  task2.loss_heatmap: 268.4639  task2.loss_bbox: 1.8343  task3.loss_heatmap: 9.9609  task3.loss_bbox: 1.0429  task4.loss_heatmap: 67.3962  task4.loss_bbox: 1.1728  task5.loss_heatmap: 37.4823  task5.loss_bbox: 0.9860  amp_scale: 32.0000
+12/15 12:34:33 - mmengine - INFO - Saving checkpoint at 1 epochs
+12/15 12:35:09 - mmengine - INFO - Epoch(train) [2][50/50]  lr: 9.9978e-04  eta: 0:02:27  time: 0.6968  data_time: 0.0302  memory: 4140  grad_norm: 28.0619  loss: 24.3692  task0.loss_heatmap: 2.8810  task0.loss_bbox: 0.8679  task1.loss_heatmap: 3.2007  task1.loss_bbox: 0.8324  task2.loss_heatmap: 3.8994  task2.loss_bbox: 0.9212  task3.loss_heatmap: 2.8302  task3.loss_bbox: 0.6597  task4.loss_heatmap: 3.7438  task4.loss_bbox: 0.8635  task5.loss_heatmap: 2.8876  task5.loss_bbox: 0.7819  amp_scale: 32.0000
+12/15 12:35:09 - mmengine - INFO - Saving checkpoint at 2 epochs
+12/15 12:35:46 - mmengine - INFO - Epoch(train) [3][50/50]  lr: 8.5887e-04  eta: 0:01:48  time: 0.7057  data_time: 0.0304  memory: 4148  grad_norm: 22.4141  loss: 22.5917  task0.loss_heatmap: 2.5531  task0.loss_bbox: 0.7987  task1.loss_heatmap: 2.9208  task1.loss_bbox: 0.7587  task2.loss_heatmap: 3.8564  task2.loss_bbox: 0.8265  task3.loss_heatmap: 2.6554  task3.loss_bbox: 0.5798  task4.loss_heatmap: 3.5843  task4.loss_bbox: 0.7665  task5.loss_heatmap: 2.5692  task5.loss_bbox: 0.7223  amp_scale: 32.0000
+12/15 12:35:46 - mmengine - INFO - Saving checkpoint at 3 epochs
+== folder after the stop
+20261215_123336
+centerpoint_pillar02_second_secfpn_head-circlenms_8xb4-cyclic-20e_nus-3d.py
+config_used.py
+epoch_2.pth
+epoch_3.pth
+last_checkpoint
+/content/rtest/w/epoch_3.pth
+== second call
+resume = True
+12/15 12:36:44 - mmengine - INFO - Auto resumed from the latest checkpoint /content/rtest/w/epoch_3.pth.
+12/15 12:36:44 - mmengine - INFO - resumed epoch: 3, iter: 150
+12/15 12:37:23 - mmengine - INFO - Epoch(train) [4][50/50]  lr: 5.0775e-04  eta: 0:01:16  time: 0.7634  data_time: 0.0323  memory: 14089  grad_norm: 20.4424  loss: 21.7265  task0.loss_heatmap: 2.3860  task0.loss_bbox: 0.7631  task1.loss_heatmap: 2.8011  task1.loss_bbox: 0.7322  task2.loss_heatmap: 3.7885  task2.loss_bbox: 0.8289  task3.loss_heatmap: 2.7136  task3.loss_bbox: 0.5725  task4.loss_heatmap: 3.2698  task4.loss_bbox: 0.6615  task5.loss_heatmap: 2.5155  task5.loss_bbox: 0.6938  amp_scale: 32.0000
+12/15 12:37:23 - mmengine - INFO - Saving checkpoint at 4 epochs
+12/15 12:38:00 - mmengine - INFO - Epoch(train) [5][50/50]  lr: 1.5202e-04  eta: 0:00:36  time: 0.7112  data_time: 0.0299  memory: 4151  grad_norm: 19.8426  loss: 21.2768  task0.loss_heatmap: 2.2581  task0.loss_bbox: 0.7369  task1.loss_heatmap: 2.6544  task1.loss_bbox: 0.7212  task2.loss_heatmap: 3.7544  task2.loss_bbox: 0.8580  task3.loss_heatmap: 2.5191  task3.loss_bbox: 0.5420  task4.loss_heatmap: 3.4009  task4.loss_bbox: 0.6716  task5.loss_heatmap: 2.4798  task5.loss_bbox: 0.6804  amp_scale: 32.0000
+12/15 12:38:00 - mmengine - INFO - Saving checkpoint at 5 epochs
+12/15 12:38:37 - mmengine - INFO - Epoch(train) [6][50/50]  lr: 7.1669e-08  eta: 0:00:00  time: 0.7129  data_time: 0.0309  memory: 4143  grad_norm: 18.2661  loss: 20.4849  task0.loss_heatmap: 2.1811  task0.loss_bbox: 0.7180  task1.loss_heatmap: 2.6299  task1.loss_bbox: 0.6970  task2.loss_heatmap: 3.6375  task2.loss_bbox: 0.7540  task3.loss_heatmap: 2.3601  task3.loss_bbox: 0.5377  task4.loss_heatmap: 3.1707  task4.loss_bbox: 0.6488  task5.loss_heatmap: 2.4731  task5.loss_bbox: 0.6769  amp_scale: 32.0000
+12/15 12:38:37 - mmengine - INFO - Saving checkpoint at 6 epochs
+STEP4_TRAIN {"seed": 7, "epochs": 6, "started_at_epoch": 3, "batch": 16, "half_width": false, "half_precision": true, "heatmap_bias": -2.19, "seconds_per_iteration_logged_median": 0.7120674204826355, "keyframes": 800, "iterations_per_epoch": 50, "parameters": 6400838, "seconds_this_call": 126.0, "epochs_this_call": 3, "seconds_per_epoch": 42.0, "gpu": "Tesla T4", "peak_gpu_memory_mb": 14089.0, "loss_first": 421.3409048843384, "loss_last": 20.48489879608154, "loss_points_logged": 6, "weights": "w.pth", "logged_points_with_a_non_finite_gradient_norm": 1, "loss_scale_last": 32.0}
+== record
+{
+ "seed": 7,
+ "epochs": 6,
+ "started_at_epoch": 3,
+ "batch": 16,
+ "half_width": false,
+ "half_precision": true,
+ "heatmap_bias": -2.19,
+ "seconds_per_iteration_logged_median": 0.7120674204826355,
+ "keyframes": 800,
+ "iterations_per_epoch": 50,
+ "parameters": 6400838,
+ "seconds_this_call": 126.0,
+ "epochs_this_call": 3,
+ "seconds_per_epoch": 42.0,
+ "gpu": "Tesla T4",
+ "peak_gpu_memory_mb": 14089.0,
+ "loss_first": 421.3409048843384,
+ "loss_last": 20.48489879608154,
+ "loss_points_logged": 6,
+ "weights": "w.pth",
+ "logged_points_with_a_non_finite_gradient_norm": 1,
+ "loss_scale_last": 32.0
+}== logged points (step, epoch, lr, loss)
+50 1 5.359e-04 421.34
+100 2 9.998e-04 24.37
+150 3 8.589e-04 22.59
+200 4 5.077e-04 21.73
+250 5 1.520e-04 21.28
+300 6 7.167e-08 20.48
+== done
+RESUME_TEST_ENDED

@@ -1,0 +1,6 @@
+seed,epochs,started_at_epoch,batch,half_width,half_precision,heatmap_bias,seconds_per_iteration_logged_median,keyframes,iterations_per_epoch,parameters,seconds_this_call,epochs_this_call,seconds_per_epoch,gpu,peak_gpu_memory_mb,loss_first,loss_last,loss_points_logged,weights,logged_points_with_a_non_finite_gradient_norm,loss_scale_last
+0,13,0,16,False,True,-2.19,0.7689116573333741,28130,1759,6400838,17603.3,13,1354.1,Tesla T4,13985.0,63.704594984921535,14.273230115717109,455,rd_seed0.pth,7,64.0
+1,13,0,16,False,True,-2.19,0.7651321840286255,28130,1759,6400838,17508.7,13,1346.8,Tesla T4,13983.0,38.09359674973921,14.201454498117615,455,rd_seed1.pth,9,128.0
+2,13,0,16,False,True,-2.19,0.7787260818481445,28130,1759,6400838,17872.0,13,1374.8,Tesla T4,13993.0,45.44978814038363,14.276695955449883,455,rd_seed2.pth,9,64.0
+3,13,9,16,False,True,-2.19,0.769887957572937,28130,1759,6400838,5262.3,4,1315.6,Tesla T4,14050.0,56.1525005687367,14.173995317112317,457,rd_seed3.pth,8,128.0
+4,13,0,16,False,True,-2.19,0.7473545932769775,28130,1759,6400838,17121.5,13,1317.0,Tesla T4,13985.0,39.086399375742126,14.05812703566118,455,rd_seed4.pth,7,256.0

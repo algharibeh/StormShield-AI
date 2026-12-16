@@ -3,7 +3,7 @@
 Files of checks that were run from the runtime's terminal or on the local
 computer while the Step 4 code was being tested. None is a result. All are on
 150 training keyframes of blob 05 (run 20261214-step4-radar-data-smoke-884f)
-except the count of not-a-number returns. They are described in the notes of
+except the count of not-a-number returns and the resumption test. They are described in the notes of
 runs 20261214-step4-radar-train-smoke-cb1c and 20261214-step4-radar-data-28ca.
 
 | File | What it holds |
@@ -12,3 +12,4 @@ runs 20261214-step4-radar-train-smoke-cb1c and 20261214-step4-radar-data-28ca.
 | `single_precision_and_long_training.json` | scores on the training keyframes after 300 steps in single precision and after 2,000 steps in half precision |
 | `single_precision_300_steps.*.json`, `half_precision_2000_steps.*.json` | training record and loss curve of those two trainings |
 | `non_finite_returns_in_run_28ca.json` | per blob, the keyframes and returns of run 28ca's radar inputs that held a value that is not a number |
+| `resume_test_800_keyframes.txt` | the log of a training of six epochs on 800 training keyframes that was stopped after the third epoch and called again (described in the notes of run 20261214-step4-radar-train-f969) |
