@@ -72,6 +72,23 @@ def slice_tag(mn, mx):
 _G = {}
 
 
+def _slim_tables(nusc, tokens):
+    """Keep, of the sensor records, the poses and the annotations, only those of the given keyframes.
+
+    After the ground truth is loaded the matching reads the tables for two things only: the vehicle's pose at a
+    keyframe's LiDAR record (the distance of a box to the vehicle) and the annotations of a keyframe (the
+    bicycle-rack filter). The records of everything else are most of the memory the tables take. The kept records
+    are copied, so that the memory of the dropped ones can be returned whole."""
+    copy = lambda r: json.loads(json.dumps(r))
+    sd = [copy(nusc.get("sample_data", nusc.get("sample", t)["data"]["LIDAR_TOP"])) for t in tokens]
+    ep = [copy(nusc.get("ego_pose", r["ego_pose_token"])) for r in sd]
+    an = [copy(nusc.get("sample_annotation", a)) for t in tokens for a in nusc.get("sample", t)["anns"]]
+    nusc.sample_data, nusc.ego_pose, nusc.sample_annotation = sd, ep, an
+    for name, table in (("sample_data", sd), ("ego_pose", ep), ("sample_annotation", an)):
+        nusc._token2ind[name] = {r["token"]: i for i, r in enumerate(table)}
+    gc.collect()
+
+
 def _match_init(dataroot, version, eval_set="val", gt_scenes_from=None):
     from nuscenes.eval.common.loaders import add_center_dist
     from nuscenes.eval.detection.data_classes import DetectionBox
@@ -87,6 +104,7 @@ def _match_init(dataroot, version, eval_set="val", gt_scenes_from=None):
     for t in gt.sample_tokens:
         sc = nusc.get("scene", nusc.get("sample", t)["scene_token"])
         scene_of[t] = (sc["name"], sc["description"].lower(), blob[sc["name"]])
+    _slim_tables(nusc, gt.sample_tokens)
     _G.update(nusc=nusc, gt=gt, scene_of=scene_of)
 
 
