@@ -1,0 +1,7 @@
+population,range,scenes,frames,gt_boxes,gt_car,gt_truck,gt_bus,gt_trailer,gt_construction_vehicle,gt_pedestrian,gt_motorcycle,gt_bicycle,gt_traffic_cone,gt_barrier,classes_present,few_scenes,B,seed,systems_missing,check_draws,closed_form_vs_repeated_max_abs_diff
+val_all,min0_max0,6,20,568,250,72,1,45,5,52,2,2,52,87,car truck trailer pedestrian traffic_cone barrier,True,50,"[20261206, 123553361]",,2,9.769962616701378e-15
+val_all,min30_max0,6,20,183,114,40,0,13,1,15,0,0,0,0,car truck,True,50,"[20261206, 3154561949]",,2,4.440892098500626e-15
+train_sample,min0_max0,30,1196,25480,12627,2144,206,273,342,5082,348,405,1201,2852,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,50,"[20261206, 785522553]",,2,3.1086244689504383e-15
+train_sample,min30_max0,30,1196,7583,4985,898,98,120,141,1204,57,80,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,50,"[20261206, 4199658102]",,2,1.7763568394002505e-15
+check_blob05,min0_max0,6,20,568,250,72,1,45,5,52,2,2,52,87,car truck trailer pedestrian traffic_cone barrier,True,50,"[20261206, 3356064018]",,2,8.881784197001252e-15
+check_blob05,min30_max0,6,20,183,114,40,0,13,1,15,0,0,0,0,car truck,True,50,"[20261206, 1336646429]",,2,2.220446049250313e-15

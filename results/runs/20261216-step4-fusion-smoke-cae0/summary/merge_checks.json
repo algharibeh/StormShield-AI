@@ -1,0 +1,9 @@
+{
+ "blob05": {
+  "keyframes": 20,
+  "priority_without_radar_equals_existing_L_plus_C": 20,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 20,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 20,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 20
+ }
+}

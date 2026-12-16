@@ -1,0 +1,47 @@
+[2026-12-16 01:30:01Z] run 20261216-step4-fusion-smoke-cae0 started; scripts at b93ddceff76e16ad8a5305158c617351c035d5f9
+[2026-12-16 01:30:45Z] blob05: 20 keyframes, 71 result files merged in 0.7 min; checks {'keyframes': 20, 'priority_without_radar_equals_existing_L_plus_C': 20, 'priority_with_lidar_only_equals_the_lidar_boxes': 20, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 20, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 20}
+[2026-12-16 01:30:46Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_step4/results/check_fused_s4b05 --out /content/runs/20261216-step4-fusion-smoke-cae0/raw/devkit/eval_fused_s4b05 --min-range 0 --gt-scenes-from-results
+[2026-12-16 01:31:54Z]   slice: min0_max0_all
+[2026-12-16 01:31:54Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-16 01:31:54Z]   clean-PC+RD-s0      20   0.458   0.356   0.615   0.720   0.484
+[2026-12-16 01:31:54Z]   clean-PL+C+RD-s0      20   0.680   0.578   0.317   0.309   0.192
+[2026-12-16 01:31:54Z]   clean-PL+C      20   0.681   0.584   0.325   0.309   0.190
+[2026-12-16 01:31:54Z]   clean-RD-s0      20   0.360   0.175   0.703   0.333   0.828
+[2026-12-16 01:31:54Z]   clean-WL+C+RD-s0      20   0.660   0.586   0.343   0.551   0.176
+[2026-12-16 01:31:54Z]   clean-WL+RD-s0      20   0.678   0.566   0.312   0.283   0.188
+[2026-12-16 01:32:00Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_step4/results/check_fused_s4b05 --out /content/runs/20261216-step4-fusion-smoke-cae0/raw/devkit/eval_fused_s4b05 --min-range 30 --gt-scenes-from-results
+[2026-12-16 01:33:00Z]   slice: min30_max0_all
+[2026-12-16 01:33:00Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-16 01:33:00Z]   clean-PC+RD-s0      20   0.203   0.069   0.885   0.594   0.786
+[2026-12-16 01:33:00Z]   clean-PL+C+RD-s0      20   0.261   0.171   0.742   0.505   0.934
+[2026-12-16 01:33:00Z]   clean-PL+C      20   0.263   0.175   0.743   0.505   0.931
+[2026-12-16 01:33:00Z]   clean-RD-s0      20   0.110   0.037   0.896   0.750   1.101
+[2026-12-16 01:33:00Z]   clean-WL+C+RD-s0      20   0.272   0.194   0.762   0.537   0.909
+[2026-12-16 01:33:00Z]   clean-WL+RD-s0      20   0.263   0.171   0.740   0.504   0.931
+[2026-12-16 01:33:06Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-smoke-cae0/raw/matches --only fused_s4b05 --gt-scenes-from-results --workers 2
+[2026-12-16 01:33:06Z]   71 result files to match
+[2026-12-16 01:34:58Z] blob05: 71 files matched in 4.2 min
+[2026-12-16 01:36:37Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-smoke-cae0/raw/matches --only fused_s4train --eval-set train --gt-scenes-from-results --workers 2
+[2026-12-16 01:36:37Z]   5 result files to match
+[2026-12-16 01:39:05Z]   fused_s4train/clean-RD-s0: 1196 frames, 2 slices, 83 s
+[2026-12-16 01:39:05Z]   fused_s4train/clean-RD-s1: 1196 frames, 2 slices, 83 s
+[2026-12-16 01:40:31Z]   fused_s4train/clean-RD-s2: 1196 frames, 2 slices, 86 s
+[2026-12-16 01:40:32Z]   fused_s4train/clean-RD-s3: 1196 frames, 2 slices, 87 s
+[2026-12-16 01:41:16Z]   fused_s4train/clean-RD-s4: 1196 frames, 2 slices, 45 s
+[2026-12-16 01:41:17Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py boot --matches /content/runs/20261216-step4-fusion-smoke-cae0/raw/matches --out /content/runs/20261216-step4-fusion-smoke-cae0 --pilot /content/runs/20261216-step4-fusion-smoke-cae0/raw/devkit --plan /content/runs/20261216-step4-fusion-smoke-cae0/summary/plan.json --B 50 --seed 20261206 --workers 2
+[2026-12-16 01:41:43Z]   [1/10] val_all__min0_max0: 6 scenes, 20 frames, 71 systems, B=50, closed form vs repeated 9.8e-15, 25 s
+[2026-12-16 01:41:56Z]   [2/10] val_all__min30_max0: 6 scenes, 20 frames, 71 systems, B=50, closed form vs repeated 4.4e-15, 14 s
+[2026-12-16 01:41:56Z]   val_night__min0_max0: no match tables, skipped
+[2026-12-16 01:41:56Z]   val_night__min30_max0: no match tables, skipped
+[2026-12-16 01:41:56Z]   val_rain__min0_max0: no match tables, skipped
+[2026-12-16 01:41:56Z]   val_rain__min30_max0: no match tables, skipped
+[2026-12-16 01:42:00Z]   [7/10] train_sample__min0_max0: 30 scenes, 1196 frames, 5 systems, B=50, closed form vs repeated 3.1e-15, 3 s
+[2026-12-16 01:42:02Z]   [8/10] train_sample__min30_max0: 30 scenes, 1196 frames, 5 systems, B=50, closed form vs repeated 1.8e-15, 2 s
+[2026-12-16 01:42:04Z]   [9/10] check_blob05__min0_max0: 6 scenes, 20 frames, 6 systems, B=50, closed form vs repeated 8.9e-15, 2 s
+[2026-12-16 01:42:05Z]   [10/10] check_blob05__min30_max0: 6 scenes, 20 frames, 6 systems, B=50, closed form vs repeated 2.2e-15, 1 s
+[2026-12-16 01:42:05Z]   wrote populations.csv 6 rows
+[2026-12-16 01:42:05Z]   wrote systems.csv 4920 rows
+[2026-12-16 01:42:06Z]   wrote comparisons.csv 15180 rows
+[2026-12-16 01:42:06Z]   wrote check_against_devkit.csv 60 rows
+[2026-12-16 01:42:06Z]   check against the devkit summaries: 60 values, largest absolute difference 2.22e-16 (check_blob05 min0_max0 clean/P:C+RD@s0 mAVE); frame counts all equal
+[2026-12-16 01:42:07Z] run 20261216-step4-fusion-smoke-cae0 completed after 12.1 min; 176 output files
