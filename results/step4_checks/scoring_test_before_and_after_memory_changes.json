@@ -1,0 +1,73 @@
+{
+ "what": "The test of the scoring stage on the first 20 validation keyframes of blob 05 and the training sample (50 resamples), run on the runtime with the scripts as they were for the last part of run 20261216-step4-fusion-scored-4175, compared table by table with the same test on the same runtime before the two memory changes.",
+ "test_after": {
+  "run_id": "20261216-step4-fusion-smoke-203e",
+  "scripts_commit": "6d843a5d32f5bd8fcd4c29aaae4ef712c8fd1814",
+  "status": "completed"
+ },
+ "test_before": {
+  "run_id": "20261216-step4-fusion-smoke-b0f8",
+  "scripts_commit": "5ce73f1e5900eae02dfdec44ceaf0dac73b13449",
+  "status": "completed"
+ },
+ "tables": {
+  "check_against_devkit.csv": {
+   "rows": 60,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "comparisons.csv": {
+   "rows": 15180,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "expectations.csv": {
+   "rows": 15,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "merge_checks.json": {
+   "equal": true
+  },
+  "merge_counts.csv": {
+   "rows": 53,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "populations.csv": {
+   "rows": 6,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "seed_comparisons.csv": {
+   "rows": 1220,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "seed_systems.csv": {
+   "rows": 1160,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "systems.csv": {
+   "rows": 4920,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  },
+  "two_part_test.csv": {
+   "rows": 54,
+   "cells_that_differ": 0,
+   "of_them_not_numbers": 0,
+   "largest_absolute_difference": 0.0
+  }
+ },
+ "largest_absolute_difference_over_all_tables": 0.0
+}

@@ -1,0 +1,81 @@
+[2026-12-16 01:57:54Z] run 20261216-step4-fusion-scored-4175 started; scripts at 5ce73f1e5900eae02dfdec44ceaf0dac73b13449
+[2026-12-16 02:35:30Z] blob01: 914 keyframes, 71 result files merged in 29.7 min; checks {'keyframes': 914, 'priority_without_radar_equals_existing_L_plus_C': 914, 'priority_with_lidar_only_equals_the_lidar_boxes': 914, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 914, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 914}
+[2026-12-16 02:35:44Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_step4/results/check_fused_s4b01 --out /content/runs/20261216-step4-fusion-scored-4175/raw/devkit/eval_fused_s4b01 --min-range 0 --gt-scenes-from-results
+[2026-12-16 02:41:27Z]   slice: min0_max0_all
+[2026-12-16 02:41:27Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-16 02:41:27Z]   clean-PC+RD-s0     914   0.379   0.260   0.623   1.132   0.522
+[2026-12-16 02:41:27Z]   clean-PL+C+RD-s0     914   0.576   0.482   0.311   0.515   0.405
+[2026-12-16 02:41:27Z]   clean-PL+C     914   0.579   0.486   0.310   0.516   0.404
+[2026-12-16 02:41:27Z]   clean-RD-s0     914   0.257   0.102   0.635   1.000   0.801
+[2026-12-16 02:41:27Z]   clean-WL+C+RD-s0     914   0.585   0.534   0.341   0.747   0.365
+[2026-12-16 02:41:27Z]   clean-WL+RD-s0     914   0.588   0.495   0.316   0.517   0.369
+[2026-12-16 02:41:34Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/evaluate.py --dataroot /content/data/nuscenes --results /content/work_step4/results/check_fused_s4b01 --out /content/runs/20261216-step4-fusion-scored-4175/raw/devkit/eval_fused_s4b01 --min-range 30 --gt-scenes-from-results
+[2026-12-16 02:45:39Z]   slice: min30_max0_all
+[2026-12-16 02:45:39Z]   config   samples     NDS     mAP    mATE    mAVE    mAOE
+[2026-12-16 02:45:39Z]   clean-PC+RD-s0     914   0.256   0.107   0.765   0.920   0.752
+[2026-12-16 02:45:39Z]   clean-PL+C+RD-s0     914   0.397   0.255   0.524   0.581   0.616
+[2026-12-16 02:45:39Z]   clean-PL+C     914   0.399   0.257   0.520   0.581   0.613
+[2026-12-16 02:45:39Z]   clean-RD-s0     914   0.219   0.081   0.688   1.066   0.772
+[2026-12-16 02:45:39Z]   clean-WL+C+RD-s0     914   0.401   0.281   0.556   0.727   0.553
+[2026-12-16 02:45:39Z]   clean-WL+RD-s0     914   0.410   0.264   0.518   0.582   0.550
+[2026-12-16 02:45:44Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b01 --gt-scenes-from-results --workers 2
+[2026-12-16 02:45:44Z]   71 result files to match
+[2026-12-16 03:26:15Z] blob01: 71 files matched in 50.7 min
+[2026-12-16 03:27:24Z] run 20261216-step4-fusion-scored-4175 started; scripts at 5ce73f1e5900eae02dfdec44ceaf0dac73b13449
+[2026-12-16 03:39:15Z] blob02: 317 keyframes, 71 result files merged in 11.8 min; checks {'keyframes': 317, 'priority_without_radar_equals_existing_L_plus_C': 317, 'priority_with_lidar_only_equals_the_lidar_boxes': 317, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 317, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 317}
+[2026-12-16 03:39:16Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b02 --gt-scenes-from-results --workers 2
+[2026-12-16 03:39:16Z]   71 result files to match
+[2026-12-16 03:56:37Z] blob02: 71 files matched in 17.4 min
+[2026-12-16 04:13:16Z] blob03: 475 keyframes, 71 result files merged in 16.6 min; checks {'keyframes': 475, 'priority_without_radar_equals_existing_L_plus_C': 475, 'priority_with_lidar_only_equals_the_lidar_boxes': 475, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 475, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 475}
+[2026-12-16 04:13:17Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b03 --gt-scenes-from-results --workers 2
+[2026-12-16 04:13:18Z]   71 result files to match
+[2026-12-16 04:35:25Z] blob03: 71 files matched in 22.1 min
+[2026-12-16 04:45:59Z] blob04: 276 keyframes, 71 result files merged in 10.6 min; checks {'keyframes': 276, 'priority_without_radar_equals_existing_L_plus_C': 276, 'priority_with_lidar_only_equals_the_lidar_boxes': 276, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 276, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 276}
+[2026-12-16 04:46:01Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b04 --gt-scenes-from-results --workers 2
+[2026-12-16 04:46:01Z]   71 result files to match
+[2026-12-16 05:00:40Z] blob04: 71 files matched in 14.6 min
+[2026-12-16 05:09:41Z] blob05: 243 keyframes, 71 result files merged in 9.0 min; checks {'keyframes': 243, 'priority_without_radar_equals_existing_L_plus_C': 243, 'priority_with_lidar_only_equals_the_lidar_boxes': 243, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 243, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 243}
+[2026-12-16 05:09:42Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b05 --gt-scenes-from-results --workers 2
+[2026-12-16 05:09:43Z]   71 result files to match
+[2026-12-16 05:22:33Z] blob05: 71 files matched in 12.8 min
+[2026-12-16 05:59:15Z] blob06: 1048 keyframes, 71 result files merged in 36.7 min; checks {'keyframes': 1048, 'priority_without_radar_equals_existing_L_plus_C': 1048, 'priority_with_lidar_only_equals_the_lidar_boxes': 1048, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 1048, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 1048}
+[2026-12-16 05:59:19Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b06 --gt-scenes-from-results --workers 1
+[2026-12-16 05:59:19Z]   71 result files to match
+[2026-12-16 06:53:08Z] blob06: 71 files matched in 53.8 min
+[2026-12-16 06:53:41Z] run 20261216-step4-fusion-scored-4175 started; scripts at 5ce73f1e5900eae02dfdec44ceaf0dac73b13449
+[2026-12-16 07:17:07Z] blob08: 727 keyframes, 71 result files merged in 23.4 min; checks {'keyframes': 727, 'priority_without_radar_equals_existing_L_plus_C': 727, 'priority_with_lidar_only_equals_the_lidar_boxes': 727, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 727, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 727}
+[2026-12-16 07:17:10Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b08 --gt-scenes-from-results --workers 2
+[2026-12-16 07:17:10Z]   71 result files to match
+[2026-12-16 07:48:16Z] blob08: 71 files matched in 31.1 min
+[2026-12-16 08:35:08Z] blob09: 1417 keyframes, 71 result files merged in 46.9 min; checks {'keyframes': 1417, 'priority_without_radar_equals_existing_L_plus_C': 1417, 'priority_with_lidar_only_equals_the_lidar_boxes': 1417, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 1417, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 1417}
+[2026-12-16 08:35:13Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b09 --gt-scenes-from-results --workers 1
+[2026-12-16 08:35:14Z]   71 result files to match
+[2026-12-16 09:42:56Z] blob09: 71 files matched in 67.7 min
+[2026-12-16 10:02:59Z] blob10: 602 keyframes, 71 result files merged in 20.1 min; checks {'keyframes': 602, 'priority_without_radar_equals_existing_L_plus_C': 602, 'priority_with_lidar_only_equals_the_lidar_boxes': 602, 'wbf_of_the_lidar_detector_alone_equals_its_boxes': 602, 'wbf_of_the_radar_detector_alone_equals_its_boxes': 602}
+[2026-12-16 10:03:02Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4b10 --gt-scenes-from-results --workers 2
+[2026-12-16 10:03:02Z]   71 result files to match
+[2026-12-16 10:26:35Z] blob10: 71 files matched in 23.6 min
+[2026-12-16 10:28:15Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py match --dataroot /content/data/nuscenes --results-root /content/work_step4/results --out /content/runs/20261216-step4-fusion-scored-4175/raw/matches --only fused_s4train --eval-set train --gt-scenes-from-results --workers 1
+[2026-12-16 10:28:15Z]   5 result files to match
+[2026-12-16 10:30:13Z]   fused_s4train/clean-RD-s0: 1196 frames, 2 slices, 47 s
+[2026-12-16 10:31:03Z]   fused_s4train/clean-RD-s1: 1196 frames, 2 slices, 49 s
+[2026-12-16 10:31:52Z]   fused_s4train/clean-RD-s2: 1196 frames, 2 slices, 48 s
+[2026-12-16 10:32:41Z]   fused_s4train/clean-RD-s3: 1196 frames, 2 slices, 49 s
+[2026-12-16 10:33:30Z]   fused_s4train/clean-RD-s4: 1196 frames, 2 slices, 48 s
+[2026-12-16 10:33:32Z] $ /content/venv/bin/python /content/StormShield-AI/scripts/bootstrap_ci.py boot --matches /content/runs/20261216-step4-fusion-scored-4175/raw/matches --out /content/runs/20261216-step4-fusion-scored-4175 --pilot /content/runs/20261216-step4-fusion-scored-4175/raw/devkit --plan /content/runs/20261216-step4-fusion-scored-4175/summary/plan.json --B 2000 --seed 20261206 --workers 2
+[2026-12-16 11:25:54Z]   [1/10] val_all__min0_max0: 150 scenes, 6019 frames, 71 systems, B=2000, closed form vs repeated 1.5e-14, 3142 s
+[2026-12-16 11:52:36Z]   [2/10] val_all__min30_max0: 150 scenes, 6019 frames, 71 systems, B=2000, closed form vs repeated 1.2e-14, 1602 s
+[2026-12-16 12:04:59Z]   [3/10] val_night__min0_max0: 15 scenes, 602 frames, 71 systems, B=2000, closed form vs repeated 3.6e-15, 743 s
+[2026-12-16 12:12:38Z]   [4/10] val_night__min30_max0: 15 scenes, 602 frames, 71 systems, B=2000, closed form vs repeated 4.0e-15, 459 s
+[2026-12-16 12:35:57Z]   [5/10] val_rain__min0_max0: 27 scenes, 1088 frames, 71 systems, B=2000, closed form vs repeated 4.4e-15, 1399 s
+[2026-12-16 12:50:57Z]   [6/10] val_rain__min30_max0: 27 scenes, 1088 frames, 71 systems, B=2000, closed form vs repeated 2.1e-15, 900 s
+[2026-12-16 12:52:28Z]   [7/10] train_sample__min0_max0: 30 scenes, 1196 frames, 5 systems, B=2000, closed form vs repeated 3.1e-15, 91 s
+[2026-12-16 12:53:21Z]   [8/10] train_sample__min30_max0: 30 scenes, 1196 frames, 5 systems, B=2000, closed form vs repeated 1.8e-15, 53 s
+[2026-12-16 12:55:11Z]   [9/10] check_blob01__min0_max0: 23 scenes, 914 frames, 6 systems, B=2000, closed form vs repeated 2.2e-15, 110 s
+[2026-12-16 12:56:20Z]   [10/10] check_blob01__min30_max0: 23 scenes, 914 frames, 6 systems, B=2000, closed form vs repeated 3.6e-15, 69 s
+[2026-12-16 12:56:20Z]   wrote populations.csv 10 rows
+[2026-12-16 12:56:20Z]   wrote systems.csv 13440 rows
+[2026-12-16 12:56:21Z]   wrote comparisons.csv 45540 rows
+[2026-12-16 12:56:21Z]   wrote check_against_devkit.csv 60 rows
+[2026-12-16 12:56:21Z]   check against the devkit summaries: 60 values, largest absolute difference 2.22e-16 (check_blob01 min0_max0 clean/P:C+RD@s0 mAVE); frame counts all equal
+[2026-12-16 12:56:31Z] run 20261216-step4-fusion-scored-4175 completed after 362.8 min; 1324 output files

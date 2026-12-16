@@ -1,0 +1,11 @@
+population,range,scenes,frames,gt_boxes,gt_car,gt_truck,gt_bus,gt_trailer,gt_construction_vehicle,gt_pedestrian,gt_motorcycle,gt_bicycle,gt_traffic_cone,gt_barrier,classes_present,few_scenes,B,seed,systems_missing,check_draws,closed_form_vs_repeated_max_abs_diff
+val_all,min0_max0,150,6019,121861,53043,9260,2062,2331,1513,23500,1855,1824,10570,15903,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 123553361]",,2,1.4654943925052066e-14
+val_all,min30_max0,150,6019,35025,21289,4407,1041,1310,737,5484,450,307,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 3154561949]",,2,1.1546319456101628e-14
+val_night,min0_max0,15,602,3230,2564,143,0,0,0,86,258,43,45,91,car truck pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 2724259833]",,2,3.552713678800501e-15
+val_night,min30_max0,15,602,899,768,69,0,0,0,20,41,1,0,0,car truck pedestrian motorcycle,False,2000,"[20261206, 1074948475]",,2,3.9968028886505635e-15
+val_rain,min0_max0,27,1088,20949,10229,2748,258,1009,363,1025,93,149,1438,3637,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 3079235051]",,2,4.440892098500626e-15
+val_rain,min30_max0,27,1088,7080,4549,1255,127,621,166,301,25,36,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 3243944498]",,2,2.1094237467877974e-15
+train_sample,min0_max0,30,1196,25480,12627,2144,206,273,342,5082,348,405,1201,2852,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 785522553]",,2,3.1086244689504383e-15
+train_sample,min30_max0,30,1196,7583,4985,898,98,120,141,1204,57,80,0,0,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 4199658102]",,2,1.7763568394002505e-15
+check_blob01,min0_max0,23,914,20800,6528,1074,256,26,279,5125,100,506,4241,2665,car truck bus trailer construction_vehicle pedestrian motorcycle bicycle traffic_cone barrier,False,2000,"[20261206, 4205086331]",,2,2.220446049250313e-15
+check_blob01,min30_max0,23,914,5001,2783,563,154,10,128,1237,24,102,0,0,car truck bus construction_vehicle pedestrian motorcycle bicycle,False,2000,"[20261206, 3148621893]",,2,3.552713678800501e-15

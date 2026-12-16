@@ -1,0 +1,65 @@
+{
+ "blob01": {
+  "keyframes": 914,
+  "priority_without_radar_equals_existing_L_plus_C": 914,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 914,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 914,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 914
+ },
+ "blob02": {
+  "keyframes": 317,
+  "priority_without_radar_equals_existing_L_plus_C": 317,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 317,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 317,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 317
+ },
+ "blob03": {
+  "keyframes": 475,
+  "priority_without_radar_equals_existing_L_plus_C": 475,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 475,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 475,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 475
+ },
+ "blob04": {
+  "keyframes": 276,
+  "priority_without_radar_equals_existing_L_plus_C": 276,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 276,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 276,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 276
+ },
+ "blob05": {
+  "keyframes": 243,
+  "priority_without_radar_equals_existing_L_plus_C": 243,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 243,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 243,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 243
+ },
+ "blob06": {
+  "keyframes": 1048,
+  "priority_without_radar_equals_existing_L_plus_C": 1048,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 1048,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 1048,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 1048
+ },
+ "blob08": {
+  "keyframes": 727,
+  "priority_without_radar_equals_existing_L_plus_C": 727,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 727,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 727,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 727
+ },
+ "blob09": {
+  "keyframes": 1417,
+  "priority_without_radar_equals_existing_L_plus_C": 1417,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 1417,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 1417,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 1417
+ },
+ "blob10": {
+  "keyframes": 602,
+  "priority_without_radar_equals_existing_L_plus_C": 602,
+  "priority_with_lidar_only_equals_the_lidar_boxes": 602,
+  "wbf_of_the_lidar_detector_alone_equals_its_boxes": 602,
+  "wbf_of_the_radar_detector_alone_equals_its_boxes": 602
+ }
+}
