@@ -27,6 +27,7 @@ Usage:
 """
 import argparse
 import csv
+import gc
 import glob
 import hashlib
 import json
@@ -215,6 +216,10 @@ def cmd_match(args):
     _match_init(args.dataroot, args.version, args.eval_set,     # loaded once; forked workers share it
                 jobs[0][0] if args.gt_scenes_from_results and jobs else None)
     if args.workers > 1:
+        # the tables are kept out of the workers' garbage collections: a collection in a worker would otherwise write to
+        # every object of the tables and so copy them, once per worker
+        gc.collect()
+        gc.freeze()
         with mp.get_context("fork").Pool(args.workers, maxtasksperchild=4) as pool:
             for msg in pool.imap_unordered(_match_one, jobs):
                 print(msg, flush=True)
