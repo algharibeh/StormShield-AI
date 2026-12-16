@@ -63,6 +63,32 @@ def stream(run, args, cwd=None, env=None, keep=None):
         raise RuntimeError(f"command failed with exit code {proc.returncode}: {' '.join(args)}")
 
 
+def in_child(fn):
+    """Run fn in a forked child process and wait for it.
+
+    What fn allocates goes back to the system when the child ends. Done in this process, the merges of a blob left
+    their memory beside the tables that the matching loads next, and the two together passed the memory of the
+    runtime on the largest blob. Where there is no fork, fn runs in this process."""
+    if not hasattr(os, "fork"):
+        return fn()
+    sys.stdout.flush()
+    pid = os.fork()
+    if pid == 0:
+        code = 1
+        try:
+            fn()
+            code = 0
+        except BaseException:
+            import traceback
+            traceback.print_exc(file=sys.stdout)
+        finally:
+            sys.stdout.flush()
+            sys.stderr.flush()
+            os._exit(code)
+    if os.waitpid(pid, 0)[1] != 0:
+        raise RuntimeError("the merges of this blob failed in their child process; see the lines above")
+
+
 def write_csv(path, rows):
     if not rows:
         return
@@ -422,74 +448,80 @@ def cmd_score(args):
             pack = os.path.join(args.inputs, f"s4in_{tag_of(b)}.zip")
             run.add_input(os.path.basename(pack), pack, note="existing result files of the earlier measurements, cut to this blob's validation keyframes")
             toks = tokens[b]
-            tokset = set(toks)
-            with zipfile.ZipFile(pack) as z:
-                rd = lambda n: {t: v for t, v in json.loads(z.read(n))["results"].items() if t in tokset}
-                C, L, LC = rd("C.json"), rd("L.json"), rd("L+C.json")
-                extra = {"clean/C+Rv": rd("C+Rv.json"), "clean/L+Rv": rd("L+Rv.json"), "clean/L+C+Rv": rd("L+C+Rv.json"),
-                         "clean/BF": rd("BF.json"), "nolidar/BF": rd("BF_lidargone.json")}
-                Lc = {"clean": L, "sw1": rd("L_sw1.json"), "thin25": rd("L_thin25.json")}
 
-            def meta(name):
-                case, base = name.split("@")[0].split("/")
-                base = base.split(":")[-1]
-                if base == "BF":
-                    return True, case != "nolidar", False
-                return "C" in base, "L" in base, "R" in base
+            def merge():
+                tokset = set(toks)
+                with zipfile.ZipFile(pack) as z:
+                    rd = lambda n: {t: v for t, v in json.loads(z.read(n))["results"].items() if t in tokset}
+                    C, L, LC = rd("C.json"), rd("L.json"), rd("L+C.json")
+                    extra = {"clean/C+Rv": rd("C+Rv.json"), "clean/L+Rv": rd("L+Rv.json"), "clean/L+C+Rv": rd("L+C+Rv.json"),
+                             "clean/BF": rd("BF.json"), "nolidar/BF": rd("BF_lidargone.json")}
+                    Lc = {"clean": L, "sw1": rd("L_sw1.json"), "thin25": rd("L_thin25.json")}
 
-            def put(name, results, detail=None):
-                uc, ul, ur = meta(name)
-                with open(os.path.join(out_dir, cfg_file(name) + ".json"), "w") as fh:
-                    json.dump({"meta": dict(use_camera=bool(uc), use_lidar=bool(ul), use_radar=bool(ur), use_map=False, use_external=False),
-                               "results": {t: results.get(t, []) for t in toks}}, fh)
-                if detail is not None:
-                    counts.setdefault(name, {})[tag_of(b)] = detail
+                def meta(name):
+                    case, base = name.split("@")[0].split("/")
+                    base = base.split(":")[-1]
+                    if base == "BF":
+                        return True, case != "nolidar", False
+                    return "C" in base, "L" in base, "R" in base
 
-            put("clean/C", C)
-            for name, res in extra.items():
-                put(name, res)
-            kept = {g: {t: f4.lidar_camera(Lg.get(t, []), C.get(t, [])) for t in toks} for g, Lg in Lc.items()}
-            kept_c = {t: f4.lidar_camera([], C.get(t, [])) for t in toks}
-            kept_l = {g: {t: f4.lidar_camera(Lg.get(t, []), []) for t in toks} for g, Lg in Lc.items()}
-            same = lambda a, c: sorted((x["detection_name"], round(x["detection_score"], 9), tuple(round(v, 6) for v in x["translation"])) for x in a) == \
-                sorted((x["detection_name"], round(x["detection_score"], 9), tuple(round(v, 6) for v in x["translation"])) for x in c)
-            clean = lambda boxes: [f4._clean(x) for x in boxes]
-            chk = dict(keyframes=len(toks),
-                       priority_without_radar_equals_existing_L_plus_C=sum(same(kept["clean"][t], LC.get(t, [])) for t in toks),
-                       priority_with_lidar_only_equals_the_lidar_boxes=sum(same(kept_l["clean"][t], sorted(L.get(t, []), key=lambda x: -x["detection_score"])[:f4.MAX_BOXES]) for t in toks))
-            for g in CASES:
-                put(f"{g}/L", Lc[g])
-                put(f"{g}/P:L+C", {t: clean(kept[g][t]) for t in toks})
-                r, d = f4.merge_files(toks, lidar=Lc[g], camera=C, rule="wbf")
-                put(f"{g}/W:L+C", r, d)
-            put("clean/P:C", {t: clean(kept_c[t]) for t in toks})
-            one, _ = f4.merge_files(toks, lidar=L, rule="wbf")
-            chk["wbf_of_the_lidar_detector_alone_equals_its_boxes"] = sum(same(one[t], kept_l["clean"][t]) for t in toks)
-            for s in seeds:
-                R = json.load(open(os.path.join(rd_dir, f"s{s}_{tag_of(b)}.json")))
-                sd = f"@s{s}"
-                put("clean/RD" + sd, R)
-                if s == seeds[0]:
-                    one, _ = f4.merge_files(toks, radar=R, rule="wbf")
-                    chk["wbf_of_the_radar_detector_alone_equals_its_boxes"] = sum(same(one[t], sorted(R[t], key=lambda x: -x["detection_score"])[:f4.MAX_BOXES]) for t in toks)
-                for name, kw, k in (("clean/P:C+RD", dict(camera=C), kept_c), ("clean/P:L+RD", dict(lidar=L), kept_l["clean"]),
-                                    ("clean/P:L+C+RD", dict(lidar=L, camera=C), kept["clean"]),
-                                    ("sw1/P:L+C+RD", dict(lidar=Lc["sw1"], camera=C), kept["sw1"]), ("thin25/P:L+C+RD", dict(lidar=Lc["thin25"], camera=C), kept["thin25"])):
-                    r, d = f4.merge_files(toks, radar=R, ego=ego, rule="priority", kept=k, **kw)
-                    put(name + sd, r, d)
-                    r, d = f4.merge_files(toks, radar=R, rule="wbf", **kw)
-                    put(name.replace("P:", "W:") + sd, r, d)
-                del R
-            bad = {k: v for k, v in chk.items() if k != "keyframes" and v != len(toks)}
-            checks[tag_of(b)] = chk
-            json.dump(checks, open(checks_path, "w"), indent=1)
-            json.dump(counts, open(counts_path, "w"), indent=1)
-            if bad:
-                raise RuntimeError(f"{tag_of(b)}: a merge check failed: {chk}")
+                def put(name, results, detail=None):
+                    uc, ul, ur = meta(name)
+                    with open(os.path.join(out_dir, cfg_file(name) + ".json"), "w") as fh:
+                        json.dump({"meta": dict(use_camera=bool(uc), use_lidar=bool(ul), use_radar=bool(ur), use_map=False, use_external=False),
+                                   "results": {t: results.get(t, []) for t in toks}}, fh)
+                    if detail is not None:
+                        counts.setdefault(name, {})[tag_of(b)] = detail
+
+                put("clean/C", C)
+                for name, res in extra.items():
+                    put(name, res)
+                kept = {g: {t: f4.lidar_camera(Lg.get(t, []), C.get(t, [])) for t in toks} for g, Lg in Lc.items()}
+                kept_c = {t: f4.lidar_camera([], C.get(t, [])) for t in toks}
+                kept_l = {g: {t: f4.lidar_camera(Lg.get(t, []), []) for t in toks} for g, Lg in Lc.items()}
+                same = lambda a, c: sorted((x["detection_name"], round(x["detection_score"], 9), tuple(round(v, 6) for v in x["translation"])) for x in a) == \
+                    sorted((x["detection_name"], round(x["detection_score"], 9), tuple(round(v, 6) for v in x["translation"])) for x in c)
+                clean = lambda boxes: [f4._clean(x) for x in boxes]
+                chk = dict(keyframes=len(toks),
+                           priority_without_radar_equals_existing_L_plus_C=sum(same(kept["clean"][t], LC.get(t, [])) for t in toks),
+                           priority_with_lidar_only_equals_the_lidar_boxes=sum(same(kept_l["clean"][t], sorted(L.get(t, []), key=lambda x: -x["detection_score"])[:f4.MAX_BOXES]) for t in toks))
+                for g in CASES:
+                    put(f"{g}/L", Lc[g])
+                    put(f"{g}/P:L+C", {t: clean(kept[g][t]) for t in toks})
+                    r, d = f4.merge_files(toks, lidar=Lc[g], camera=C, rule="wbf")
+                    put(f"{g}/W:L+C", r, d)
+                put("clean/P:C", {t: clean(kept_c[t]) for t in toks})
+                one, _ = f4.merge_files(toks, lidar=L, rule="wbf")
+                chk["wbf_of_the_lidar_detector_alone_equals_its_boxes"] = sum(same(one[t], kept_l["clean"][t]) for t in toks)
+                for s in seeds:
+                    R = json.load(open(os.path.join(rd_dir, f"s{s}_{tag_of(b)}.json")))
+                    sd = f"@s{s}"
+                    put("clean/RD" + sd, R)
+                    if s == seeds[0]:
+                        one, _ = f4.merge_files(toks, radar=R, rule="wbf")
+                        chk["wbf_of_the_radar_detector_alone_equals_its_boxes"] = sum(same(one[t], sorted(R[t], key=lambda x: -x["detection_score"])[:f4.MAX_BOXES]) for t in toks)
+                    for name, kw, k in (("clean/P:C+RD", dict(camera=C), kept_c), ("clean/P:L+RD", dict(lidar=L), kept_l["clean"]),
+                                        ("clean/P:L+C+RD", dict(lidar=L, camera=C), kept["clean"]),
+                                        ("sw1/P:L+C+RD", dict(lidar=Lc["sw1"], camera=C), kept["sw1"]), ("thin25/P:L+C+RD", dict(lidar=Lc["thin25"], camera=C), kept["thin25"])):
+                        r, d = f4.merge_files(toks, radar=R, ego=ego, rule="priority", kept=k, **kw)
+                        put(name + sd, r, d)
+                        r, d = f4.merge_files(toks, radar=R, rule="wbf", **kw)
+                        put(name.replace("P:", "W:") + sd, r, d)
+                    del R
+                bad = {k: v for k, v in chk.items() if k != "keyframes" and v != len(toks)}
+                checks[tag_of(b)] = chk
+                json.dump(checks, open(checks_path, "w"), indent=1)
+                json.dump(counts, open(counts_path, "w"), indent=1)
+                if bad:
+                    raise RuntimeError(f"{tag_of(b)}: a merge check failed: {chk}")
+                n_files = len(glob.glob(os.path.join(out_dir, "*.json")))
+                run.log(f"{tag_of(b)}: {len(toks)} keyframes, {n_files} result files merged in {(time.time() - t0) / 60:.1f} min; checks {chk}")
+                del C, L, LC, extra, Lc, kept, kept_c, kept_l
+                gc.collect()
+
+            in_child(merge)
+            counts, checks = json.load(open(counts_path)), json.load(open(checks_path))
             n_files = len(glob.glob(os.path.join(out_dir, "*.json")))
-            run.log(f"{tag_of(b)}: {len(toks)} keyframes, {n_files} result files merged in {(time.time() - t0) / 60:.1f} min; checks {chk}")
-            del C, L, LC, extra, Lc, kept, kept_c, kept_l
-            gc.collect()
             t0 = time.time()
             # the devkit on a few files of the first blob, for the check of the point estimates
             if b == blobs[0]:
